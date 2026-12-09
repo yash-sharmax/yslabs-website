@@ -97,38 +97,19 @@ export default function Hero() {
     const applyProgress = (p: number) => {
       scrubRef.current.p = p;
       const n = HERO_SCRUB_STAGES.length;
-      // SEQUENTIAL crossfade — never two captions at once. Each interval
-      // between anchors is split into: outgoing fades out [0, 0.25], a
-      // short dead beat where nothing is visible [0.25, 0.35], incoming
-      // fades in with its 3D perspective reveal [0.35, 0.60], then holds
-      // fully visible [0.60, 1]. The outgoing caption reaches opacity 0
-      // and visibility hidden BEFORE the incoming one becomes legible.
-      const u = p * (n - 1);
-      const f = Math.min(n - 2, Math.floor(u));
-      const frac = u - f;
+      // Stages are anchored at 0, 1/3, 2/3, 1 — each fully visible at its
+      // anchor and crossfading with its neighbours (real 3D perspective
+      // reveals, not plain opacity fades).
+      const span = 1 / (n - 1);
       stageRefs.current.forEach((el, i) => {
         if (!el) return;
-        let opacity = 0;
-        let rx = 0;
-        let tz = 0;
-        let y = 0;
-        if (i === f) {
-          // Outgoing: 3D perspective exit, fully gone by frac 0.25.
-          const t = clamp01(frac / 0.25);
-          opacity = 1 - smooth(t);
-          const e = smooth(t);
-          rx = -32 * e;
-          tz = -160 * e;
-          y = -26 * e;
-        } else if (i === f + 1) {
-          // Incoming: 3D perspective entrance, legible only after 0.35.
-          const t = clamp01((frac - 0.35) / 0.25);
-          opacity = smooth(t);
-          const e = 1 - smooth(t);
-          rx = 32 * e;
-          tz = -160 * e;
-          y = 26 * e;
-        }
+        const s = (p - i * span) / span; // -1 → 0 → 1 across the stage
+        const k = Math.max(0, 1 - Math.abs(s)); // 0 at edges, 1 at anchor
+        const opacity = smooth(k);
+        const e = 1 - k;
+        const rx = (s < 0 ? 32 : -32) * e;
+        const tz = -160 * e;
+        const y = (s < 0 ? 26 : -26) * e;
         el.style.opacity = String(opacity);
         el.style.visibility = opacity < 0.01 ? "hidden" : "visible";
         el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) translateZ(${tz.toFixed(1)}px) translateY(${y.toFixed(1)}px)`;

@@ -56,7 +56,7 @@ export default function CoreFallback({
       }
       // core hexagon: flies toward the viewer, rotates and swells mid-scrub
       if (coreRef.current) {
-        coreRef.current.style.transform = `translateZ(${(p * 70).toFixed(1)}px) rotate(${(p * 120).toFixed(1)}deg) scale(${(1.08 + 0.12 * sep).toFixed(3)}) translateY(${(Math.sin(t * 0.8) * 6).toFixed(1)}px)`;
+        coreRef.current.style.transform = `translateZ(${(p * 70).toFixed(1)}px) rotate(${(p * 120).toFixed(1)}deg) scale(${(1 + 0.12 * sep).toFixed(3)}) translateY(${(Math.sin(t * 0.8) * 6).toFixed(1)}px)`;
       }
       // glass panels: separate outward in 3D depth, then reassemble
       if (panelLRef.current) {
