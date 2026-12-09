@@ -1,207 +1,111 @@
-"use client";
-
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Mail, MessageCircle, Phone } from "lucide-react";
+import Reveal from "./Reveal";
+import EnquiryForm from "./EnquiryForm";
 import {
-  CONTACT_BASED_LINE,
-  CONTACT_CTA_LABEL,
-  CONTACT_CTA_SUB,
-  CONTACT_CTA_TITLE,
-  CONTACT_INDEX,
-  CONTACT_INTRO,
-  CONTACT_LABEL,
-  CONTACT_TITLE,
+  CONTACT_CTA_PRIMARY,
+  CONTACT_CTA_SECONDARY,
+  CONTACT_DESC,
+  CONTACT_FORM_NOTE,
+  CONTACT_FORM_TITLE,
+  CONTACT_HEADING,
   EMAIL,
-  FOOTER_ABOUT,
-  FOOTER_COPYRIGHT,
-  FOOTER_CREDIT,
-  FOOTER_PILLS,
-  NAV_LINKS,
   PHONE_DISPLAY,
   PHONE_TEL,
   WHATSAPP_DISPLAY,
   WHATSAPP_URL,
 } from "@/lib/content";
-import { Reveal, SectionHead } from "./Reveal";
-import { Logo } from "./Nav";
-import { LogoMark } from "./LogoIntro";
 
-const CONTACTS = [
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: WHATSAPP_DISPLAY,
-    note: "Fastest way to reach us",
-    href: WHATSAPP_URL,
-    external: true,
-  },
-  {
-    icon: Phone,
-    label: "Call us",
-    value: PHONE_DISPLAY,
-    note: "9 AM – 10 PM",
-    href: PHONE_TEL,
-    external: false,
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    value: EMAIL,
-    note: "We reply within a day",
-    href: `mailto:${EMAIL}`,
-    external: false,
-  },
-];
-
+/** Deep navy contact / CTA section with the enquiry form. */
 export default function Contact() {
   return (
-    <>
-      <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHead index={CONTACT_INDEX} label={CONTACT_LABEL} title={CONTACT_TITLE} />
-        <Reveal delay={0.1}>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
-            {CONTACT_INTRO}
-          </p>
-        </Reveal>
+    <section
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden bg-navy py-20 text-white sm:py-28"
+      aria-label="Contact us"
+    >
+      <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+      <div className="glow-blue absolute -top-24 right-0 h-[380px] w-[380px]" aria-hidden="true" />
 
-        <Reveal delay={0.15}>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="group mt-8 inline-block break-all font-display text-[clamp(1.5rem,5vw,3.2rem)] uppercase leading-none tracking-wide text-paper underline decoration-violet/60 decoration-2 underline-offset-8 transition-all duration-300 hover:text-violet-bright hover:decoration-violet"
-          >
-            {EMAIL}
-          </a>
-        </Reveal>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {CONTACTS.map((c, i) => (
-            <Reveal key={c.label} delay={0.1 + i * 0.1} variant="pop" className="h-full">
-              <div className="spot-card shine-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
-                <a
-                  href={c.href}
-                  {...(c.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="flex h-full flex-col"
-                >
-                  <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-violet to-indigo text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(139,92,246,0.55)]">
-                    <c.icon className="size-6" strokeWidth={1.75} />
-                  </span>
-                  <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
-                    {c.label}
-                  </span>
-                  <span className="mt-1.5 break-all text-xl font-bold text-paper">
-                    {c.value}
-                  </span>
-                  <span className="mt-1 text-sm text-mute">{c.note}</span>
-                  <span className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-violet-bright">
-                    Reach out
-                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </a>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={0.2}>
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-violet/40 bg-violet/[0.06] p-7 transition-shadow duration-300 hover:shadow-[0_0_44px_rgba(139,92,246,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <p className="font-display text-2xl uppercase leading-tight tracking-wide text-paper sm:text-3xl">
-              {CONTACT_CTA_TITLE}
-              <span className="gradient-text-violet mt-1 block text-2xl sm:text-3xl">
-                {CONTACT_CTA_SUB}
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+          <div>
+            <Reveal>
+              <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-cyan uppercase">
+                <span className="h-px w-8 bg-cyan" aria-hidden="true" />
+                Contact
               </span>
-            </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_32px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_48px_rgba(139,92,246,0.65)]"
-            >
-              {CONTACT_CTA_LABEL}
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <p className="mt-10 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
-            {CONTACT_BASED_LINE}
-          </p>
-        </Reveal>
-      </section>
-
-      <footer className="overflow-hidden border-t border-line">
-        <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8">
-          <Reveal>
-          <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-            <div>
-              <Logo />
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-mute">
-                {FOOTER_ABOUT}
+              <h2 className="mt-4 font-display text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+                {CONTACT_HEADING}
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-300 sm:text-lg">
+                {CONTACT_DESC}
               </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {FOOTER_PILLS.map((p) => (
-                  <span
-                    key={p}
-                    className="rounded-full border border-violet/40 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-bright transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/15 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)]"
-                  >
-                    {p}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <nav
-              className="grid grid-cols-2 gap-x-12 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:grid-cols-3"
-              aria-label="Footer"
-            >
-              {NAV_LINKS.map((l) => (
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a
-                  key={l.href}
-                  href={l.href}
-                  className="transition-colors hover:text-violet-bright"
+                  href="#enquiry"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue/30 transition-all hover:bg-blue-dark"
                 >
-                  {l.label}
+                  {CONTACT_CTA_PRIMARY}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-              ))}
-              <a href="#work" className="transition-colors hover:text-violet-bright">
-                Our work
-              </a>
-              <a href="/store" className="transition-colors hover:text-violet-bright">
-                YS Store
-              </a>
-              <a
-                href="https://yashx.xyz"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-colors hover:text-violet-bright"
-              >
-                Portfolio ↗
-              </a>
-            </nav>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:border-white hover:bg-white/10"
+                >
+                  {CONTACT_CTA_SECONDARY}
+                </a>
+              </div>
+
+              <ul className="mt-10 space-y-4 text-sm">
+                <li>
+                  <a href={`mailto:${EMAIL}`} className="flex items-center gap-3 text-slate-300 transition-colors hover:text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan">
+                      <Mail className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    {EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a href={PHONE_TEL} className="flex items-center gap-3 text-slate-300 transition-colors hover:text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan">
+                      <Phone className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    {PHONE_DISPLAY}
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-3 text-slate-300 transition-colors hover:text-white"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-cyan">
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    WhatsApp {WHATSAPP_DISPLAY} — fastest reply
+                  </a>
+                </li>
+              </ul>
+            </Reveal>
           </div>
-          </Reveal>
+
           <Reveal delay={0.1}>
-          <div className="mt-10 flex items-center justify-center gap-4 opacity-90">
-            <LogoMark interactive className="h-14 w-auto sm:h-16" />
-            <span className="font-sans text-2xl font-semibold tracking-[0.32em] text-paper sm:text-3xl">
-              YS&nbsp;LABS
-            </span>
-          </div>
-          <div
-            className="mt-8 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] uppercase leading-[0.8] tracking-[0.01em] text-outline"
-            aria-hidden
-          >
-            YS Labs
-          </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
-            <span>{FOOTER_COPYRIGHT}</span>
-            <span>{FOOTER_CREDIT}</span>
-          </div>
+            <div id="enquiry" className="scroll-mt-28">
+              <h3 className="mb-3 font-display text-xl font-bold text-white">
+                {CONTACT_FORM_TITLE}
+              </h3>
+              <p className="mb-5 text-sm text-slate-400">{CONTACT_FORM_NOTE}</p>
+              <EnquiryForm />
+            </div>
           </Reveal>
         </div>
-      </footer>
-    </>
+
+        <p className="mt-14 text-center text-xs text-slate-500">
+          Based in Indore, India · Available for select projects · Est. 2026
+        </p>
+      </div>
+    </section>
   );
 }

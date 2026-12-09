@@ -11,7 +11,40 @@ software development). Built for Yash Sharma, Indore.
 > **no** store code. Do not touch `vercel.json` — it carries all redirects and
 > rewrites.
 
-## Design (v3 — "We Build Digital Experiences")
+## Design (v4 — corporate redesign, branch `redesign-corporate`, NOT live yet)
+
+Premium corporate design from a detailed spec (ChatGPT draft, user-approved
+to build): clean white `#FFFFFF` + light-grey `#F5F7FA` foundation, deep navy
+`#101827` sections, blue `#2563EB` + cyan `#06B6D4` accents (sparingly).
+Sora (headings) + Inter (body) via `next/font/google`.
+
+- **Logo** — the real YS mark. `public/ys-mark-dark.png` (black Y + purple/blue
+  S, transparent) for light backgrounds; `public/ys-mark.png` (off-white Y)
+  for navy sections and the footer.
+- **Sections (homepage, in order)** — Nav · Hero ("Technology That Moves Your
+  Business Forward." + interactive 3D digital core) · Company Introduction ·
+  Services (8 cards) · Featured Technology Experience (AI / Automation /
+  Connected Systems) · How We Work (4 stages) · Featured Projects (the 4 real
+  products only) · Why Choose Us · Contact / CTA (enquiry form → WhatsApp) ·
+  Footer.
+- **Pages** — `/`, `/about`, `/services`, `/services/[slug]` (8 detail pages),
+  `/work`, `/contact`, `/privacy`, `/terms`. All share nav/footer.
+- **3D, kept light** — React Three Fiber hero core (metallic icosahedron,
+  wireframe shell, glowing inner core, glass panels, data nodes, ~220
+  particles; DPR capped at 1.5, no shadows, render loop pauses off-screen).
+  GSAP ScrollTrigger dollies the camera toward the core on scroll. Lenis
+  smooth scrolling on pointer-fine desktop only. Mobile / touch /
+  prefers-reduced-motion / no-WebGL gets a lightweight SVG core fallback.
+  Framer Motion for UI reveals only. Transform + opacity only.
+- **Content** — all copy in `src/lib/content.ts` (single source of truth, the
+  later admin panel will edit it via Supabase/API). No invented clients,
+  testimonials, statistics or achievements anywhere.
+
+## Design history
+
+- **v3 (live on `main`)** — dark purple "We Build Digital Experiences" site
+  (see git history / branches `backup/v2-live-2026-12-09`,
+  `redesign-v3`). The v3 design notes below describe that live version.
 
 The design follows Yash's UI mockup and his YS logo (black Y + purple/blue
 gradient S in a hexagon):

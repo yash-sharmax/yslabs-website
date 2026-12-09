@@ -1,100 +1,120 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_CTA_LABEL, NAV_LINKS, WHATSAPP_URL } from "@/lib/content";
-import { LogoMark } from "./LogoIntro";
+import { NAV_CTA_LABEL, NAV_LINKS } from "@/lib/content";
 
-export function Logo() {
-  return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="YS Labs — home">
-      <LogoMark interactive className="h-10 w-auto transition-transform duration-300 group-hover:scale-[1.06]" />
-      <span className="font-sans text-lg font-semibold tracking-[0.32em] text-paper transition-colors duration-300 group-hover:text-violet-bright">
-        YS&nbsp;LABS
-      </span>
-    </a>
-  );
-}
-
+/**
+ * Minimal premium sticky nav. Transparent over the hero, white with a
+ * subtle shadow once scrolled. Mobile hamburger menu. Logo links home.
+ */
 export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  const solid = scrolled || !isHome || open;
 
   return (
     <header
-      id="site-nav"
-      className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-all duration-300"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        solid
+          ? "border-b border-line bg-white/90 shadow-[0_1px_12px_rgb(17_24_39/0.06)] backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
-        <Logo />
+      <nav
+        className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8"
+        aria-label="Main navigation"
+      >
+        <Link href="/" className="flex items-center gap-2.5" aria-label="YS Labs — home">
+          <Image
+            src="/ys-mark-dark.png"
+            alt="YS Labs logo"
+            width={36}
+            height={40}
+            priority
+            className="h-9 w-auto"
+          />
+          <span className="font-display text-lg font-bold tracking-[0.18em] text-ink">
+            YS LABS
+          </span>
+        </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative py-1 text-[15px] font-medium text-paper/90 transition-all duration-300 hover:-translate-y-px hover:text-violet-bright"
-            >
-              {l.label}
-              <span className="absolute -bottom-0.5 left-0 h-[2px] w-0 rounded-full bg-gradient-to-r from-violet to-indigo shadow-[0_0_12px_rgba(139,92,246,0.8)] transition-all duration-300 group-hover:w-full" />
-            </a>
+        <ul className="hidden items-center gap-8 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="text-sm font-medium text-muted transition-colors hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            </li>
           ))}
-        </nav>
+        </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-shine group hidden items-center gap-2 rounded-full border border-violet/70 bg-violet/[0.08] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-paper shadow-[0_0_24px_rgba(139,92,246,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/20 hover:shadow-[0_0_36px_rgba(139,92,246,0.5)] sm:inline-flex"
+          <Link
+            href="/contact"
+            className="hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue hover:shadow-lg hover:shadow-blue/25 sm:inline-flex"
           >
             {NAV_CTA_LABEL}
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
           <button
+            type="button"
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-line text-paper transition-colors hover:border-violet/60 hover:text-violet-bright lg:hidden"
-            aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-white text-ink lg:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </div>
+      </nav>
 
       {open && (
-        <nav
-          className="overflow-hidden border-b border-line bg-ink/95 backdrop-blur-md lg:hidden"
-          aria-label="Mobile"
-        >
-          <div className="space-y-1 px-5 py-5">
-            {NAV_LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block py-2.5 font-display text-4xl uppercase text-paper transition-colors hover:text-violet-bright"
-              >
-                {l.label}
-              </a>
+        <div className="border-t border-line bg-white lg:hidden">
+          <ul className="space-y-1 px-5 py-4">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-3 py-2.5 text-base font-medium text-ink hover:bg-mist"
+                >
+                  {link.label}
+                </Link>
+              </li>
             ))}
-            <a
-              href="/store"
-              onClick={() => setOpen(false)}
-              className="block py-2.5 font-display text-4xl uppercase text-paper/70 transition-colors hover:text-violet-bright"
-            >
-              YS Store
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine mt-4 flex items-center justify-center gap-2 rounded-full border border-violet/70 bg-violet/[0.12] py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-paper"
-            >
-              {NAV_CTA_LABEL}
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </nav>
+            <li>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
+              >
+                {NAV_CTA_LABEL}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </li>
+          </ul>
+        </div>
       )}
     </header>
   );
