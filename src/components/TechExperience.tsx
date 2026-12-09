@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 import SectionHeading from "./SectionHeading";
 import { EXPERIENCES, EXPERIENCE_DESC, EXPERIENCE_HEADING } from "@/lib/content";
 
@@ -94,10 +95,11 @@ export default function TechExperience() {
           dark
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 [perspective:1200px] lg:grid-cols-3">
           {EXPERIENCES.map((exp, i) => (
             <Reveal key={exp.index} delay={i * 0.1} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-dark bg-navy-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/50 hover:shadow-2xl hover:shadow-blue/20">
+              <TiltCard className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line-dark bg-navy-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/50 hover:shadow-2xl hover:shadow-blue/20">
                 <div className="border-b border-line-dark bg-navy px-6 pt-6 pb-2">
                   <ExperienceVisual kind={exp.visual} />
                 </div>
@@ -111,6 +113,7 @@ export default function TechExperience() {
                   <p className="mt-2 text-sm leading-relaxed text-slate-400">{exp.desc}</p>
                 </div>
               </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

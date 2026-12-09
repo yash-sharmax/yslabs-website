@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
+import TiltCard from "./TiltCard";
 import SectionHeading from "./SectionHeading";
 import { WORK, WORK_DESC, WORK_HEADING } from "@/lib/content";
 
@@ -13,10 +14,11 @@ export default function Work() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading eyebrow="Our Work" title={WORK_HEADING} desc={WORK_DESC} />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className="mt-14 grid gap-5 [perspective:1200px] lg:grid-cols-2">
           {WORK.map((project, i) => (
             <Reveal key={project.name} delay={(i % 2) * 0.1} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue/10">
+              <TiltCard className="h-full">
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-blue/10">
                 <div className="relative flex min-h-[180px] flex-col justify-between overflow-hidden bg-gradient-to-br from-navy via-navy-2 to-navy-3 p-7">
                   <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
                   <div className="relative flex items-start justify-between">
@@ -52,6 +54,7 @@ export default function Work() {
                   </a>
                 </div>
               </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

@@ -61,7 +61,7 @@ export default function Nav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-muted transition-colors hover:text-ink"
+                className="nav-link text-sm font-medium text-muted transition-colors hover:text-ink"
               >
                 {link.label}
               </Link>
@@ -72,10 +72,10 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue hover:shadow-lg hover:shadow-blue/25 sm:inline-flex"
+            className="btn-shine hidden items-center gap-1.5 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-blue hover:shadow-lg hover:shadow-blue/25 sm:inline-flex"
           >
             {NAV_CTA_LABEL}
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowUpRight className="relative z-[2] h-4 w-4" aria-hidden="true" />
           </Link>
           <button
             type="button"
