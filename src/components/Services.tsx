@@ -1,87 +1,39 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
+import { SERVICES, SERVICES_DESC, SERVICES_HEADING } from "@/lib/content";
 
-import { ArrowUpRight } from "lucide-react";
-import {
-  SERVICES,
-  SERVICES_ENQUIRE_LABEL,
-  SERVICES_INDEX,
-  SERVICES_INTRO,
-  SERVICES_LABEL,
-  SERVICES_TITLE,
-  WHATSAPP_URL,
-} from "@/lib/content";
-import { Reveal, SectionHead } from "./Reveal";
-
-/**
- * Services — stacking cards ("ek ke upar ek chade"): each card is
- * position: sticky with an incremental top offset, so as you scroll the
- * next card climbs up and over the previous one. Pure CSS sticky (see
- * .stack-item in globals.css) — no JS scroll listeners, works on phones
- * too. Cards are full-width in the deck, so on sm+ screens the card lays
- * out horizontally (icon + title | description | tags + enquire).
- */
+/** Premium grid of eight service cards, each linking to its detail page. */
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-      <SectionHead index={SERVICES_INDEX} label={SERVICES_LABEL} title={SERVICES_TITLE} />
-      <Reveal delay={0.1}>
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-mute">
-          {SERVICES_INTRO}
-        </p>
-      </Reveal>
+    <section id="services" className="scroll-mt-20 bg-mist py-20 sm:py-28" aria-label="Our services">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading eyebrow="Our Services" title={SERVICES_HEADING} desc={SERVICES_DESC} />
 
-      <div className="mt-12 flex flex-col gap-4">
-        {SERVICES.map((s, i) => (
-          <div
-            key={s.title}
-            className="stack-item"
-            style={{ top: `calc(80px + ${i * 22}px)` }}
-          >
-            <Reveal delay={Math.min(i * 0.08, 0.32)} variant="pop" className="h-full">
-              <div className="spot-card shine-card glass-card group relative flex h-full flex-col gap-5 overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60 sm:flex-row sm:items-center sm:gap-8 sm:p-7">
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-violet to-indigo transition-transform duration-500 group-hover:scale-x-100"
-                />
-                <div className="flex items-center gap-4 sm:w-72 sm:shrink-0">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl border border-line bg-panel-2 text-violet-bright transition-all duration-300 group-hover:rotate-6 group-hover:border-violet/50 group-hover:text-white group-hover:shadow-[0_0_24px_rgba(139,92,246,0.45)]">
-                    <s.icon className="size-6" strokeWidth={1.75} />
-                  </span>
-                  <div>
-                    <span className="font-mono text-xs text-mute/70">{s.index}</span>
-                    <h3 className="font-display text-2xl uppercase leading-tight tracking-wide text-paper">
-                      {s.title}
-                    </h3>
-                  </div>
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((service, i) => (
+            <Reveal key={service.slug} delay={(i % 4) * 0.08} className="h-full">
+              <article className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-blue/40 hover:shadow-xl hover:shadow-blue/10">
+                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue/10 text-blue transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-blue group-hover:to-cyan group-hover:text-white">
+                  <service.icon className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <p className="flex-1 text-sm leading-relaxed text-mute">
-                  {s.desc}
-                </p>
-                <div className="flex flex-col gap-3 sm:shrink-0 sm:items-end">
-                  <div className="flex flex-wrap gap-2 sm:justify-end">
-                    {s.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-line px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-mute transition-colors duration-300 hover:border-violet/50 hover:text-violet-bright"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <a
-                    href={WHATSAPP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-fit items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-all duration-300 hover:gap-2.5 hover:text-violet-bright"
-                  >
-                    {SERVICES_ENQUIRE_LABEL}
-                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                </div>
-              </div>
+                <h3 className="font-display text-lg leading-snug font-bold text-ink">
+                  {service.title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{service.desc}</p>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue transition-all hover:gap-2.5"
+                  aria-label={`Explore ${service.title}`}
+                >
+                  Explore Service
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </article>
             </Reveal>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
