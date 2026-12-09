@@ -38,13 +38,32 @@ export const NAV_CTA_LABEL = "Let's Talk";
 
 /* ----------------------------------- hero ----------------------------------- */
 
-export const HERO_EYEBROW = "React & Next.js — Digital Agency";
-export const HERO_LINES = ["WE BUILD", "DIGITAL", "EXPERIENCES"] as const;
-export const HERO_SUBTEXT =
-  "WE ARE A REACT & NEXT.JS DIGITAL AGENCY CRAFTING HIGH-PERFORMANCE, STRATEGIC, AND SECURE EXPERIENCES FOR AMBITIOUS BRANDS.";
+/* Igloo-style hero: quiet outline wordmark + the interactive YS mark
+   (see IglooMark.tsx) with HUD annotations around it. The mark is the
+   hero — the headline shouts nothing. */
+export const HERO_WORDMARK = "YS Labs";
+export const HERO_TAGLINE = "We build digital experiences.";
+export const HERO_TAGLINE_EMPHASIS = "digital experiences";
 export const HERO_CTA_PRIMARY = "Let's Talk";
 export const HERO_CTA_SECONDARY = "Explore our apps";
 export const HERO_SCROLL_CUE = "Scroll to explore";
+export const HERO_EXPLODE_HINT = "Hover / tap the mark";
+
+export type HudItem = {
+  text: string;
+  /** corner/edge around the mark: tl tr l r bl br */
+  side: "tl" | "tr" | "l" | "r" | "bl" | "br";
+};
+
+/** Real facts only — HUD-style annotations pointing at the mark. */
+export const HERO_HUD: HudItem[] = [
+  { text: "EST. 2026", side: "tl" },
+  { text: "Based in Indore", side: "tr" },
+  { text: "React & Next.js", side: "l" },
+  { text: "06 Services", side: "r" },
+  { text: "04 Products", side: "bl" },
+  { text: "24×7 WhatsApp AI", side: "br" },
+];
 
 export type HeroPillar = { label: string; desc: string };
 export const HERO_PILLARS: HeroPillar[] = [

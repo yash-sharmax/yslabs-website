@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0b;
-  --color-panel: #121214;
-  --color-panel-2: #17171a;
-  --color-paper: #f4f1ea;
-  --color-mute: #a49fb2;
+  /* Igloo mood: cold blue-grey monochrome. Purple stays the single
+     accent / glow colour (it is the brand colour in the logo). */
+  --color-ink: #0a0d11;
+  --color-panel: #0f141a;
+  --color-panel-2: #151b22;
+  --color-paper: #e9edef;
+  --color-mute: #8a97a5;
+  --color-ice: #9fb4c7;
+  --color-frost: #c7d3de;
   --color-violet: #8b5cf6;
   --color-violet-bright: #a78bfa;
   --color-indigo: #6366f1;
-  --color-line: #26262b;
+  --color-line: #1e2833;
 
   --font-display: var(--font-anton), "Anton", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
@@ -28,7 +32,12 @@
 }
 
 @utility text-outline {
-  -webkit-text-stroke: 1.5px rgb(244 241 234 / 0.28);
+  -webkit-text-stroke: 1.5px rgb(233 237 239 / 0.28);
+  color: transparent;
+}
+
+@utility text-outline-ice {
+  -webkit-text-stroke: 1.5px rgb(159 180 199 / 0.4);
   color: transparent;
 }
 
@@ -38,9 +47,10 @@
 }
 
 @utility blueprint-grid {
+  /* cold slate wireframe grid — static, faint */
   background-image:
-    linear-gradient(rgb(139 92 246 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(139 92 246 / 0.07) 1px, transparent 1px);
+    linear-gradient(rgb(148 163 184 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(148 163 184 / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -84,21 +94,21 @@ body {
 
 ::selection {
   background: var(--color-violet);
-  color: #f4f1ea;
+  color: #e9edef;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #0a0d11;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e2a3d;
+  background: #232e3a;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4c3a78;
+  background: #3a4a63;
 }
 
 /* Nav scrolled state — toggled by the single scroll listener in
@@ -106,7 +116,7 @@ body {
    not an animation. */
 #site-nav.is-scrolled {
   border-bottom-color: var(--color-line);
-  background: rgb(10 10 11 / 0.85);
+  background: rgb(10 13 17 / 0.85);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
 }
@@ -194,6 +204,41 @@ body {
   opacity: 1;
 }
 
+/* Igloo mark — SVG pieces that separate on hover / tap (desktop) or tap
+   (mobile), revealing the purple glow core, like Igloo's exploding ice
+   blocks. Transform + opacity only, no mousemove listeners.
+   --explode is 0 assembled / 1 exploded (set by :hover or .exploded).
+   --journey is 0..1 scroll progress, written by the single scroll listener
+   in ScrollEffects — the pieces drift a little further apart as you scroll,
+   the camera-flight feel. Each piece carries its own --dx / --dy. */
+.igloo-mark {
+  --explode: 0;
+  --journey: 0;
+}
+.igloo-mark .piece {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate(
+    calc(var(--dx, 0px) * (var(--explode) + var(--journey) * 0.7)),
+    calc(var(--dy, 0px) * (var(--explode) + var(--journey) * 0.7))
+  );
+}
+.igloo-mark:hover,
+.igloo-mark.exploded {
+  --explode: 1;
+}
+.igloo-mark .core-glow {
+  opacity: calc(var(--explode) * 0.9 + var(--journey) * 0.45);
+  transform: scale(calc(0.6 + var(--explode) * 0.4 + var(--journey) * 0.2));
+  transform-origin: 327px 356px;
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.igloo-mark .constellation {
+  opacity: calc(var(--explode) * 0.9 + var(--journey) * 0.35);
+  transition: opacity 0.6s ease 0.1s;
+}
+
 /* Kill motion for users who ask for it */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -203,5 +248,13 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Igloo mark stays assembled — no explode, no constellation, no glow */
+  .igloo-mark .piece {
+    transform: none !important;
+  }
+  .igloo-mark .core-glow,
+  .igloo-mark .constellation {
+    opacity: 0 !important;
   }
 }

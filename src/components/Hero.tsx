@@ -5,41 +5,18 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import {
   HERO_CTA_PRIMARY,
   HERO_CTA_SECONDARY,
-  HERO_EYEBROW,
-  HERO_LINES,
+  HERO_EXPLODE_HINT,
+  HERO_HUD,
   HERO_PILLARS,
   HERO_SCROLL_CUE,
   HERO_STATS,
-  HERO_SUBTEXT,
+  HERO_TAGLINE,
+  HERO_TAGLINE_EMPHASIS,
+  HERO_WORDMARK,
   WHATSAPP_URL,
+  type HudItem,
 } from "@/lib/content";
-
-/** Headline line — slides up once the preloader is done (CSS transition only). */
-function Line({
-  children,
-  start,
-  delay,
-  className = "",
-}: {
-  children: React.ReactNode;
-  start: boolean;
-  delay: number;
-  className?: string;
-}) {
-  return (
-    <span className={`block overflow-hidden pb-[0.06em] ${className}`}>
-      <span
-        className="block transition-transform duration-700 ease-out"
-        style={{
-          transform: start ? "translateY(0)" : "translateY(112%)",
-          transitionDelay: `${delay}s`,
-        }}
-      >
-        {children}
-      </span>
-    </span>
-  );
-}
+import IglooMark from "./IglooMark";
 
 /** Fade-up helper — opacity + translateY via CSS transition, gated on `start`. */
 function Fade({
@@ -103,81 +80,137 @@ function CountUp({ value, start }: { value: number; start: boolean }) {
   return <span ref={ref}>{String(n).padStart(2, "0")}</span>;
 }
 
-export default function Hero({ start }: { start: boolean }) {
+/* HUD annotation positions around the mark stage (desktop only). */
+const HUD_POS: Record<HudItem["side"], string> = {
+  tl: "left-[2%] top-[6%]",
+  tr: "right-[2%] top-[6%]",
+  l: "left-0 top-1/2 -translate-y-1/2",
+  r: "right-0 top-1/2 -translate-y-1/2",
+  bl: "bottom-[8%] left-[4%]",
+  br: "bottom-[8%] right-[4%]",
+};
+/* Leader line points toward the mark: line after the text on the left
+   side, before the text on the right side. */
+const HUD_LINE_AFTER = new Set(["tl", "l", "bl"]);
+
+function HudLabel({ item }: { item: HudItem }) {
+  const lineAfter = HUD_LINE_AFTER.has(item.side);
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Fade
-          start={start}
-          delay={0.05}
-          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright"
-        >
-          <span className="h-px w-10 bg-violet" aria-hidden />
-          {HERO_EYEBROW}
-        </Fade>
+    <div
+      className={`pointer-events-none absolute flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ice/80 ${HUD_POS[item.side]}`}
+      aria-hidden
+    >
+      {!lineAfter && (
+        <>
+          <span className="h-px w-8 bg-ice/50" />
+          <span className="size-1 rounded-full bg-violet-bright" />
+        </>
+      )}
+      <span>{item.text}</span>
+      {lineAfter && (
+        <>
+          <span className="size-1 rounded-full bg-violet-bright" />
+          <span className="h-px w-8 bg-ice/50" />
+        </>
+      )}
+    </div>
+  );
+}
 
-        <div className="mt-8 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-          {/* left: headline + subtext + CTAs */}
-          <div>
-            <h1 className="font-display text-[clamp(3.4rem,11vw,9.5rem)] uppercase leading-[0.88] tracking-[0.005em] text-paper">
-              <Line start={start} delay={0.1}>
-                {HERO_LINES[0]}
-              </Line>
-              <Line start={start} delay={0.22}>
-                {HERO_LINES[1]}{" "}
-                <span className="gradient-text-violet">{HERO_LINES[2]}</span>
-              </Line>
-            </h1>
+export default function Hero({ start }: { start: boolean }) {
+  const taglineParts = HERO_TAGLINE.split(HERO_TAGLINE_EMPHASIS);
 
-            <Fade start={start} delay={0.5}>
-              <p className="mt-7 max-w-xl text-[13px] font-medium leading-relaxed tracking-[0.06em] text-paper/75 sm:text-sm">
-                {HERO_SUBTEXT}
-              </p>
-            </Fade>
-
-            <Fade start={start} delay={0.62}>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_36px_rgba(139,92,246,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_54px_rgba(139,92,246,0.7)]"
-                >
-                  {HERO_CTA_PRIMARY}
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
-                <a
-                  href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/70 hover:text-violet-bright hover:shadow-[0_0_28px_rgba(139,92,246,0.25)]"
-                >
-                  {HERO_CTA_SECONDARY}
-                  <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-                </a>
-              </div>
-            </Fade>
-          </div>
-
-          {/* right: pillar cards — CSS hover lift only, no tilt tracking */}
-          <div className="flex flex-col gap-4 lg:pt-2">
-            {HERO_PILLARS.map((p, i) => (
-              <Fade key={p.label} start={start} delay={0.55 + i * 0.13}>
-                <div className="spot-card shine-card glass-card group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
-                  <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
-                    <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
-                    {p.label}
-                  </div>
-                  <p className="mt-2 text-[15px] leading-relaxed text-paper/85">
-                    {p.desc}
-                  </p>
-                </div>
-              </Fade>
-            ))}
-          </div>
+  return (
+    <section id="top" className="relative overflow-hidden pt-24 sm:pt-28">
+      {/* mark stage — the Igloo object; ScrollEffects moves this wrapper
+          (parallax + scale) for the scroll journey */}
+      <div id="igloo-mark-wrap" className="relative mx-auto max-w-5xl px-5 will-change-transform sm:px-8">
+        {/* HUD annotations (desktop) */}
+        <div className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden>
+          {HERO_HUD.map((h) => (
+            <HudLabel key={h.text} item={h} />
+          ))}
         </div>
 
-        {/* stats */}
-        <Fade start={start} delay={0.95}>
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4">
+        <Fade start={start} delay={0.1} className="flex justify-center">
+          <IglooMark className="w-[min(72vw,340px)] sm:w-[min(56vw,400px)]" />
+        </Fade>
+
+        {/* HUD annotations (mobile) — compact row under the mark */}
+        <Fade start={start} delay={0.3}>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ice/75 lg:hidden">
+            {HERO_HUD.map((h) => (
+              <span key={h.text} className="flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-violet-bright" />
+                {h.text}
+              </span>
+            ))}
+          </div>
+        </Fade>
+      </div>
+
+      {/* hero copy — fades as the scroll journey progresses */}
+      <div id="igloo-hero-fade" className="mx-auto max-w-7xl px-5 text-center sm:px-8">
+        <Fade start={start} delay={0.35}>
+          <h1 className="text-outline-ice mt-10 select-none font-display text-[clamp(3.4rem,12vw,9rem)] uppercase leading-[0.9] tracking-[0.02em]">
+            {HERO_WORDMARK}
+          </h1>
+        </Fade>
+
+        <Fade start={start} delay={0.5}>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.34em] text-paper/70 sm:text-xs">
+            {taglineParts[0]}
+            <span className="text-violet-bright">{HERO_TAGLINE_EMPHASIS}</span>
+            {taglineParts[1]}
+          </p>
+        </Fade>
+
+        <Fade start={start} delay={0.62}>
+          <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em] text-mute">
+            {HERO_EXPLODE_HINT}
+          </p>
+        </Fade>
+
+        <Fade start={start} delay={0.7}>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_36px_rgba(139,92,246,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_54px_rgba(139,92,246,0.7)]"
+            >
+              {HERO_CTA_PRIMARY}
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/70 hover:text-violet-bright hover:shadow-[0_0_28px_rgba(139,92,246,0.25)]"
+            >
+              {HERO_CTA_SECONDARY}
+              <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </a>
+          </div>
+        </Fade>
+      </div>
+
+      {/* pillars + stats — compact strip under the hero fold */}
+      <div className="mx-auto max-w-7xl px-5 pb-4 pt-14 sm:px-8">
+        <div className="grid gap-4 md:grid-cols-3">
+          {HERO_PILLARS.map((p, i) => (
+            <Fade key={p.label} start={start} delay={0.8 + i * 0.1}>
+              <div className="spot-card shine-card glass-card group h-full rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-6">
+                <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
+                  <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
+                  {p.label}
+                </div>
+                <p className="mt-2 text-[15px] leading-relaxed text-paper/85">{p.desc}</p>
+              </div>
+            </Fade>
+          ))}
+        </div>
+
+        <Fade start={start} delay={1.05}>
+          <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
             {HERO_STATS.map((s) => (
               <div
                 key={s.label}
@@ -198,14 +231,16 @@ export default function Hero({ start }: { start: boolean }) {
           </div>
         </Fade>
 
-        {/* scroll cue */}
-        <Fade start={start} delay={1.15}>
+        {/* thin vertical scroll indicator, bottom-center */}
+        <Fade start={start} delay={1.2}>
           <a
             href="#about"
-            className="group mx-auto mt-12 flex w-fit flex-col items-center gap-2 pb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-violet-bright"
+            className="group mx-auto mt-12 flex w-fit flex-col items-center gap-3 pb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-violet-bright"
           >
             {HERO_SCROLL_CUE}
-            <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-1" />
+            <span className="relative h-12 w-px overflow-hidden bg-line">
+              <span className="absolute left-0 top-0 h-5 w-px bg-violet-bright transition-transform duration-500 group-hover:translate-y-7" />
+            </span>
           </a>
         </Fade>
       </div>

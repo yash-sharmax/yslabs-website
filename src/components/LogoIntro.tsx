@@ -58,7 +58,7 @@ export function LogoIntro({ onDone }: { onDone?: () => void }) {
       </div>
 
       {/* wordmark letters stagger in */}
-      <div className="mt-8 flex overflow-hidden text-[clamp(30px,8vw,46px)] font-light tracking-[0.42em] text-[#f4f1ea]">
+      <div className="mt-8 flex overflow-hidden text-[clamp(30px,8vw,46px)] font-light tracking-[0.42em] text-[#e9edef]">
         {letters.map((ch, i) => (
           <motion.span
             key={i}
