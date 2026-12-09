@@ -92,7 +92,7 @@ export function Wipe({
       {children}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-20 border-l-2 border-violet/70 bg-ink"
+        className="pointer-events-none absolute inset-0 z-20 hidden border-l-2 border-violet/70 bg-ink lg:block"
         style={{
           transform: visible ? "translateX(101%)" : "translateX(0)",
           transition: "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s",

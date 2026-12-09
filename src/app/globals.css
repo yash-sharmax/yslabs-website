@@ -264,6 +264,15 @@ body {
   }
 }
 
+/* On phones the shrink makes stuck cards look narrower than the one
+   climbing over them — disable it below sm so every card stays
+   full-width while stacked. */
+@media (max-width: 639px) {
+  .stack-item {
+    animation: none;
+  }
+}
+
 /* Kill motion for users who ask for it */
 @media (prefers-reduced-motion: reduce) {
   *,
