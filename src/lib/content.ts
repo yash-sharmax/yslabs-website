@@ -1,29 +1,20 @@
 /**
  * src/lib/content.ts — SINGLE SOURCE OF TRUTH for all site content.
  *
- * Corporate redesign (branch redesign-corporate): every section and page
- * renders from this file. Components must not hardcode copy.
+ * Every section on the site (nav, hero, about, work, services, contact,
+ * footer) renders from this file. Components must not hardcode copy.
  *
- * CONTENT INTEGRITY: only real YS Labs facts are used (services, the four
- * real products, real contact details, Indore, Est. 2026). Nothing is
- * invented — no client names, testimonials, statistics or achievements.
+ * ADMIN-READY: the admin panel (built later) will edit this data via
+ * Supabase / API and replace this file as the source. Until then, edit
+ * content here and the whole site updates.
  */
 import {
+  AppWindow,
   Bot,
-  ClipboardList,
   Code2,
-  Compass,
   Database,
   Globe,
-  Layers,
-  Rocket,
-  Search,
-  Smartphone,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Workflow,
-  Wrench,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
@@ -33,260 +24,63 @@ export const EMAIL = "team.yslabs@gmail.com";
 export const PHONE_DISPLAY = "+91 92019 80161";
 export const PHONE_TEL = "tel:+919201980161";
 export const WHATSAPP_DISPLAY = "98268 75811";
-export const WHATSAPP_NUMBER = "919826875811";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
-export const GITHUB_URL = "https://github.com/yash-sharmax";
-export const BASED_LINE = "Based in Indore, India · Est. 2026";
+export const WHATSAPP_URL = "https://wa.me/919826875811";
 
 /* ------------------------------------ nav ----------------------------------- */
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
-  { label: "Solutions", href: "/#experience" },
-  { label: "Our Work", href: "/#work" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Services", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const NAV_CTA_LABEL = "Let's Talk";
 
 /* ----------------------------------- hero ----------------------------------- */
 
-export const HERO_HEADLINE = "Technology That Moves Your Business Forward.";
-export const HERO_DESC =
-  "We build intelligent digital solutions, custom software, AI-powered systems and business automation tools that help businesses grow, operate smarter and move faster.";
-export const HERO_CTA_PRIMARY = "Explore Our Services";
-export const HERO_CTA_SECONDARY = "Discuss Your Project";
+export const HERO_EYEBROW = "React & Next.js — Digital Agency";
+export const HERO_LINES = ["WE BUILD", "DIGITAL", "EXPERIENCES"] as const;
+export const HERO_SUBTEXT =
+  "WE ARE A REACT & NEXT.JS DIGITAL AGENCY CRAFTING HIGH-PERFORMANCE, STRATEGIC, AND SECURE EXPERIENCES FOR AMBITIOUS BRANDS.";
+export const HERO_CTA_PRIMARY = "Let's Talk";
+export const HERO_CTA_SECONDARY = "Explore our apps";
 export const HERO_SCROLL_CUE = "Scroll to explore";
-export const HERO_EYEBROW = "YS Labs — Software & Technology";
 
-/* ------------------------------ introduction -------------------------------- */
-
-export const INTRO_HEADING =
-  "Turning Complex Challenges Into Smart Digital Solutions.";
-export const INTRO_DESC =
-  "We combine software engineering, artificial intelligence and modern technology to create practical solutions that solve real business problems.";
-export const INTRO_EXTRA =
-  "YS Labs is a small software team from Indore. We work mainly with local businesses and schools — the kind of places that still run on paper registers and phone calls. We understand the actual work first, then build the smallest tool that does it well, and stay available when something needs fixing.";
-
-export type ValueProp = { icon: LucideIcon; title: string; desc: string };
-export const VALUE_PROPS: ValueProp[] = [
-  {
-    icon: Sparkles,
-    title: "Innovation-Driven Development",
-    desc: "Modern tools, applied where they actually help — not technology for its own sake.",
-  },
-  {
-    icon: Target,
-    title: "Business-Focused Solutions",
-    desc: "Built around how your business really works, not a generic template.",
-  },
-  {
-    icon: Layers,
-    title: "Scalable Technology",
-    desc: "Systems that start small and grow with you, without needing to be rebuilt.",
-  },
+export type HeroPillar = { label: string; desc: string };
+export const HERO_PILLARS: HeroPillar[] = [
+  { label: "Strategy", desc: "Brand & Digital Strategy" },
+  { label: "Engineering", desc: "Scalable Web Applications" },
+  { label: "Design", desc: "Immersive Interfaces" },
 ];
 
-/* --------------------------------- services --------------------------------- */
-
-export type Service = {
-  slug: string;
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-  longDesc: string;
-  points: string[];
-};
-
-export const SERVICES_HEADING = "Technology Solutions Built Around Your Needs.";
-export const SERVICES_DESC =
-  "From websites and custom software to intelligent automation, we help transform ideas into functional digital products.";
-
-export const SERVICES: Service[] = [
-  {
-    slug: "website-development",
-    icon: Globe,
-    title: "Website Development",
-    desc: "Modern websites and powerful web applications.",
-    longDesc:
-      "Fast, mobile-friendly websites for your business or school — built to load quickly, look professional, and be easy to update. From a simple business website to a full web application.",
-    points: [
-      "Business and school websites",
-      "Mobile-friendly, fast loading",
-      "Easy to update and maintain",
-    ],
-  },
-  {
-    slug: "software-development",
-    icon: Code2,
-    title: "Software Development",
-    desc: "Custom software designed around business requirements.",
-    longDesc:
-      "Custom software, from idea to launch — designed around your requirements, built, tested, and supported after delivery. We handle setup and training too.",
-    points: [
-      "Built for your exact workflow",
-      "Idea to launch, including setup",
-      "Training and ongoing support",
-    ],
-  },
-  {
-    slug: "erp-crm-solutions",
-    icon: Database,
-    title: "ERP & CRM Solutions",
-    desc: "Integrated systems for managing business operations.",
-    longDesc:
-      "One system for your daily operations — records, billing and reports, instead of scattered registers and sheets. And a single place to track every customer and lead, with follow-ups so no enquiry is forgotten.",
-    points: [
-      "Records, billing and reports in one place",
-      "Customer and lead tracking",
-      "Follow-ups so nothing is forgotten",
-    ],
-  },
-  {
-    slug: "ai-solutions",
-    icon: Bot,
-    title: "AI Solutions",
-    desc: "Intelligent applications, assistants and AI integrations.",
-    longDesc:
-      "AI assistants that work for your business — including AI chatbots on your WhatsApp business number that answer customers, capture leads and book meetings, 24×7.",
-    points: [
-      "AI chatbots & WhatsApp automation",
-      "Lead capture and meeting booking",
-      "Available 24×7",
-    ],
-  },
-  {
-    slug: "business-automation",
-    icon: Workflow,
-    title: "Business Automation",
-    desc: "Automated workflows and business processes.",
-    longDesc:
-      "Automated workflows for the repetitive work — messages, reminders, follow-ups and record-keeping — so your team spends time on the work that matters.",
-    points: [
-      "Automated messages and reminders",
-      "Follow-up workflows",
-      "Less manual, repetitive work",
-    ],
-  },
-  {
-    slug: "application-development",
-    icon: Smartphone,
-    title: "Application Development",
-    desc: "Android, iOS and cross-platform applications.",
-    longDesc:
-      "Cross-platform mobile apps built with Flutter — one codebase for Android and iOS. Our own apps (Life Game, MathMitra and Staff Manager) are built this way and run live today.",
-    points: [
-      "Android and iOS from one codebase",
-      "Built with Flutter",
-      "Our own apps run live today",
-    ],
-  },
-  {
-    slug: "digital-solutions",
-    icon: Layers,
-    title: "Digital Solutions",
-    desc: "Digital transformation and business digitization.",
-    longDesc:
-      "Moving your business from paper registers and phone calls to simple digital tools — attendance, fees, stock, enquiries — digitized step by step, without disruption.",
-    points: [
-      "Paper processes digitized step by step",
-      "Attendance, fees, stock and enquiries",
-      "Practical, not overwhelming",
-    ],
-  },
-  {
-    slug: "technical-consulting",
-    icon: Compass,
-    title: "Technical Consulting",
-    desc: "Technical planning, architecture and solution design.",
-    longDesc:
-      "Not sure what to build? We help you plan — what you actually need, what it should do, and the simplest technical approach to get there before any code is written.",
-    points: [
-      "Understand your requirements first",
-      "Clear technical approach and plan",
-      "Honest advice on what to build",
-    ],
-  },
+export type Stat = { value: string; count?: number; label: string };
+export const HERO_STATS: Stat[] = [
+  { value: "06", count: 6, label: "Services, done properly" },
+  { value: "04", count: 4, label: "Live products" },
+  { value: "24×7", label: "AI support on WhatsApp" },
+  { value: "01", count: 1, label: "Team that answers you" },
 ];
 
-/* ------------------------- featured tech experience ------------------------- */
+/* ------------------------------ services shuffle ---------------------------- */
+/* The shuffle strip cycles the 6 service titles from SERVICES below —
+   no separate marquee copy to keep in sync. */
 
-export const EXPERIENCE_HEADING = "Beyond Traditional Software.";
-export const EXPERIENCE_DESC =
-  "Three capabilities, one connected approach to building digital products.";
+/* ----------------------------------- about ---------------------------------- */
 
-export type Experience = {
-  index: string;
-  eyebrow: string;
-  title: string;
-  desc: string;
-  visual: "neural" | "automation" | "ecosystem";
-};
-
-export const EXPERIENCES: Experience[] = [
-  {
-    index: "01",
-    eyebrow: "Artificial Intelligence",
-    title: "Intelligence That Understands Your Business.",
-    desc: "AI assistants that answer customers, capture leads and keep working while you focus on the business itself.",
-    visual: "neural",
-  },
-  {
-    index: "02",
-    eyebrow: "Intelligent Automation",
-    title: "Automate Processes. Unlock Possibilities.",
-    desc: "Workflows that move information on their own — messages, reminders and follow-ups, without manual chasing.",
-    visual: "automation",
-  },
-  {
-    index: "03",
-    eyebrow: "Connected Digital Systems",
-    title: "One Connected Ecosystem. Endless Possibilities.",
-    desc: "Websites, apps and AI tools that share the same data — one connected system instead of scattered tools.",
-    visual: "ecosystem",
-  },
+export const ABOUT_INDEX = "01";
+export const ABOUT_LABEL = "About";
+export const ABOUT_TITLE = "Small team. Real support.";
+export const ABOUT_PARAGRAPHS = [
+  "YS Labs is a small software team from Indore, operating at the intersection of design, technology, and strategy. We build tools and experiences that are bold, reliable, and uncompromising.",
+  "Driven by impact. We work mainly with local businesses and schools — the kind of places that still run on paper registers and phone calls. We understand the actual work first, then build the smallest tool that does it well, and stay available when something needs fixing.",
 ];
+export const ABOUT_RUN_BY = "Run by Yash Sharma — BTech, Medicaps University, Indore";
 
-/* ------------------------------- how we work -------------------------------- */
-
-export const PROCESS_HEADING = "From Idea to Implementation.";
-export const PROCESS_DESC =
-  "A simple, honest process — you always know what is happening and what comes next.";
-
-export type ProcessStep = {
-  index: string;
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-};
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    index: "01",
-    icon: Search,
-    title: "Understand",
-    desc: "We understand your requirements and business challenges.",
-  },
-  {
-    index: "02",
-    icon: ClipboardList,
-    title: "Plan",
-    desc: "We define the solution, features and technical approach.",
-  },
-  {
-    index: "03",
-    icon: Code2,
-    title: "Develop",
-    desc: "Our team builds and tests the solution.",
-  },
-  {
-    index: "04",
-    icon: Rocket,
-    title: "Deliver",
-    desc: "We implement the solution and support the agreed delivery process.",
-  },
+export const ABOUT_PROMISES = [
+  "Built for your workflow, not a template",
+  "You own your data and your tool",
+  "Fast, honest support on WhatsApp",
+  "Clear pricing, no hidden costs",
 ];
 
 /* ----------------------------------- work ----------------------------------- */
@@ -299,12 +93,14 @@ export type WorkItem = {
   tagline: string;
   desc: string;
   href: string;
+  featured?: boolean;
   cta: string;
 };
 
-export const WORK_HEADING = "Turning Ideas Into Reality.";
-export const WORK_DESC =
-  "Explore selected digital projects and solutions developed by our team.";
+export const WORK_INDEX = "02";
+export const WORK_LABEL = "Our work";
+export const WORK_TITLE = "Tools we've built. Live today.";
+export const WORK_INTRO = "Apps we built and run ourselves. Try them — they are live.";
 
 export const WORK: WorkItem[] = [
   {
@@ -314,6 +110,7 @@ export const WORK: WorkItem[] = [
     tagline: "Every app, in one place",
     desc: "Browse and install all our apps from the YS Store.",
     href: "/store",
+    featured: true,
     cta: "Visit YS Store",
   },
   {
@@ -348,74 +145,154 @@ export const WORK: WorkItem[] = [
   },
 ];
 
-/* ------------------------------- why choose us ------------------------------ */
+/* --------------------------------- services --------------------------------- */
 
-export const WHY_HEADING = "Technology With a Purpose.";
-export const WHY_DESC =
-  "We are a small team, and that is the point — you talk to the people who actually build your product, and we stay responsible for it after it goes live.";
+export type Service = {
+  index: string;
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  tags: string[];
+};
 
-export type WhyFeature = { icon: LucideIcon; title: string; desc: string };
-export const WHY_FEATURES: WhyFeature[] = [
+export const SERVICES_INDEX = "03";
+export const SERVICES_LABEL = "What we do";
+export const SERVICES_TITLE = "Six services. Done properly.";
+export const SERVICES_INTRO =
+  "No jargon, no hidden costs. Pick what your business needs — we build it, set it up, and stay on WhatsApp when you need us.";
+export const SERVICES_ENQUIRE_LABEL = "Enquire";
+
+export const SERVICES: Service[] = [
   {
-    icon: Target,
-    title: "Business-Centric Approach",
-    desc: "We start from your work and your customers — not from a feature list.",
+    index: "01",
+    icon: Globe,
+    title: "Website Development",
+    desc: "Fast, mobile-friendly websites for your business or school — built to load quickly and easy to update.",
+    tags: ["Business sites", "School sites", "Landing pages"],
   },
   {
-    icon: Wrench,
-    title: "Custom-Built Solutions",
-    desc: "Built for your workflow, not a template. You own your data and your tool.",
+    index: "02",
+    icon: Database,
+    title: "ERP Systems",
+    desc: "One system for your daily operations — records, billing and reports, instead of scattered registers and sheets.",
+    tags: ["Records", "Billing", "Reports"],
   },
   {
-    icon: Layers,
-    title: "Modern Technology Stack",
-    desc: "React, Next.js, TypeScript, Flutter and Supabase — modern tools, used where they fit.",
+    index: "03",
+    icon: Users,
+    title: "CRM",
+    desc: "Keep track of every customer and lead in one place, with follow-ups so no enquiry is forgotten.",
+    tags: ["Leads", "Follow-ups", "Inbox"],
   },
   {
-    icon: TrendingUp,
-    title: "Scalable Architecture",
-    desc: "Systems that start small and grow with you, without needing to be rebuilt.",
+    index: "04",
+    icon: AppWindow,
+    title: "Custom Web Applications",
+    desc: "Tools built for your exact workflow — attendance, fees, stock, or anything else you run on paper today.",
+    tags: ["Attendance", "Fees", "Stock"],
+  },
+  {
+    index: "05",
+    icon: Bot,
+    title: "AI Chatbots & WhatsApp Automation",
+    desc: "An AI assistant on your WhatsApp business number that answers customers, captures leads and books meetings — 24×7.",
+    tags: ["WhatsApp bot", "Lead capture", "24×7"],
+  },
+  {
+    index: "06",
+    icon: Code2,
+    title: "Software Development",
+    desc: "Custom software, from idea to launch — including setup, training and ongoing support.",
+    tags: ["Idea to launch", "Training", "Support"],
   },
 ];
 
 /* ---------------------------------- contact --------------------------------- */
 
-export const CONTACT_HEADING = "Have an Idea? Let's Build Something Meaningful.";
-export const CONTACT_DESC =
-  "Whether you're planning a new digital product, improving business operations or exploring AI-powered solutions, our team is ready to understand your vision.";
-export const CONTACT_CTA_PRIMARY = "Start a Project";
-export const CONTACT_CTA_SECONDARY = "Contact Our Team";
-export const CONTACT_FORM_TITLE = "Send an enquiry";
-export const CONTACT_FORM_NOTE =
-  "Fill in the form and it opens WhatsApp with your enquiry ready to send — no account needed.";
-
-export const SERVICE_OPTIONS = SERVICES.map((s) => s.title);
+export const CONTACT_INDEX = "04";
+export const CONTACT_LABEL = "Contact";
+export const CONTACT_TITLE = "Ready to build?";
+export const CONTACT_INTRO =
+  "Tell us what you need — a website, an app, or an AI assistant for your business. We reply on WhatsApp.";
+export const CONTACT_CTA_TITLE = "Have a project in mind?";
+export const CONTACT_CTA_SUB = "Message us — it takes a minute.";
+export const CONTACT_CTA_LABEL = "Chat on WhatsApp";
+export const CONTACT_BASED_LINE =
+  "Based in Indore · Available for select projects · Est. 2026";
 
 /* ---------------------------------- footer ---------------------------------- */
 
 export const FOOTER_ABOUT =
-  "YS Labs builds websites, custom software, AI tools and business systems for real businesses — from Indore, supported on WhatsApp.";
-export const FOOTER_QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/work" },
-  { label: "Contact", href: "/contact" },
+  "Websites, apps & AI tools for real businesses. Built in Indore, supported on WhatsApp.";
+export const FOOTER_PILLS = ["Next.js", "TypeScript", "Tailwind"];
+export const FOOTER_COPYRIGHT = "© 2026 YS Labs — Built with React & Next.js";
+export const FOOTER_CREDIT = "Built by Yash Sharma";
+
+/* ------------------------------ how we work ------------------------------- */
+
+export const HOW_WE_WORK_LABEL = "HOW WE WORK";
+export const HOW_WE_WORK_TITLE = "How we work.";
+
+export type WorkStep = { title: string; desc: string };
+
+export const HOW_WE_WORK: WorkStep[] = [
+  {
+    title: "Discover",
+    desc: "We listen first — your work, your customers, and what is slow or broken today.",
+  },
+  {
+    title: "Design",
+    desc: "We sketch the simplest flow that fits how you actually work, not a bloated system.",
+  },
+  {
+    title: "Build",
+    desc: "We build it, set it up for you, and test it together before it goes live.",
+  },
+  {
+    title: "Launch",
+    desc: "We go live with you — and stay on WhatsApp when you need help.",
+  },
 ];
-export const FOOTER_SERVICES = SERVICES.slice(0, 5).map((s) => ({
-  label: s.title,
-  href: `/services/${s.slug}`,
-}));
-export const FOOTER_COPYRIGHT = "© 2026 YS Labs. All rights reserved.";
 
-/* ---------------------------------- about page ------------------------------ */
+/* ----------------------------------- faq ----------------------------------- */
 
-export const ABOUT_HEADING = "A small team building useful software.";
-export const ABOUT_INTRO =
-  "YS Labs is a small software team from Indore, run by Yash Sharma — BTech, Medicaps University, Indore. We build websites, custom software, AI tools and business systems for local businesses and schools.";
-export const ABOUT_APPROACH_TITLE = "How we approach every project";
-export const ABOUT_APPROACH_DESC =
-  "We listen first — your work, your customers, and what is slow or broken today. Then we design the simplest flow that fits how you actually work, build it, test it together with you, and stay available on WhatsApp after it goes live.";
-export const ABOUT_VISION_TITLE = "Our vision";
-export const ABOUT_VISION_DESC =
-  "To help the businesses and schools around us run on modern, simple tools — without needing a big budget or a big team to maintain them.";
+export const FAQ_LABEL = "FAQ";
+export const FAQ_TITLE = "Questions, answered.";
+
+export type FaqItem = { q: string; a: string };
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: "What services do you offer?",
+    a: "Website development, ERP systems, CRM, custom web applications, AI chatbots & WhatsApp automation, and software development.",
+  },
+  {
+    q: "How do I start a project?",
+    a: `Message us on WhatsApp at ${WHATSAPP_DISPLAY} or email ${EMAIL} — tell us what you need and we will take it from there.`,
+  },
+  {
+    q: "Do you work with schools?",
+    a: "Yes — we build websites, ERP and CRM systems for schools and small businesses in Indore.",
+  },
+  {
+    q: "Where are you based?",
+    a: "Indore, India. We take on select projects and support everything we build on WhatsApp.",
+  },
+];
+
+/* ------------------------------ tech stack -------------------------------- */
+
+export const TECH_MARQUEE_LABEL = "Built with";
+export const TECH_STACK = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Supabase",
+  "Flutter",
+  "Dart",
+];
+
+/* --------------------------- scroll / back to top -------------------------- */
+
+export const BACK_TO_TOP_LABEL = "Back to top";

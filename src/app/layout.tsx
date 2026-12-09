@@ -1,53 +1,60 @@
 import type { Metadata } from "next";
-import { Inter, Sora } from "next/font/google";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
+import { Anton, Inter, JetBrains_Mono } from "next/font/google";
+import Background from "@/components/Background";
+import ScrollEffects from "@/components/ScrollEffects";
 import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
-const sora = Sora({
-  variable: "--font-sora",
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.yslabs.xyz"),
-  title: "YS Labs — Technology That Moves Your Business Forward",
+  title: "YS Labs — We Build Digital Experiences",
   description:
-    "We build intelligent digital solutions, custom software, AI-powered systems and business automation tools that help businesses grow, operate smarter and move faster.",
+    "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.",
   keywords: [
     "YS Labs",
     "website development Indore",
-    "software development",
     "ERP systems",
     "CRM",
-    "AI solutions",
-    "business automation",
-    "app development",
+    "custom web applications",
+    "AI chatbot",
+    "WhatsApp automation",
+    "software development",
   ],
   openGraph: {
     type: "website",
     url: "https://www.yslabs.xyz/",
     siteName: "YS Labs",
-    title: "YS Labs — Technology That Moves Your Business Forward",
+    title: "YS Labs — We Build Digital Experiences",
     description:
-      "We build intelligent digital solutions, custom software, AI-powered systems and business automation tools that help businesses grow, operate smarter and move faster.",
+      "We build websites, apps & AI tools for real businesses. Small team from Indore, real support on WhatsApp.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "YS Labs — Technology That Moves Your Business Forward",
+    title: "YS Labs — We Build Digital Experiences",
     description:
-      "We build intelligent digital solutions, custom software, AI-powered systems and business automation tools that help businesses grow, operate smarter and move faster.",
+      "We build websites, apps & AI tools for real businesses. Small team from Indore, real support on WhatsApp.",
   },
   robots: {
     index: true,
@@ -61,13 +68,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sora.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-white font-sans text-ink antialiased">
-        <SmoothScroll />
+    <html
+      lang="en"
+      className={`${anton.variable} ${inter.variable} ${jetbrains.variable}`}
+    >
+      <body className="min-h-screen bg-ink font-sans text-paper antialiased">
+        <Background />
+        <ScrollEffects />
         <ScrollProgress />
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <BackToTop />
+        <div className="relative z-10">{children}</div>
       </body>
     </html>
   );

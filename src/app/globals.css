@@ -1,135 +1,277 @@
 @import "tailwindcss";
 
 @theme {
-  --color-white: #ffffff;
-  --color-mist: #f5f7fa;
-  --color-mist-2: #eef2f7;
-  --color-navy: #101827;
-  --color-navy-2: #16213a;
-  --color-navy-3: #1b2947;
-  --color-blue: #2563eb;
-  --color-blue-dark: #1d4ed8;
-  --color-cyan: #06b6d4;
-  --color-ink: #111827;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-line-dark: #263449;
+  --color-ink: #0a0a0b;
+  --color-panel: #121214;
+  --color-panel-2: #17171a;
+  --color-paper: #f4f1ea;
+  --color-mute: #a49fb2;
+  --color-violet: #8b5cf6;
+  --color-violet-bright: #a78bfa;
+  --color-indigo: #6366f1;
+  --color-line: #26262b;
 
-  --font-display: var(--font-sora), "Sora", system-ui, sans-serif;
+  --font-display: var(--font-anton), "Anton", "Arial Narrow", sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
-  /* Slow float for the lightweight SVG core fallback */
-  --animate-float-slow: float-slow 7s ease-in-out infinite;
-  --animate-float-slower: float-slow 9s ease-in-out -3s infinite;
-  --animate-spin-slower: spin 26s linear infinite;
-  --animate-dash-flow: dash-flow 2.6s linear infinite;
-  --animate-pulse-node: pulse-node 2.8s ease-in-out infinite;
+  /* Services shuffle — slot-machine roll: 7 slots (6 services + the first
+     repeated) so the loop from the last slot back to the first is seamless.
+     Each service holds ~2s, then rolls up in 0.5s. Transform only. */
+  --animate-shuffle-roll: shuffle-roll 15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
-  @keyframes float-slow {
+  @keyframes shuffle-roll {
     0%,
-    100% {
+    13.33% {
       transform: translateY(0);
     }
-    50% {
-      transform: translateY(-12px);
+    16.67%,
+    30% {
+      transform: translateY(-14.2857%);
     }
-  }
-  @keyframes dash-flow {
-    to {
-      stroke-dashoffset: -28;
+    33.33%,
+    46.67% {
+      transform: translateY(-28.5714%);
     }
-  }
-  @keyframes pulse-node {
-    0%,
+    50%,
+    63.33% {
+      transform: translateY(-42.8571%);
+    }
+    66.67%,
+    80% {
+      transform: translateY(-57.1429%);
+    }
+    83.33%,
+    96.67% {
+      transform: translateY(-71.4286%);
+    }
     100% {
-      opacity: 0.45;
-    }
-    50% {
-      opacity: 1;
+      transform: translateY(-85.7143%);
     }
   }
+}
+
+@utility text-outline {
+  -webkit-text-stroke: 1.5px rgb(244 241 234 / 0.28);
+  color: transparent;
+}
+
+@utility text-outline-violet {
+  -webkit-text-stroke: 1.5px rgb(167 139 250 / 0.55);
+  color: transparent;
+}
+
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(rgb(139 92 246 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(139 92 246 / 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility glass-card {
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.05),
+    rgb(255 255 255 / 0.015)
+  );
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+  /* faint static glass edge highlight — top light catch, no animation */
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 -1px 0 rgb(255 255 255 / 0.03);
+}
+
+@utility gradient-text-violet {
+  background-image: linear-gradient(
+    100deg,
+    #a78bfa,
+    #8b5cf6 35%,
+    #6366f1 60%,
+    #c4b5fd 85%,
+    #a78bfa
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 body {
-  background-color: #ffffff;
-  color: #111827;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  overflow-x: hidden;
 }
 
 ::selection {
-  background: rgb(37 99 235 / 0.16);
-  color: #111827;
+  background: var(--color-violet);
+  color: #f4f1ea;
 }
 
-/* Thin, quiet scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5f7fa;
+  background: #0a0a0b;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #2e2a3d;
   border-radius: 8px;
-  border: 2px solid #f5f7fa;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #4c3a78;
 }
 
-/* Dotted grid texture for light sections */
-@utility bg-grid-light {
-  background-image:
-    radial-gradient(circle, rgb(17 24 39 / 0.08) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Nav scrolled state — toggled by the single scroll listener in
+   ScrollEffects (adds .is-scrolled past 24px). Static backdrop-blur,
+   not an animation. */
+#site-nav.is-scrolled {
+  border-bottom-color: var(--color-line);
+  background: rgb(10 10 11 / 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.35);
 }
 
-/* Dotted grid texture for navy sections */
-@utility bg-grid-dark {
-  background-image:
-    radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1px);
-  background-size: 22px 22px;
+/* Shining glass card — a diagonal white sheen that sweeps across the card
+   on hover only (transform + opacity, no blur, no infinite loop, so it
+   stays light). Add .shine-card to any card. */
+.shine-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine-card::after {
+  content: "";
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgb(255 255 255 / 0.16),
+    transparent
+  );
+  transform: translateX(-240%) skewX(-18deg);
+  opacity: 0;
+  transition:
+    transform 0.8s ease,
+    opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.shine-card:hover::after {
+  transform: translateX(460%) skewX(-18deg);
+  opacity: 1;
 }
 
-/* Soft blue glow blob (static, no animation) */
-@utility glow-blue {
+/* Button shine sweep (hover only, CSS transition — no infinite animation) */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgb(255 255 255 / 0.35),
+    transparent
+  );
+  transform: translateX(-220%) skewX(-18deg);
+  transition: transform 0.7s ease;
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(320%) skewX(-18deg);
+}
+
+/* Spotlight card: JS sets --mx / --my (px) */
+.spot-card {
+  position: relative;
+}
+.spot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background: radial-gradient(
-    closest-side,
-    rgb(37 99 235 / 0.14),
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(139 92 246 / 0.18),
     transparent 70%
   );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
 }
-@utility glow-cyan {
-  background: radial-gradient(
-    closest-side,
-    rgb(6 182 212 / 0.14),
-    transparent 70%
-  );
+.spot-card:hover::before {
+  opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Scroll journey — pinned hero (desktop, tall viewports only).
+   The hero sits in a 145vh track and sticks for the last 45vh of it while
+   the content wrapper (pulled up -45vh) slides over it — a camera-flight
+   feel. Shorter screens get normal flow: nothing is pinned, nothing clips.
+   Transform + opacity only; the motion itself is driven by the single
+   scroll listener in ScrollEffects. */
+@media (min-width: 1024px) and (min-height: 940px) {
+  .hero-pin-track {
+    height: 145vh;
   }
+  .hero-pin-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .journey-content {
+    margin-top: -45vh;
+  }
+}
+
+/* Services stacking cards — each card is sticky with an incremental top
+   offset (set inline per card), so as you scroll the next card climbs up
+   and over the previous one. Pure CSS sticky; works on phones too.
+   The slight scale-down of a card as it gets covered is a progressive
+   enhancement via a scroll-driven animation (Chrome/Edge/Safari 26+,
+   Firefox 144+); without it the overlap still works exactly the same. */
+.stack-item {
+  position: sticky;
+}
+@supports (animation-timeline: view()) {
+  .stack-item {
+    animation: stack-shrink linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes stack-shrink {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(0.94);
+    }
+  }
+}
+
+/* Kill motion for users who ask for it */
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
