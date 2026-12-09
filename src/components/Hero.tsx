@@ -1,25 +1,42 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { WHATSAPP_URL } from "@/lib/data";
+import {
+  HERO_CTA_PRIMARY,
+  HERO_CTA_SECONDARY,
+  HERO_EYEBROW,
+  HERO_LINES,
+  HERO_PILLARS,
+  HERO_SCROLL_CUE,
+  HERO_STATS,
+  HERO_SUBTEXT,
+  WHATSAPP_URL,
+} from "@/lib/content";
+import Magnetic from "./Magnetic";
+import TiltCard from "./TiltCard";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function Line({
   children,
+  start,
   delay,
+  className = "",
 }: {
   children: React.ReactNode;
+  start: boolean;
   delay: number;
+  className?: string;
 }) {
   return (
-    <span className="block overflow-hidden pb-[0.08em]">
+    <span className={`block overflow-hidden pb-[0.06em] ${className}`}>
       <motion.span
         className="block"
-        initial={{ y: "110%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay, ease: EASE }}
+        initial={{ y: "112%" }}
+        animate={start ? { y: 0 } : { y: "112%" }}
+        transition={{ duration: 0.95, delay, ease: EASE }}
       >
         {children}
       </motion.span>
@@ -27,106 +44,183 @@ function Line({
   );
 }
 
-export default function Hero() {
+/** Counts 0 -> value once in view (numeric stats only). */
+function CountUp({ value, start }: { value: number; start: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!start || !inView) return;
+    const controls = animate(0, value, {
+      duration: 1.4,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (v) => setN(Math.round(v)),
+    });
+    return () => controls.stop();
+  }, [start, inView, value]);
   return (
-    <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
-      {/* ambient glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-lime/[0.07] blur-[120px]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent"
-      />
+    <span ref={ref}>{String(n).padStart(2, "0")}</span>
+  );
+}
+
+export default function Hero({ start }: { start: boolean }) {
+  const reduce = useReducedMotion();
+
+  return (
+    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
+      {/* floating squares */}
+      {!reduce && (
+        <>
+          <motion.span
+            aria-hidden
+            className="absolute right-[8%] top-[16%] size-4 border border-violet/50 bg-violet/20"
+            animate={{ y: [0, -16, 0], rotate: [0, 12, 0] }}
+            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.span
+            aria-hidden
+            className="absolute bottom-[24%] left-[3%] hidden size-6 border border-indigo/40 bg-indigo/10 md:block"
+            animate={{ y: [0, 14, 0], rotate: [0, -10, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.span
+            aria-hidden
+            className="absolute right-[42%] top-[58%] size-3 bg-violet/60"
+            animate={{ y: [0, -10, 0], opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </>
+      )}
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-mute"
+          animate={start ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.7, delay: 0.05 }}
+          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright"
         >
-          <span>
-            <span className="text-lime">●</span>&nbsp;&nbsp;YS Labs — Indore,
-            India
-          </span>
-          <span className="hidden sm:inline">Websites · Apps · AI Tools</span>
-          <span className="hidden md:inline">Est. 2026</span>
+          <span className="h-px w-10 bg-violet" aria-hidden />
+          {HERO_EYEBROW}
         </motion.div>
 
-        <h1 className="mt-8 font-display text-[clamp(2.9rem,9.5vw,8.5rem)] font-extrabold leading-[0.92] tracking-[-0.03em] text-paper">
-          <Line delay={0.15}>We build websites,</Line>
-          <Line delay={0.27}>
-            apps &{" "}
-            <em className="font-serif font-normal italic tracking-normal text-lime">
-              AI tools
-            </em>
-          </Line>
-          <Line delay={0.39}>
-            for <span className="text-outline">real businesses.</span>
-          </Line>
-        </h1>
+        <div className="mt-8 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
+          {/* left: headline + subtext + CTAs */}
+          <div>
+            <h1 className="font-display text-[clamp(3.4rem,11vw,9.5rem)] uppercase leading-[0.88] tracking-[0.005em] text-paper">
+              <Line start={start} delay={0.1}>
+                {HERO_LINES[0]}
+              </Line>
+              <Line start={start} delay={0.22}>
+                {HERO_LINES[1]}{" "}
+                <span className="gradient-text-violet animate-gradient-pan">
+                  {HERO_LINES[2]}
+                </span>
+              </Line>
+            </h1>
 
-        <div className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
-            className="max-w-xl text-base leading-relaxed text-mute sm:text-lg"
-          >
-            YS Labs is a small software team from Indore. We build practical
-            tools — websites, billing &amp; attendance systems, and AI
-            assistants — and we support what we build.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 22 }}
+              animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+              transition={{ duration: 0.8, delay: 0.5, ease: EASE }}
+              className="mt-7 max-w-xl text-[13px] font-medium leading-relaxed tracking-[0.06em] text-paper/75 sm:text-sm"
+            >
+              {HERO_SUBTEXT}
+            </motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.65, ease: EASE }}
-            className="flex flex-wrap items-center gap-3"
-          >
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            <motion.div
+              initial={{ opacity: 0, y: 22 }}
+              animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+              transition={{ duration: 0.8, delay: 0.62, ease: EASE }}
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
-              Chat on WhatsApp
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors duration-300 hover:border-lime hover:text-lime"
-            >
-              Explore our apps
-              <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
-            </a>
-          </motion.div>
+              <Magnetic strength={0.35}>
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-shine group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-7 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_36px_rgba(139,92,246,0.45)] transition-shadow duration-300 hover:shadow-[0_0_54px_rgba(139,92,246,0.7)]"
+                >
+                  {HERO_CTA_PRIMARY}
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.3}>
+                <a
+                  href="#work"
+                  className="group inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/70 hover:text-violet-bright hover:shadow-[0_0_28px_rgba(139,92,246,0.25)]"
+                >
+                  {HERO_CTA_SECONDARY}
+                  <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                </a>
+              </Magnetic>
+            </motion.div>
+          </div>
+
+          {/* right: pillar cards */}
+          <div className="flex flex-col gap-4 lg:pt-2">
+            {HERO_PILLARS.map((p, i) => (
+              <motion.div
+                key={p.label}
+                initial={{ opacity: 0, x: 48 }}
+                animate={start ? { opacity: 1, x: 0 } : { opacity: 0, x: 48 }}
+                transition={{ duration: 0.8, delay: 0.55 + i * 0.13, ease: EASE }}
+              >
+                <TiltCard className="glass-card group rounded-2xl p-6 transition-colors duration-300 hover:border-violet/50 sm:p-7">
+                  <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
+                    <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
+                    {p.label}
+                  </div>
+                  <p className="mt-2 text-[15px] leading-relaxed text-paper/85">
+                    {p.desc}
+                  </p>
+                </TiltCard>
+              </motion.div>
+            ))}
+          </div>
         </div>
 
+        {/* stats */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.85 }}
-          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-20 md:grid-cols-4"
+          initial={{ opacity: 0, y: 24 }}
+          animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          transition={{ duration: 0.8, delay: 0.95, ease: EASE }}
+          className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4"
         >
-          {[
-            ["06", "Services, done properly"],
-            ["04", "Live products"],
-            ["24×7", "AI support on WhatsApp"],
-            ["01", "Team that answers you"],
-          ].map(([num, label]) => (
-            <div key={label} className="bg-panel px-5 py-5">
-              <div className="font-display text-3xl font-extrabold text-paper">
-                {num}
+          {HERO_STATS.map((s) => (
+            <div
+              key={s.label}
+              className="group bg-panel px-5 py-5 transition-colors duration-300 hover:bg-panel-2"
+            >
+              <div className="font-display text-3xl text-paper transition-colors duration-300 group-hover:text-violet-bright sm:text-4xl">
+                {s.count !== undefined ? (
+                  <CountUp value={s.count} start={start} />
+                ) : (
+                  s.value
+                )}
               </div>
               <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
-                {label}
+                {s.label}
               </div>
             </div>
           ))}
         </motion.div>
+
+        {/* scroll cue */}
+        <motion.a
+          href="#about"
+          initial={{ opacity: 0 }}
+          animate={start ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 1.15 }}
+          className="group mx-auto mt-12 flex w-fit flex-col items-center gap-2 pb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-violet-bright"
+        >
+          {HERO_SCROLL_CUE}
+          <motion.span
+            animate={reduce ? undefined : { y: [0, 6, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ArrowDown className="size-4" />
+          </motion.span>
+        </motion.a>
       </div>
     </section>
   );

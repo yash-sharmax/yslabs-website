@@ -12,7 +12,13 @@
  */
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from "framer-motion";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -102,8 +108,76 @@ export function LogoIntro({ onDone }: { onDone?: () => void }) {
   );
 }
 
-/** Plain mark for nav / footer (no intro animation). */
-export function LogoMark({ className = "h-9 w-auto" }: { className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/ys-mark.png" alt="YS Labs" className={className} draggable={false} />;
+/**
+ * Plain mark for nav / footer. With `interactive`, hovering tilts the mark
+ * toward the cursor, intensifies its violet glow and sweeps a shine across
+ * it — the same hover feel as the logo-animation demo.
+ */
+export function LogoMark({
+  className = "h-9 w-auto",
+  interactive = false,
+}: {
+  className?: string;
+  interactive?: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [hovered, setHovered] = useState(false);
+  const [shineKey, setShineKey] = useState(0);
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 220, damping: 16, mass: 0.4 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 16, mass: 0.4 });
+
+  if (!interactive || reduce) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src="/ys-mark.png" alt="YS Labs" className={className} draggable={false} />;
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      className="relative overflow-hidden"
+      style={{
+        rotateX: srx,
+        rotateY: sry,
+        transformPerspective: 600,
+        filter: hovered
+          ? "drop-shadow(0 0 16px rgba(139, 92, 246, 0.65))"
+          : "drop-shadow(0 0 0 rgba(139, 92, 246, 0))",
+        transition: "filter 0.35s ease",
+      }}
+      onMouseMove={(e) => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        ry.set(px * 22);
+        rx.set(-py * 22);
+      }}
+      onMouseEnter={() => {
+        setHovered(true);
+        setShineKey((k) => k + 1);
+      }}
+      onMouseLeave={() => {
+        setHovered(false);
+        rx.set(0);
+        ry.set(0);
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/ys-mark.png" alt="YS Labs" className={className} draggable={false} />
+      {shineKey > 0 && (
+        <motion.span
+          key={shineKey}
+          aria-hidden
+          className="pointer-events-none absolute inset-y-[-10%] left-0 w-[45%] bg-gradient-to-r from-transparent via-white/50 to-transparent mix-blend-screen"
+          initial={{ x: "-220%", skewX: -18 }}
+          animate={{ x: "320%", skewX: -18 }}
+          transition={{ duration: 0.7, ease: "easeInOut" }}
+        />
+      )}
+    </motion.div>
+  );
 }

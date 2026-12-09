@@ -1,4 +1,4 @@
-import { MARQUEE_ITEMS } from "@/lib/data";
+import { MARQUEE_ROW_1, MARQUEE_ROW_2 } from "@/lib/content";
 
 function Row({ items, outline = false }: { items: string[]; outline?: boolean }) {
   const content = [...items, ...items];
@@ -7,13 +7,13 @@ function Row({ items, outline = false }: { items: string[]; outline?: boolean })
       {content.map((item, i) => (
         <span key={i} className="flex items-center">
           <span
-            className={`whitespace-nowrap px-6 font-display text-2xl font-bold uppercase tracking-tight sm:text-3xl ${
+            className={`whitespace-nowrap px-6 font-display text-2xl uppercase tracking-wide sm:text-3xl ${
               outline ? "text-outline" : ""
             }`}
           >
             {item}
           </span>
-          <span className="text-lime" aria-hidden>
+          <span className="text-violet-bright" aria-hidden>
             ✦
           </span>
         </span>
@@ -24,14 +24,14 @@ function Row({ items, outline = false }: { items: string[]; outline?: boolean })
 
 export default function Marquee() {
   return (
-    <div className="mt-16 overflow-hidden border-y border-line sm:mt-24" aria-hidden>
-      <div className="flex w-max animate-marquee bg-lime py-3 text-ink">
-        <Row items={MARQUEE_ITEMS} />
-        <Row items={MARQUEE_ITEMS} />
+    <div className="mt-4 overflow-hidden border-y border-line sm:mt-8" aria-hidden>
+      <div className="flex w-max animate-marquee bg-gradient-to-r from-violet via-[#7c4dff] to-indigo py-3 text-white hover:[animation-play-state:paused]">
+        <Row items={MARQUEE_ROW_1} />
+        <Row items={MARQUEE_ROW_1} />
       </div>
-      <div className="flex w-max animate-marquee-rev bg-ink py-3">
-        <Row items={["YS Labs", "Websites", "Apps", "AI Tools", "Indore"]} outline />
-        <Row items={["YS Labs", "Websites", "Apps", "AI Tools", "Indore"]} outline />
+      <div className="flex w-max animate-marquee-rev bg-ink py-3 hover:[animation-play-state:paused]">
+        <Row items={MARQUEE_ROW_2} outline />
+        <Row items={MARQUEE_ROW_2} outline />
       </div>
     </div>
   );
