@@ -19,7 +19,7 @@ export default function Work() {
           {WORK.map((w, i) => (
             <Reveal key={w.name} delay={(i % 2) * 0.1} className="h-full">
               <div
-                className={`spot-card group relative h-full overflow-hidden rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
+                className={`spot-card shine-card group relative h-full overflow-hidden rounded-2xl border p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
                   w.featured
                     ? "border-violet/50 bg-violet/[0.07] hover:border-violet"
                     : "border-line bg-panel hover:border-violet/60"

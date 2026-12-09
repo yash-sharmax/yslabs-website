@@ -3,20 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Reveal — a light scroll reveal: a plain CSS opacity + translate fade,
- * triggered once by an IntersectionObserver. No framer-motion, no blur,
- * no scale, no rotation — transform and opacity only.
+ * useInViewOnce — fires once when the element enters the viewport.
+ * IntersectionObserver only; no scroll listeners. Respects
+ * prefers-reduced-motion (visible immediately).
  */
-export function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+function useInViewOnce<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -39,14 +31,34 @@ export function Reveal({
     return () => io.disconnect();
   }, []);
 
+  return [ref, visible] as const;
+}
+
+/**
+ * Reveal — a light scroll reveal: a plain CSS opacity + translate fade,
+ * triggered once by an IntersectionObserver. No framer-motion, no blur,
+ * no scale, no rotation — transform and opacity only. `delay` staggers
+ * items in a grid so cards appear one by one.
+ */
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const [ref, visible] = useInViewOnce<HTMLDivElement>();
+
   return (
     <div
       ref={ref}
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(12px)",
-        transition: `opacity 0.5s ease ${delay}s, transform 0.5s ease ${delay}s`,
+        transform: visible ? "translateY(0)" : "translateY(16px)",
+        transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
       }}
     >
       {children}
@@ -54,6 +66,11 @@ export function Reveal({
   );
 }
 
+/**
+ * SectionHead — a stronger entrance for section headers: the label line
+ * slides up out of a clip while a violet rule grows in, then the heading
+ * rises out of its own clip. Transform + opacity only, fires once.
+ */
 export function SectionHead({
   index,
   label,
@@ -63,14 +80,45 @@ export function SectionHead({
   label: string;
   title: ReactNode;
 }) {
+  const [ref, visible] = useInViewOnce<HTMLDivElement>();
+  const ease = "cubic-bezier(0.22, 1, 0.36, 1)";
+
   return (
-    <Reveal>
-      <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright">
-        [ {index} / {label} ]
+    <div ref={ref}>
+      {/* label line: growing rule + text rising out of a clip */}
+      <div className="overflow-hidden pb-1">
+        <div
+          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(120%)",
+            transition: `opacity 0.5s ease, transform 0.6s ${ease}`,
+          }}
+        >
+          <span
+            aria-hidden
+            className="h-px w-10 origin-left bg-violet"
+            style={{
+              transform: visible ? "scaleX(1)" : "scaleX(0)",
+              transition: `transform 0.6s ${ease} 0.05s`,
+            }}
+          />
+          [ {index} / {label} ]
+        </div>
       </div>
-      <h2 className="mt-5 font-display text-4xl uppercase leading-[0.95] tracking-[0.01em] text-paper sm:text-5xl lg:text-6xl">
-        {title}
-      </h2>
-    </Reveal>
+      {/* heading: rises out of a clip, slightly after the label */}
+      <div className="overflow-hidden pb-[0.08em]">
+        <h2
+          className="mt-5 font-display text-4xl uppercase leading-[0.95] tracking-[0.01em] text-paper sm:text-5xl lg:text-6xl"
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? "translateY(0)" : "translateY(28px)",
+            transition: `opacity 0.6s ease 0.1s, transform 0.7s ${ease} 0.1s`,
+          }}
+        >
+          {title}
+        </h2>
+      </div>
+    </div>
   );
 }

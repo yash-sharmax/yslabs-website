@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import Background from "@/components/Background";
+import ScrollEffects from "@/components/ScrollEffects";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
 import "./globals.css";
@@ -73,6 +74,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-ink font-sans text-paper antialiased">
         <Background />
+        <ScrollEffects />
         <ScrollProgress />
         <BackToTop />
         <div className="relative z-10">{children}</div>

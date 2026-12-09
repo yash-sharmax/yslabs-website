@@ -161,7 +161,7 @@ export default function Hero({ start }: { start: boolean }) {
           <div className="flex flex-col gap-4 lg:pt-2">
             {HERO_PILLARS.map((p, i) => (
               <Fade key={p.label} start={start} delay={0.55 + i * 0.13}>
-                <div className="spot-card glass-card group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
+                <div className="spot-card shine-card glass-card group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
                   <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
                     <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
                     {p.label}

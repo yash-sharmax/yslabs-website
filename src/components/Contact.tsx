@@ -75,7 +75,7 @@ export default function Contact() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {CONTACTS.map((c, i) => (
             <Reveal key={c.label} delay={0.1 + i * 0.07} className="h-full">
-              <div className="spot-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
+              <div className="spot-card shine-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
                 <a
                   href={c.href}
                   {...(c.external
@@ -132,6 +132,7 @@ export default function Contact() {
 
       <footer className="overflow-hidden border-t border-line">
         <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8">
+          <Reveal>
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             <div>
               <Logo />
@@ -178,6 +179,8 @@ export default function Contact() {
               </a>
             </nav>
           </div>
+          </Reveal>
+          <Reveal delay={0.1}>
           <div className="mt-10 flex items-center justify-center gap-4 opacity-90">
             <LogoMark interactive className="h-14 w-auto sm:h-16" />
             <span className="font-sans text-2xl font-semibold tracking-[0.32em] text-paper sm:text-3xl">
@@ -190,10 +193,13 @@ export default function Contact() {
           >
             YS Labs
           </div>
+          </Reveal>
+          <Reveal delay={0.15}>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
             <span>{FOOTER_COPYRIGHT}</span>
             <span>{FOOTER_CREDIT}</span>
           </div>
+          </Reveal>
         </div>
       </footer>
     </>

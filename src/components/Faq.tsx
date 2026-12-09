@@ -26,7 +26,7 @@ export default function Faq() {
           return (
             <Reveal key={item.q} delay={i * 0.06}>
               <div
-                className={`glass-card overflow-hidden rounded-2xl transition-colors duration-300 ${
+                className={`glass-card shine-card overflow-hidden rounded-2xl transition-colors duration-300 ${
                   isOpen ? "border-violet/60" : ""
                 }`}
               >

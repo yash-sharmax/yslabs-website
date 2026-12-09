@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_CTA_LABEL, NAV_LINKS, WHATSAPP_URL } from "@/lib/content";
 import { LogoMark } from "./LogoIntro";
@@ -17,23 +17,12 @@ export function Logo() {
 }
 
 export default function Nav() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "border-b border-line bg-ink/85 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
-      }`}
+      id="site-nav"
+      className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-all duration-300"
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <Logo />

@@ -22,7 +22,7 @@ export default function HowWeWork() {
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {HOW_WE_WORK.map((step, i) => (
           <Reveal key={step.title} delay={i * 0.08} className="h-full">
-            <div className="glass-card group relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
+            <div className="glass-card shine-card group relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
               <div
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-violet to-indigo transition-transform duration-500 group-hover:scale-x-100"
