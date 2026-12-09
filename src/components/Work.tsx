@@ -3,7 +3,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { WORK, WORK_INDEX, WORK_INTRO, WORK_LABEL, WORK_TITLE } from "@/lib/content";
 import { Reveal, SectionHead } from "./Reveal";
-import TiltCard from "./TiltCard";
 
 export default function Work() {
   return (
@@ -19,8 +18,8 @@ export default function Work() {
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {WORK.map((w, i) => (
             <Reveal key={w.name} delay={(i % 2) * 0.1} className="h-full">
-              <TiltCard
-                className={`group relative h-full overflow-hidden rounded-2xl border p-7 transition-colors duration-300 sm:p-8 ${
+              <div
+                className={`spot-card group relative h-full overflow-hidden rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
                   w.featured
                     ? "border-violet/50 bg-violet/[0.07] hover:border-violet"
                     : "border-line bg-panel hover:border-violet/60"
@@ -53,7 +52,7 @@ export default function Work() {
                     {w.cta} →
                   </div>
                 </a>
-              </TiltCard>
+              </div>
             </Reveal>
           ))}
         </div>

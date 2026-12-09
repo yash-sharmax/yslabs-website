@@ -17,27 +17,30 @@ The design follows Yash's UI mockup and his YS logo (black Y + purple/blue
 gradient S in a hexagon):
 
 - **Dark theme** — ground `#0A0A0B`, warm off-white ink `#F4F1EA`, hairline
-  1px borders, animated blueprint grid + drifting violet glow orbs + animated
-  film grain. The background visibly moves.
+  1px borders, STATIC blueprint grid + static violet glow orbs. The
+  background does not move — the site is built light on purpose so it runs
+  smoothly on low-end phones.
 - **Purple accent** — violet `#8B5CF6` → indigo `#6366F1` gradient, used for
-  actions, highlights, glows and the "EXPERIENCES" headline shimmer.
+  actions, highlights, glows and the static "EXPERIENCES" headline gradient.
 - **Type does the work** — Anton (giant condensed display) + Inter (body) +
   JetBrains Mono (labels/meta), all via `next/font/google`. Display type up
   to ~9.5rem, uppercase, tight leading.
-- **Motion everywhere** — logo preloader (the YS mark assembles from two
-  halves, glow pulse, shine sweep, wordmark letters stagger) with a curtain
-  reveal; staggered hero line reveals; scroll reveals on every section;
-  magnetic buttons; custom cursor (dot + ring, pointer:fine only); Lenis
-  smooth scrolling; tilt + spotlight cards; hover shine sweeps on buttons;
-  marquees that pause on hover. `prefers-reduced-motion` disables the motion.
+- **Light motion only** — fast logo preloader (~1.5s max, the YS mark
+  assembles from two halves, wordmark letters stagger in), staggered hero
+  line reveals, simple CSS opacity fades on scroll, CSS-only hover (lift,
+  glow, shine sweeps on buttons), and ONE slow CSS marquee that pauses on
+  hover. No Lenis, no custom cursor, no magnetic buttons, no 3D tilt, no
+  film grain, no drifting orbs, no animated background lines, no mousemove
+  listeners anywhere. Only transform and opacity are animated.
+  `prefers-reduced-motion` disables the motion.
 - **The YS logo** lives at `public/ys-mark.png` (transparent PNG processed
   from Yash's logo: Y recoloured off-white for the dark theme, purple/blue S
   gradient kept). It appears in the preloader (`LogoIntro`), nav and footer
-  (`LogoMark`, with cursor-following 3D tilt + glow + shine on hover), and as
+  (`LogoMark`, with a CSS-only hover scale + glow), and as
   the favicon (`src/app/icon.png`).
 
-Sections: preloader · sticky nav · animated hero (with Strategy /
-Engineering / Design pillar cards + live stats) · marquee strips · 01 About ·
+Sections: preloader · sticky nav · hero (with Strategy /
+Engineering / Design pillar cards + live stats) · one marquee strip · 01 About ·
 02 Our work (YS Store, Life Game, MathMitra, Staff Manager — real links) ·
 03 Services (6 real services) · 04 Contact · footer.
 

@@ -24,8 +24,6 @@ import {
 import { Reveal, SectionHead } from "./Reveal";
 import { Logo } from "./Nav";
 import { LogoMark } from "./LogoIntro";
-import Magnetic from "./Magnetic";
-import TiltCard from "./TiltCard";
 
 const CONTACTS = [
   {
@@ -77,7 +75,7 @@ export default function Contact() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {CONTACTS.map((c, i) => (
             <Reveal key={c.label} delay={0.1 + i * 0.07} className="h-full">
-              <TiltCard className="glass-card group flex h-full flex-col rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
+              <div className="spot-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
                 <a
                   href={c.href}
                   {...(c.external
@@ -100,7 +98,7 @@ export default function Contact() {
                     <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </a>
-              </TiltCard>
+              </div>
             </Reveal>
           ))}
         </div>
@@ -113,17 +111,15 @@ export default function Contact() {
                 {CONTACT_CTA_SUB}
               </span>
             </p>
-            <Magnetic strength={0.35} className="shrink-0">
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_32px_rgba(139,92,246,0.4)] transition-shadow duration-300 hover:shadow-[0_0_48px_rgba(139,92,246,0.65)]"
-              >
-                {CONTACT_CTA_LABEL}
-                <ArrowUpRight className="size-4" />
-              </a>
-            </Magnetic>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine inline-flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_32px_rgba(139,92,246,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_48px_rgba(139,92,246,0.65)]"
+            >
+              {CONTACT_CTA_LABEL}
+              <ArrowUpRight className="size-4" />
+            </a>
           </div>
         </Reveal>
 

@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { FAQ_ITEMS, FAQ_LABEL, FAQ_TITLE } from "@/lib/content";
 import { Reveal } from "./Reveal";
 
-/** FAQ — accordion with only true answers, all copy from content.ts. */
+/** FAQ — accordion with only true answers, all copy from content.ts. CSS-only open/close (grid-rows trick), no JS animation library. */
 export default function Faq() {
   const [open, setOpen] = useState(0);
 
@@ -50,20 +49,17 @@ export default function Faq() {
                     <Plus className="size-4" />
                   </span>
                 </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <p className="px-5 pb-6 text-sm leading-relaxed text-mute sm:px-6 sm:text-base">
-                        {item.a}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-6 text-sm leading-relaxed text-mute sm:px-6 sm:text-base">
+                      {item.a}
+                    </p>
+                  </div>
+                </div>
               </div>
             </Reveal>
           );

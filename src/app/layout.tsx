@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Inter, JetBrains_Mono } from "next/font/google";
 import Background from "@/components/Background";
-import Cursor from "@/components/Cursor";
-import SmoothScroll from "@/components/SmoothScroll";
 import ScrollProgress from "@/components/ScrollProgress";
 import BackToTop from "@/components/BackToTop";
 import "./globals.css";
@@ -73,11 +71,9 @@ export default function RootLayout({
       lang="en"
       className={`${anton.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="grain min-h-screen bg-ink font-sans text-paper antialiased">
+      <body className="min-h-screen bg-ink font-sans text-paper antialiased">
         <Background />
         <ScrollProgress />
-        <Cursor />
-        <SmoothScroll />
         <BackToTop />
         <div className="relative z-10">{children}</div>
       </body>

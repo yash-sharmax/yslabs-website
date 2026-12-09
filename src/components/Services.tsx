@@ -11,7 +11,6 @@ import {
   WHATSAPP_URL,
 } from "@/lib/content";
 import { Reveal, SectionHead } from "./Reveal";
-import TiltCard from "./TiltCard";
 
 export default function Services() {
   return (
@@ -26,7 +25,7 @@ export default function Services() {
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((s, i) => (
           <Reveal key={s.title} delay={(i % 3) * 0.08} className="h-full">
-            <TiltCard className="glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60 sm:p-7">
+            <div className="spot-card glass-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60 sm:p-7">
               <div
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-violet to-indigo transition-transform duration-500 group-hover:scale-x-100"
@@ -60,7 +59,7 @@ export default function Services() {
                 {SERVICES_ENQUIRE_LABEL}
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </TiltCard>
+            </div>
           </Reveal>
         ))}
       </div>
