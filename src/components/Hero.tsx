@@ -105,7 +105,10 @@ function CountUp({ value, start }: { value: number; start: boolean }) {
 
 export default function Hero({ start }: { start: boolean }) {
   return (
-    <section id="top" className="relative overflow-hidden pt-28 sm:pt-36">
+    <section
+      id="hero-stage"
+      className="relative overflow-hidden pt-28 will-change-transform sm:pt-36 lg:pt-24"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Fade
           start={start}
@@ -119,7 +122,7 @@ export default function Hero({ start }: { start: boolean }) {
         <div className="mt-8 grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           {/* left: headline + subtext + CTAs */}
           <div>
-            <h1 className="font-display text-[clamp(3.4rem,11vw,9.5rem)] uppercase leading-[0.88] tracking-[0.005em] text-paper">
+            <h1 className="font-display text-[clamp(3.4rem,11vw,9.5rem)] uppercase leading-[0.88] tracking-[0.005em] text-paper lg:text-[clamp(3.4rem,9vw,8.5rem)]">
               <Line start={start} delay={0.1}>
                 {HERO_LINES[0]}
               </Line>
@@ -177,7 +180,7 @@ export default function Hero({ start }: { start: boolean }) {
 
         {/* stats */}
         <Fade start={start} delay={0.95}>
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4">
+          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4 lg:mt-10">
             {HERO_STATS.map((s) => (
               <div
                 key={s.label}
@@ -202,7 +205,7 @@ export default function Hero({ start }: { start: boolean }) {
         <Fade start={start} delay={1.15}>
           <a
             href="#about"
-            className="group mx-auto mt-12 flex w-fit flex-col items-center gap-2 pb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-violet-bright"
+            className="group mx-auto mt-12 flex w-fit flex-col items-center gap-2 pb-10 font-mono text-[10px] uppercase tracking-[0.3em] text-mute transition-colors hover:text-violet-bright lg:mt-8 lg:pb-6"
           >
             {HERO_SCROLL_CUE}
             <ArrowDown className="size-4 transition-transform duration-300 group-hover:translate-y-1" />

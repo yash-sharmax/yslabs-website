@@ -194,6 +194,27 @@ body {
   opacity: 1;
 }
 
+/* Scroll journey — pinned hero (desktop, tall viewports only).
+   The hero sits in a 145vh track and sticks for the last 45vh of it while
+   the content wrapper (pulled up -45vh) slides over it — a camera-flight
+   feel. Shorter screens get normal flow: nothing is pinned, nothing clips.
+   Transform + opacity only; the motion itself is driven by the single
+   scroll listener in ScrollEffects. */
+@media (min-width: 1024px) and (min-height: 940px) {
+  .hero-pin-track {
+    height: 145vh;
+  }
+  .hero-pin-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .journey-content {
+    margin-top: -45vh;
+  }
+}
+
 /* Kill motion for users who ask for it */
 @media (prefers-reduced-motion: reduce) {
   *,

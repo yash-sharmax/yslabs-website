@@ -67,6 +67,37 @@ export function Reveal({
 }
 
 /**
+ * Wipe — a chapter transition: when a section enters the viewport, an
+ * ink panel with a violet leading edge sweeps away to the right, revealing
+ * the section beneath like a scene change. Transform only, fires once via
+ * IntersectionObserver, pointer-events-none so it never blocks clicks.
+ * The section's own staggered Reveals keep working underneath it.
+ */
+export function Wipe({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const [ref, visible] = useInViewOnce<HTMLDivElement>();
+
+  return (
+    <div ref={ref} className={`relative ${className ?? ""}`}>
+      {children}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-20 border-l-2 border-violet/70 bg-ink"
+        style={{
+          transform: visible ? "translateX(101%)" : "translateX(0)",
+          transition: "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.05s",
+        }}
+      />
+    </div>
+  );
+}
+
+/**
  * SectionHead — a stronger entrance for section headers: the label line
  * slides up out of a clip while a violet rule grows in, then the heading
  * rises out of its own clip. Transform + opacity only, fires once.
