@@ -96,7 +96,7 @@ export function LogoIntro({ onDone }: { onDone?: () => void }) {
         transition={{ duration: 0.8, delay: 1.95 }}
         onAnimationComplete={() => onDone?.()}
       >
-        We build <span className="font-semibold text-[#a78bfa]">digital weapons</span>
+        We build <span className="font-semibold text-[#a78bfa]">digital experiences</span>
       </motion.p>
     </div>
   );
