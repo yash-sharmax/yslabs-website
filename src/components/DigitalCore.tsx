@@ -79,7 +79,7 @@ function CoreScene({ scrubRef }: { scrubRef: ScrubRef }) {
       pc.updateProjectionMatrix();
       lastFov.current = fov;
     }
-    camera.position.z = 7.2 - p * 3.6;
+    camera.position.z = 5.8 - p * 2.4;
     camera.position.x = p * 1.6;
     camera.position.y = 0.4 + p * 0.9;
     camera.lookAt(0, 0, 0);
@@ -278,7 +278,7 @@ export default function DigitalCore({ scrubRef }: { scrubRef: ScrubRef }) {
     <div ref={wrapRef} className="h-full w-full" aria-hidden="true">
       <Canvas
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0.4, 7.2], fov: 40 }}
+        camera={{ position: [0, 0.4, 5.8], fov: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         frameloop={active ? "always" : "never"}
       >
