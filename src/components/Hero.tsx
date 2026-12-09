@@ -41,24 +41,28 @@ function Line({
   );
 }
 
-/** Fade-up helper — opacity + translateY via CSS transition, gated on `start`. */
+/** Fade-up helper — opacity + translateY via CSS transition, gated on `start`.
+ * `pop` adds a slight scale (0.97 -> 1) for a stronger card entrance. */
 function Fade({
   start,
   delay,
   className = "",
   children,
+  pop = false,
 }: {
   start: boolean;
   delay: number;
   className?: string;
   children: React.ReactNode;
+  pop?: boolean;
 }) {
+  const hidden = pop ? "translateY(20px) scale(0.97)" : "translateY(16px)";
   return (
     <div
       className={className}
       style={{
         opacity: start ? 1 : 0,
-        transform: start ? "translateY(0)" : "translateY(16px)",
+        transform: start ? "translateY(0) scale(1)" : hidden,
         transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
       }}
     >
@@ -160,10 +164,12 @@ export default function Hero({ start }: { start: boolean }) {
             </Fade>
           </div>
 
-          {/* right: pillar cards — CSS hover lift only, no tilt tracking */}
-          <div className="flex flex-col gap-4 lg:pt-2">
+          {/* right: pillar cards — stronger staggered pop entrance; the
+              whole column also rises very slightly with scroll (see
+              ScrollEffects, #hero-pillars). CSS hover lift only, no tilt. */}
+          <div id="hero-pillars" className="flex flex-col gap-4 will-change-transform lg:pt-2">
             {HERO_PILLARS.map((p, i) => (
-              <Fade key={p.label} start={start} delay={0.55 + i * 0.13}>
+              <Fade key={p.label} start={start} delay={0.55 + i * 0.15} pop>
                 <div className="spot-card shine-card glass-card group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
                   <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
                     <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
@@ -178,25 +184,30 @@ export default function Hero({ start }: { start: boolean }) {
           </div>
         </div>
 
-        {/* stats */}
-        <Fade start={start} delay={0.95}>
+        {/* stats — each cell pops in one by one (staggered), count-up kept */}
+        <Fade start={start} delay={0.9}>
           <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4 lg:mt-10">
-            {HERO_STATS.map((s) => (
-              <div
+            {HERO_STATS.map((s, i) => (
+              <Fade
                 key={s.label}
-                className="group bg-panel px-5 py-5 transition-colors duration-300 hover:bg-panel-2"
+                start={start}
+                delay={0.95 + i * 0.1}
+                pop
+                className="group bg-panel transition-colors duration-300 hover:bg-panel-2"
               >
-                <div className="font-display text-3xl text-paper transition-colors duration-300 group-hover:text-violet-bright sm:text-4xl">
-                  {s.count !== undefined ? (
-                    <CountUp value={s.count} start={start} />
-                  ) : (
-                    s.value
-                  )}
+                <div className="px-5 py-5">
+                  <div className="font-display text-3xl text-paper transition-colors duration-300 group-hover:text-violet-bright sm:text-4xl">
+                    {s.count !== undefined ? (
+                      <CountUp value={s.count} start={start} />
+                    ) : (
+                      s.value
+                    )}
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
+                    {s.label}
+                  </div>
                 </div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
-                  {s.label}
-                </div>
-              </div>
+              </Fade>
             ))}
           </div>
         </Fade>

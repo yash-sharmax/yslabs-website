@@ -74,7 +74,7 @@ export default function Contact() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {CONTACTS.map((c, i) => (
-            <Reveal key={c.label} delay={0.1 + i * 0.07} className="h-full">
+            <Reveal key={c.label} delay={0.1 + i * 0.1} variant="pop" className="h-full">
               <div className="spot-card shine-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
                 <a
                   href={c.href}

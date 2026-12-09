@@ -61,19 +61,9 @@ export const HERO_STATS: Stat[] = [
   { value: "01", count: 1, label: "Team that answers you" },
 ];
 
-/* ---------------------------------- marquee --------------------------------- */
-
-export const MARQUEE_ROW_1 = [
-  "Website Development",
-  "ERP Systems",
-  "CRM",
-  "Custom Web Apps",
-  "AI Chatbots",
-  "WhatsApp Automation",
-  "Software Development",
-];
-
-export const MARQUEE_ROW_2 = ["YS Labs", "Websites", "Apps", "AI Tools", "Indore"];
+/* ------------------------------ services shuffle ---------------------------- */
+/* The shuffle strip cycles the 6 service titles from SERVICES below —
+   no separate marquee copy to keep in sync. */
 
 /* ----------------------------------- about ---------------------------------- */
 

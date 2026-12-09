@@ -4,7 +4,7 @@ import { useState } from "react";
 import Preloader from "@/components/Preloader";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
+import ServiceShuffle from "@/components/ServiceShuffle";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import Services from "@/components/Services";
@@ -34,7 +34,7 @@ export default function Home() {
       {/* Chapters — solid ink + blueprint grid so they slide over the
           receding hero as one continuous story. */}
       <div className="journey-content blueprint-grid relative z-10 bg-ink">
-        <Marquee />
+        <ServiceShuffle />
         <Wipe>
           <About />
         </Wipe>

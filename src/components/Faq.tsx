@@ -24,7 +24,7 @@ export default function Faq() {
         {FAQ_ITEMS.map((item, i) => {
           const isOpen = open === i;
           return (
-            <Reveal key={item.q} delay={i * 0.06}>
+            <Reveal key={item.q} delay={i * 0.08} variant="pop">
               <div
                 className={`glass-card shine-card overflow-hidden rounded-2xl transition-colors duration-300 ${
                   isOpen ? "border-violet/60" : ""

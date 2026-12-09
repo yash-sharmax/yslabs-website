@@ -31,7 +31,7 @@ export default function About() {
 
         <div className="flex flex-col justify-center gap-3">
           {ABOUT_PROMISES.map((p, i) => (
-            <Reveal key={p} delay={0.1 + i * 0.06}>
+            <Reveal key={p} delay={0.1 + i * 0.08} variant="pop">
               <div className="group flex items-center gap-4 rounded-2xl border border-line bg-panel px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet/50 hover:shadow-[0_0_28px_rgba(139,92,246,0.18)]">
                 <span className="grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet to-indigo text-white transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
                   <Check className="size-4" strokeWidth={3} />

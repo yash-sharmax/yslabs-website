@@ -29,6 +29,7 @@ export default function ScrollEffects() {
     const orbs = document.getElementById("bg-orbs");
     const track = document.getElementById("hero-pin");
     const stage = document.getElementById("hero-stage");
+    const pillars = document.getElementById("hero-pillars");
 
     let raf = 0;
     const update = () => {
@@ -40,6 +41,10 @@ export default function ScrollEffects() {
         // content feels like it floats over it. Tiny rates, hard caps.
         if (grid) grid.style.transform = `translate3d(0, ${Math.min(y * 0.02, 24)}px, 0)`;
         if (orbs) orbs.style.transform = `translate3d(0, ${Math.min(y * 0.06, 48)}px, 0)`;
+        // Hero pillar cards rise very slightly against the scroll, like
+        // they float a touch slower than the page. Capped at 20px.
+        if (pillars)
+          pillars.style.transform = `translate3d(0, ${(-Math.min(y * 0.05, 20)).toFixed(1)}px, 0)`;
         // Journey: while the hero is pinned (track is 145vh, viewport is
         // 100vh, so the pin lasts 45vh of scroll), the hero pulls back —
         // scales down slightly, drifts up a touch, and fades — as the next

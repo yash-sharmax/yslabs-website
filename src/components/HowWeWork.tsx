@@ -21,7 +21,7 @@ export default function HowWeWork() {
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {HOW_WE_WORK.map((step, i) => (
-          <Reveal key={step.title} delay={i * 0.08} className="h-full">
+          <Reveal key={step.title} delay={i * 0.1} variant="pop" className="h-full">
             <div className="glass-card shine-card group relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
               <div
                 aria-hidden

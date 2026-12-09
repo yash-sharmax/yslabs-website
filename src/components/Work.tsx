@@ -17,7 +17,7 @@ export default function Work() {
 
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {WORK.map((w, i) => (
-            <Reveal key={w.name} delay={(i % 2) * 0.1} className="h-full">
+            <Reveal key={w.name} delay={i * 0.12} variant="pop" className="h-full">
               <div
                 className={`spot-card shine-card group relative h-full overflow-hidden rounded-2xl border p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
                   w.featured

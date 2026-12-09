@@ -37,19 +37,24 @@ function useInViewOnce<T extends HTMLElement>() {
 /**
  * Reveal — a light scroll reveal: a plain CSS opacity + translate fade,
  * triggered once by an IntersectionObserver. No framer-motion, no blur,
- * no scale, no rotation — transform and opacity only. `delay` staggers
- * items in a grid so cards appear one by one.
+ * no rotation — transform and opacity only. `delay` staggers items in a
+ * grid so cards appear one by one. `variant="pop"` adds a slight scale
+ * (0.97 -> 1) for a stronger card entrance; "rise" is the plain fade-up.
  */
 export function Reveal({
   children,
   delay = 0,
   className,
+  variant = "rise",
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
+  variant?: "rise" | "pop";
 }) {
   const [ref, visible] = useInViewOnce<HTMLDivElement>();
+  const hidden =
+    variant === "pop" ? "translateY(20px) scale(0.97)" : "translateY(16px)";
 
   return (
     <div
@@ -57,7 +62,7 @@ export function Reveal({
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(16px)",
+        transform: visible ? "translateY(0) scale(1)" : hidden,
         transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
       }}
     >

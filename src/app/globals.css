@@ -15,14 +15,38 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
-  --animate-marquee: marquee 48s linear infinite;
+  /* Services shuffle — slot-machine roll: 7 slots (6 services + the first
+     repeated) so the loop from the last slot back to the first is seamless.
+     Each service holds ~2s, then rolls up in 0.5s. Transform only. */
+  --animate-shuffle-roll: shuffle-roll 15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
+  @keyframes shuffle-roll {
+    0%,
+    13.33% {
+      transform: translateY(0);
     }
-    to {
-      transform: translateX(-50%);
+    16.67%,
+    30% {
+      transform: translateY(-14.2857%);
+    }
+    33.33%,
+    46.67% {
+      transform: translateY(-28.5714%);
+    }
+    50%,
+    63.33% {
+      transform: translateY(-42.8571%);
+    }
+    66.67%,
+    80% {
+      transform: translateY(-57.1429%);
+    }
+    83.33%,
+    96.67% {
+      transform: translateY(-71.4286%);
+    }
+    100% {
+      transform: translateY(-85.7143%);
     }
   }
 }
@@ -212,6 +236,31 @@ body {
   }
   .journey-content {
     margin-top: -45vh;
+  }
+}
+
+/* Services stacking cards — each card is sticky with an incremental top
+   offset (set inline per card), so as you scroll the next card climbs up
+   and over the previous one. Pure CSS sticky; works on phones too.
+   The slight scale-down of a card as it gets covered is a progressive
+   enhancement via a scroll-driven animation (Chrome/Edge/Safari 26+,
+   Firefox 144+); without it the overlap still works exactly the same. */
+.stack-item {
+  position: sticky;
+}
+@supports (animation-timeline: view()) {
+  .stack-item {
+    animation: stack-shrink linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes stack-shrink {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(0.94);
+    }
   }
 }
 
