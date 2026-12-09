@@ -91,68 +91,6 @@ body {
   background: #94a3b8;
 }
 
-/* 3D helpers — transform/opacity only, used by the hero scrub, TiltCard
-   and 3D section reveals. */
-@utility preserve-3d {
-  transform-style: preserve-3d;
-}
-@utility perspective-900 {
-  perspective: 900px;
-}
-@utility perspective-1200 {
-  perspective: 1200px;
-}
-
-/* Shine sweep for primary buttons — a diagonal light pass on hover. */
-@utility btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      rgb(255 255 255 / 0.35) 50%,
-      transparent 65%
-    );
-    transform: translateX(-120%);
-    transition: transform 0.7s ease;
-    pointer-events: none;
-  }
-
-  &:hover::after {
-    transform: translateX(120%);
-  }
-}
-
-/* Nav link underline that grows on hover. */
-@utility nav-link {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    height: 2px;
-    width: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, #2563eb, #06b6d4);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover::after {
-    transform: scaleX(1);
-  }
-}
-
 /* Dotted grid texture for light sections */
 @utility bg-grid-light {
   background-image:

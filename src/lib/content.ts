@@ -61,32 +61,6 @@ export const HERO_CTA_SECONDARY = "Discuss Your Project";
 export const HERO_SCROLL_CUE = "Scroll to explore";
 export const HERO_EYEBROW = "YS Labs — Software & Technology";
 
-/**
- * Pinned hero scrub stages. Stage 0 is the full introduction (headline,
- * description, CTAs). Stages 1–3 are short honest captions that crossfade
- * as the scroll-scrubbed 3D sequence advances — "like a video playing
- * as you scroll". No invented claims.
- */
-export type HeroScrubStage = { label: string; title: string; caption: string };
-export const HERO_SCRUB_STAGES: HeroScrubStage[] = [
-  { label: "Intro", title: HERO_HEADLINE, caption: HERO_DESC },
-  {
-    label: "We build",
-    title: "We build.",
-    caption: "Custom software, websites, ERP & CRM — built around how your business really works.",
-  },
-  {
-    label: "We design",
-    title: "We design.",
-    caption: "Interfaces and experiences that are clear, fast, and easy to use.",
-  },
-  {
-    label: "We deliver",
-    title: "We deliver.",
-    caption: "Tested, launched, and supported after go-live — on WhatsApp.",
-  },
-];
-
 /* ------------------------------ introduction -------------------------------- */
 
 export const INTRO_HEADING =
