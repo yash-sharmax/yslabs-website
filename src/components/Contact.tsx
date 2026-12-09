@@ -1,15 +1,37 @@
 "use client";
 
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/data";
+import {
+  CONTACT_BASED_LINE,
+  CONTACT_CTA_LABEL,
+  CONTACT_CTA_SUB,
+  CONTACT_CTA_TITLE,
+  CONTACT_INDEX,
+  CONTACT_INTRO,
+  CONTACT_LABEL,
+  CONTACT_TITLE,
+  EMAIL,
+  FOOTER_ABOUT,
+  FOOTER_COPYRIGHT,
+  FOOTER_CREDIT,
+  FOOTER_PILLS,
+  NAV_LINKS,
+  PHONE_DISPLAY,
+  PHONE_TEL,
+  WHATSAPP_DISPLAY,
+  WHATSAPP_URL,
+} from "@/lib/content";
 import { Reveal, SectionHead } from "./Reveal";
 import { Logo } from "./Nav";
+import { LogoMark } from "./LogoIntro";
+import Magnetic from "./Magnetic";
+import TiltCard from "./TiltCard";
 
 const CONTACTS = [
   {
     icon: MessageCircle,
     label: "WhatsApp",
-    value: "98268 75811",
+    value: WHATSAPP_DISPLAY,
     note: "Fastest way to reach us",
     href: WHATSAPP_URL,
     external: true,
@@ -36,72 +58,79 @@ export default function Contact() {
   return (
     <>
       <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
-        <SectionHead
-          index="05"
-          label="Talk to us"
-          title={
-            <>
-              Let&apos;s build{" "}
-              <em className="font-serif font-normal italic text-lime">
-                yours.
-              </em>
-            </>
-          }
-        />
+        <SectionHead index={CONTACT_INDEX} label={CONTACT_LABEL} title={CONTACT_TITLE} />
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
-            Tell us what you need — a website, an app, or an AI assistant for
-            your business. We reply on WhatsApp.
+            {CONTACT_INTRO}
           </p>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <a
+            href={`mailto:${EMAIL}`}
+            className="group mt-8 inline-block break-all font-display text-[clamp(1.5rem,5vw,3.2rem)] uppercase leading-none tracking-wide text-paper underline decoration-violet/60 decoration-2 underline-offset-8 transition-all duration-300 hover:text-violet-bright hover:decoration-violet"
+          >
+            {EMAIL}
+          </a>
         </Reveal>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {CONTACTS.map((c, i) => (
-            <Reveal key={c.label} delay={0.1 + i * 0.07}>
-              <a
-                href={c.href}
-                {...(c.external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/60"
-              >
-                <span className="grid size-12 place-items-center rounded-xl bg-lime text-ink transition-transform duration-300 group-hover:rotate-6">
-                  <c.icon className="size-6" strokeWidth={1.75} />
-                </span>
-                <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
-                  {c.label}
-                </span>
-                <span className="mt-1.5 break-all font-display text-xl font-bold text-paper">
-                  {c.value}
-                </span>
-                <span className="mt-1 text-sm text-mute">{c.note}</span>
-                <span className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-lime">
-                  Reach out
-                  <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </a>
+            <Reveal key={c.label} delay={0.1 + i * 0.07} className="h-full">
+              <TiltCard className="glass-card group flex h-full flex-col rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
+                <a
+                  href={c.href}
+                  {...(c.external
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
+                  className="flex h-full flex-col"
+                >
+                  <span className="grid size-12 place-items-center rounded-xl bg-gradient-to-br from-violet to-indigo text-white transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 group-hover:shadow-[0_0_28px_rgba(139,92,246,0.55)]">
+                    <c.icon className="size-6" strokeWidth={1.75} />
+                  </span>
+                  <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
+                    {c.label}
+                  </span>
+                  <span className="mt-1.5 break-all text-xl font-bold text-paper">
+                    {c.value}
+                  </span>
+                  <span className="mt-1 text-sm text-mute">{c.note}</span>
+                  <span className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-violet-bright">
+                    Reach out
+                    <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </a>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
 
         <Reveal delay={0.2}>
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-lime/40 bg-lime/[0.05] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <p className="font-display text-2xl font-bold leading-tight text-paper sm:text-3xl">
-              Have a project in mind?
-              <span className="block font-serif text-2xl font-normal italic text-lime sm:text-3xl">
-                Message us — it takes a minute.
+          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-violet/40 bg-violet/[0.06] p-7 transition-shadow duration-300 hover:shadow-[0_0_44px_rgba(139,92,246,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <p className="font-display text-2xl uppercase leading-tight tracking-wide text-paper sm:text-3xl">
+              {CONTACT_CTA_TITLE}
+              <span className="gradient-text-violet mt-1 block text-2xl sm:text-3xl">
+                {CONTACT_CTA_SUB}
               </span>
             </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-            >
-              Chat on WhatsApp
-              <ArrowUpRight className="size-4" />
-            </a>
+            <Magnetic strength={0.35} className="shrink-0">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-shine inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-violet to-indigo px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-white shadow-[0_0_32px_rgba(139,92,246,0.4)] transition-shadow duration-300 hover:shadow-[0_0_48px_rgba(139,92,246,0.65)]"
+              >
+                {CONTACT_CTA_LABEL}
+                <ArrowUpRight className="size-4" />
+              </a>
+            </Magnetic>
           </div>
+        </Reveal>
+
+        <Reveal delay={0.15}>
+          <p className="mt-10 text-center font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
+            {CONTACT_BASED_LINE}
+          </p>
         </Reveal>
       </section>
 
@@ -111,25 +140,63 @@ export default function Contact() {
             <div>
               <Logo />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-mute">
-                Websites, apps &amp; AI tools for real businesses. Built in
-                Indore, supported on WhatsApp.
+                {FOOTER_ABOUT}
               </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {FOOTER_PILLS.map((p) => (
+                  <span
+                    key={p}
+                    className="rounded-full border border-violet/40 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-bright transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/15 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)]"
+                  >
+                    {p}
+                  </span>
+                ))}
+              </div>
             </div>
-            <nav className="grid grid-cols-2 gap-x-12 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:grid-cols-3" aria-label="Footer">
-              <a href="#services" className="transition-colors hover:text-lime">Services</a>
-              <a href="#work" className="transition-colors hover:text-lime">Our work</a>
-              <a href="#process" className="transition-colors hover:text-lime">Process</a>
-              <a href="#about" className="transition-colors hover:text-lime">About</a>
-              <a href="/store" className="transition-colors hover:text-lime">YS Store</a>
-              <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">Portfolio ↗</a>
+            <nav
+              className="grid grid-cols-2 gap-x-12 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:grid-cols-3"
+              aria-label="Footer"
+            >
+              {NAV_LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="transition-colors hover:text-violet-bright"
+                >
+                  {l.label}
+                </a>
+              ))}
+              <a href="#work" className="transition-colors hover:text-violet-bright">
+                Our work
+              </a>
+              <a href="/store" className="transition-colors hover:text-violet-bright">
+                YS Store
+              </a>
+              <a
+                href="https://yashx.xyz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-violet-bright"
+              >
+                Portfolio ↗
+              </a>
             </nav>
           </div>
-          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline" aria-hidden>
-            YS LABS
+          <div className="mt-10 flex items-center justify-center gap-4 opacity-90">
+            <LogoMark interactive className="h-14 w-auto sm:h-16" />
+            <span className="font-sans text-2xl font-semibold tracking-[0.32em] text-paper sm:text-3xl">
+              YS&nbsp;LABS
+            </span>
+          </div>
+          <div
+            className="mt-8 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] uppercase leading-[0.8] tracking-[0.01em] text-outline"
+            aria-hidden
+          >
+            YS Labs
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
-            <span>© 2026 YS Labs, Indore</span>
-            <span>Built by Yash Sharma</span>
+            <span>{FOOTER_COPYRIGHT}</span>
+            <span>{FOOTER_CREDIT}</span>
           </div>
         </div>
       </footer>
