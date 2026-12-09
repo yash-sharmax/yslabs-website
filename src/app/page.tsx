@@ -8,6 +8,9 @@ import Marquee from "@/components/Marquee";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import Services from "@/components/Services";
+import HowWeWork from "@/components/HowWeWork";
+import Faq from "@/components/Faq";
+import TechMarquee from "@/components/TechMarquee";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -22,6 +25,9 @@ export default function Home() {
       <About />
       <Work />
       <Services />
+      <HowWeWork />
+      <Faq />
+      <TechMarquee />
       <Contact />
     </main>
   );

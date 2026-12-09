@@ -237,3 +237,72 @@ export const FOOTER_ABOUT =
 export const FOOTER_PILLS = ["Next.js", "TypeScript", "Tailwind"];
 export const FOOTER_COPYRIGHT = "© 2026 YS Labs — Built with React & Next.js";
 export const FOOTER_CREDIT = "Built by Yash Sharma";
+
+/* ------------------------------ how we work ------------------------------- */
+
+export const HOW_WE_WORK_LABEL = "HOW WE WORK";
+export const HOW_WE_WORK_TITLE = "How we work.";
+
+export type WorkStep = { title: string; desc: string };
+
+export const HOW_WE_WORK: WorkStep[] = [
+  {
+    title: "Discover",
+    desc: "We listen first — your work, your customers, and what is slow or broken today.",
+  },
+  {
+    title: "Design",
+    desc: "We sketch the simplest flow that fits how you actually work, not a bloated system.",
+  },
+  {
+    title: "Build",
+    desc: "We build it, set it up for you, and test it together before it goes live.",
+  },
+  {
+    title: "Launch",
+    desc: "We go live with you — and stay on WhatsApp when you need help.",
+  },
+];
+
+/* ----------------------------------- faq ----------------------------------- */
+
+export const FAQ_LABEL = "FAQ";
+export const FAQ_TITLE = "Questions, answered.";
+
+export type FaqItem = { q: string; a: string };
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    q: "What services do you offer?",
+    a: "Website development, ERP systems, CRM, custom web applications, AI chatbots & WhatsApp automation, and software development.",
+  },
+  {
+    q: "How do I start a project?",
+    a: `Message us on WhatsApp at ${WHATSAPP_DISPLAY} or email ${EMAIL} — tell us what you need and we will take it from there.`,
+  },
+  {
+    q: "Do you work with schools?",
+    a: "Yes — we build websites, ERP and CRM systems for schools and small businesses in Indore.",
+  },
+  {
+    q: "Where are you based?",
+    a: "Indore, India. We take on select projects and support everything we build on WhatsApp.",
+  },
+];
+
+/* ------------------------------ tech stack -------------------------------- */
+
+export const TECH_MARQUEE_LABEL = "Built with";
+export const TECH_STACK = [
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Tailwind CSS",
+  "Supabase",
+  "Flutter",
+  "Dart",
+];
+
+/* --------------------------- scroll / back to top -------------------------- */
+
+export const BACK_TO_TOP_LABEL = "Back to top";

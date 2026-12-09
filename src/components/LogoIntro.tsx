@@ -53,13 +53,12 @@ export function LogoIntro({ onDone }: { onDone?: () => void }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/ys-mark.png" alt="" className="h-full w-full" draggable={false} />
         </motion.div>
-        {/* purple glow pulse once the mark is assembled */}
+        {/* purple glow pulse once the mark is assembled — radial gradient, no blur filter */}
         <motion.div
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute -inset-8 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.5)_0%,transparent_65%)]"
           initial={{ opacity: 0 }}
           animate={{ opacity: [0, 0.75, 0.28] }}
           transition={{ duration: 1.6, delay: 0.9, times: [0, 0.35, 1] }}
-          style={{ filter: "drop-shadow(0 0 26px rgba(139,92,246,0.8))" }}
         />
         {/* shine sweep */}
         <motion.div
@@ -137,15 +136,11 @@ export function LogoMark({
   return (
     <motion.div
       ref={ref}
-      className="relative overflow-hidden"
+      className="relative"
       style={{
         rotateX: srx,
         rotateY: sry,
         transformPerspective: 600,
-        filter: hovered
-          ? "drop-shadow(0 0 16px rgba(139, 92, 246, 0.65))"
-          : "drop-shadow(0 0 0 rgba(139, 92, 246, 0))",
-        transition: "filter 0.35s ease",
       }}
       onMouseMove={(e) => {
         const el = ref.current;
@@ -166,18 +161,27 @@ export function LogoMark({
         ry.set(0);
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/ys-mark.png" alt="YS Labs" className={className} draggable={false} />
-      {shineKey > 0 && (
-        <motion.span
-          key={shineKey}
-          aria-hidden
-          className="pointer-events-none absolute inset-y-[-10%] left-0 w-[45%] bg-gradient-to-r from-transparent via-white/50 to-transparent mix-blend-screen"
-          initial={{ x: "-220%", skewX: -18 }}
-          animate={{ x: "320%", skewX: -18 }}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
-        />
-      )}
+      {/* hover glow — radial gradient, no blur filter */}
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute -inset-8 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.55)_0%,transparent_65%)] transition-opacity duration-300 ${
+          hovered ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <span className="relative block overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/ys-mark.png" alt="YS Labs" className={className} draggable={false} />
+        {shineKey > 0 && (
+          <motion.span
+            key={shineKey}
+            aria-hidden
+            className="pointer-events-none absolute inset-y-[-10%] left-0 w-[45%] bg-gradient-to-r from-transparent via-white/50 to-transparent mix-blend-screen"
+            initial={{ x: "-220%", skewX: -18 }}
+            animate={{ x: "320%", skewX: -18 }}
+            transition={{ duration: 0.7, ease: "easeInOut" }}
+          />
+        )}
+      </span>
     </motion.div>
   );
 }
