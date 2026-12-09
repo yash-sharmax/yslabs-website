@@ -72,7 +72,7 @@ export const ABOUT_LABEL = "About";
 export const ABOUT_TITLE = "Small team. Real support.";
 export const ABOUT_PARAGRAPHS = [
   "YS Labs is a small software team from Indore, operating at the intersection of design, technology, and strategy. We build tools and experiences that are bold, reliable, and uncompromising.",
-  "Founded on precision. Driven by impact. We work mainly with local businesses and schools — the kind of places that still run on paper registers and phone calls. We understand the actual work first, then build the smallest tool that does it well, and stay available when something needs fixing.",
+  "Driven by impact. We work mainly with local businesses and schools — the kind of places that still run on paper registers and phone calls. We understand the actual work first, then build the smallest tool that does it well, and stay available when something needs fixing.",
 ];
 export const ABOUT_RUN_BY = "Run by Yash Sharma — BTech, Medicaps University, Indore";
 
