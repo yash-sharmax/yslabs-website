@@ -1,3 +1,21 @@
+/*
+ * YS LABS — design system (lime v2, fresh rebuild Dec 2026)
+ * ---------------------------------------------------------
+ * Identity: dark editorial, acid-lime accent. One theme, no variants.
+ * Tokens: ink #0a0a0b · panel #121214 / #17171a · paper #f4f1ea ·
+ *         mute #a09c90 · lime #d4ff3f · line #232326.
+ * Type: Bricolage Grotesque (display) · Instrument Serif italic
+ *       (accents) · Inter (body) · JetBrains Mono (labels).
+ * Rhythm: container max-w-7xl, px-5 / sm:px-8. Sections py-24 /
+ *         sm:py-32; bands (Capabilities) py-16 / sm:py-20.
+ *         Section head → intro (mt-5) → content (mt-12).
+ * Cards: rounded-2xl, border-line, bg-panel, hover border-lime/60.
+ * Motion: transform/opacity ONLY — Reveal on scroll, hover lifts,
+ *         shine sweeps, drifting glow. No Lenis, cursor, tilt, grain
+ *         animation, blur animation or WebGL: the site must stay fast
+ *         on a mid-range phone. Reduced-motion disables the loops.
+ * Content: real only, from src/lib/data.ts. No invented claims.
+ */
 @import "tailwindcss";
 
 @theme {
@@ -120,4 +138,13 @@ body {
   .animate-spin-slow {
     animation: none;
   }
+}
+
+/* Keep browser autofill dark so filled-in form fields stay readable. */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-ink) inset;
+  -webkit-text-fill-color: var(--color-paper);
+  caret-color: var(--color-paper);
 }

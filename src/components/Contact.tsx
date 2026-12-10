@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/data";
 import { Reveal, SectionHead } from "./Reveal";
 import { Logo } from "./Nav";
+import ContactForm from "./ContactForm";
 
 const CONTACTS = [
   {
@@ -51,7 +52,7 @@ export default function Contact() {
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
             Tell us what you need — a website, an app, or an AI assistant for
-            your business. We reply on WhatsApp.
+            your business. Send an enquiry below, or reach us directly.
           </p>
         </Reveal>
 
@@ -84,25 +85,39 @@ export default function Contact() {
           ))}
         </div>
 
-        <Reveal delay={0.2}>
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-lime/40 bg-lime/[0.05] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <p className="font-display text-2xl font-bold leading-tight text-paper sm:text-3xl">
-              Have a project in mind?
-              <span className="block font-serif text-2xl font-normal italic text-lime sm:text-3xl">
-                Message us — it takes a minute.
-              </span>
-            </p>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
-            >
-              Chat on WhatsApp
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </Reveal>
+        <div className="mt-4 grid gap-4 lg:grid-cols-5">
+          <Reveal delay={0.1} className="lg:col-span-3">
+            <ContactForm />
+          </Reveal>
+          <Reveal delay={0.18} className="lg:col-span-2">
+            <div className="flex h-full flex-col justify-between gap-8 rounded-2xl border border-lime/40 bg-lime/[0.05] p-7 sm:p-8">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">
+                  Prefer to talk?
+                </p>
+                <p className="mt-4 font-display text-2xl font-bold leading-tight text-paper sm:text-3xl">
+                  Have a project in mind?
+                  <span className="block font-serif text-2xl font-normal italic text-lime sm:text-3xl">
+                    Message us — it takes a minute.
+                  </span>
+                </p>
+                <p className="mt-4 max-w-sm text-sm leading-relaxed text-mute">
+                  No forms, no waiting on email. Tell us what you need on
+                  WhatsApp and we&apos;ll take it from there.
+                </p>
+              </div>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+              >
+                Chat on WhatsApp
+                <ArrowUpRight className="size-4" />
+              </a>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <footer className="overflow-hidden border-t border-line">
@@ -130,6 +145,10 @@ export default function Contact() {
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
             <span>© 2026 YS Labs, Indore</span>
             <span>Built by Yash Sharma</span>
+            <a href="#top" className="flex items-center gap-1.5 transition-colors hover:text-lime">
+              Back to top
+              <ArrowUp className="size-3.5" />
+            </a>
           </div>
         </div>
       </footer>

@@ -35,7 +35,7 @@ export default function Capabilities() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-mute">
           <span>
             <span className="text-lime">✦</span>&nbsp;&nbsp;Capabilities
@@ -67,7 +67,7 @@ export default function Capabilities() {
           ))}
         </div>
 
-        <div className="mt-8 min-h-16 border-t border-line pt-5 sm:min-h-12">
+        <div className="mt-8 min-h-28 border-t border-line pt-5 sm:min-h-20">
           <AnimatePresence mode="popLayout">
             <motion.p
               key={current.index}

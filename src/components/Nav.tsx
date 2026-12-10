@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import Image from "next/image";
 import { WHATSAPP_URL } from "@/lib/data";
 
 const LINKS = [
@@ -16,9 +17,14 @@ const LINKS = [
 export function Logo() {
   return (
     <a href="#top" className="group flex items-center gap-2.5">
-      <span className="grid size-9 place-items-center bg-lime font-display text-xl font-extrabold text-ink transition-transform duration-300 group-hover:rotate-90">
-        ✳
-      </span>
+      <Image
+        src="/ys-mark.png"
+        alt="YS Labs logo"
+        width={33}
+        height={36}
+        className="h-9 w-auto transition-transform duration-300 group-hover:rotate-6"
+        priority
+      />
       <span className="font-display text-xl font-extrabold tracking-tight text-paper">
         YS&nbsp;LABS
       </span>
@@ -41,7 +47,7 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-line bg-ink/85 backdrop-blur-md"
+          ? "border-b border-line bg-ink/85 shadow-[0_8px_32px_rgb(0_0_0/0.45)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >

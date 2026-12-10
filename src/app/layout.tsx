@@ -31,39 +31,106 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://www.yslabs.xyz";
+const SITE_TITLE = "YS Labs — Websites, Apps & AI Tools";
+const SITE_DESCRIPTION =
+  "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.yslabs.xyz"),
-  title: "YS Labs — Websites, Apps & AI Tools",
-  description:
-    "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
     "YS Labs",
+    "YS Labs Indore",
     "website development Indore",
+    "website development company Indore",
     "ERP systems",
     "CRM",
     "custom web applications",
     "AI chatbot",
     "WhatsApp automation",
+    "AI automation Indore",
     "software development",
   ],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
+  icons: {
+    icon: "/ys-mark.png",
+    shortcut: "/ys-mark.png",
+    apple: "/ys-mark.png",
+  },
   openGraph: {
     type: "website",
-    url: "https://www.yslabs.xyz/",
+    url: `${SITE_URL}/`,
     siteName: "YS Labs",
-    title: "YS Labs — Websites, Apps & AI Tools",
+    title: SITE_TITLE,
     description:
       "We build websites, apps & AI tools for real businesses. Small team from Indore, real support on WhatsApp.",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "YS Labs — Websites, Apps & AI Tools",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "YS Labs — Websites, Apps & AI Tools",
+    title: SITE_TITLE,
     description:
       "We build websites, apps & AI tools for real businesses. Small team from Indore, real support on WhatsApp.",
+    images: ["/og.png"],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
+};
+
+/** Structured data: Organization + WebSite. Only real, verifiable facts. */
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "YS Labs",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/ys-mark.png`,
+      description: SITE_DESCRIPTION,
+      email: "team.yslabs@gmail.com",
+      telephone: "+91-9201980161",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Indore",
+        addressRegion: "Madhya Pradesh",
+        addressCountry: "IN",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+91-9201980161",
+        email: "team.yslabs@gmail.com",
+        contactType: "customer support",
+        availableLanguage: ["en", "hi"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "YS Labs",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -77,6 +144,10 @@ export default function RootLayout({
       className={`${bricolage.variable} ${instrument.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <body className="grain min-h-screen bg-ink font-sans text-paper antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>
