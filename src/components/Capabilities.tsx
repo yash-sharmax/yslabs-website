@@ -76,11 +76,13 @@ export default function Capabilities() {
                   i > 0 ? "border-t" : ""
                 } ${isActive ? "bg-panel" : "bg-ink/60 hover:bg-panel/60"}`}
               >
-                {/* static diagonal glass streak on each row (the container's
-                    ::before sits behind the rows, so each row gets its own) */}
+                {/* static diagonal glass streak on each row — fixed width, so
+                    the band keeps a crisp diagonal edge on wide rows instead
+                    of stretching into a faint wash (the container's ::before
+                    sits behind the rows, so each row gets its own) */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02)_35%,transparent_55%)]"
+                  className="pointer-events-none absolute left-0 top-0 h-full w-[420px] max-w-full bg-[linear-gradient(115deg,rgba(255,255,255,0.10),rgba(255,255,255,0.03)_55%,transparent_80%)]"
                 />
                 {/* gradient edge on the active row */}
                 <span
