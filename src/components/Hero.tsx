@@ -44,6 +44,14 @@ export default function Hero() {
         <div className="absolute left-[4%] top-[420px] size-[300px] animate-drift rounded-full bg-accent-2/[0.14] blur-[100px]" />
       </div>
 
+      {/* animated grid patch — one small area, top-right (like the mockup) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-0 top-0 h-[280px] w-[340px] sm:h-[380px] sm:w-[520px]"
+      >
+        <div className="grid-patch absolute inset-0" />
+      </div>
+
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         {/* the mark, centrepiece */}
         <motion.div
@@ -132,7 +140,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.9 }}
-          className="mx-auto mt-14 grid max-w-4xl grid-cols-2 overflow-hidden rounded-2xl border border-line bg-panel/70 sm:mt-16 md:grid-cols-4"
+          className="glass shine mx-auto mt-14 grid max-w-4xl grid-cols-2 overflow-hidden rounded-2xl sm:mt-16 md:grid-cols-4"
         >
           {[
             ["06", "Services, done properly"],

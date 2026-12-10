@@ -64,7 +64,7 @@ export default function Contact() {
                 {...(c.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="group shine flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
+                className="group glass shine flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
                 <span className="grid size-12 place-items-center rounded-xl bg-gradient-s text-paper transition-transform duration-300 group-hover:rotate-6">
                   <c.icon className="size-6" strokeWidth={1.75} />
@@ -90,7 +90,7 @@ export default function Contact() {
             <ContactForm />
           </Reveal>
           <Reveal delay={0.18} className="lg:col-span-2">
-            <div className="relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-accent/40 bg-panel p-7 sm:p-8">
+            <div className="glass relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl p-7 sm:p-8">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-s-violet/40 blur-[70px]"

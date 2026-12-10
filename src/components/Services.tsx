@@ -36,7 +36,7 @@ export default function Services() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -6 }}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-6 transition-colors duration-300 hover:border-accent/60 sm:p-7"
+            className="group glass shine relative flex flex-col overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-accent/60 sm:p-7"
           >
             {/* gradient top line, grows on hover */}
             <div

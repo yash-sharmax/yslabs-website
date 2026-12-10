@@ -66,7 +66,7 @@ export default function Capabilities() {
           ))}
         </div>
 
-        <div className="mt-6 overflow-hidden rounded-2xl border border-line">
+        <div className="glass mt-6 overflow-hidden rounded-2xl">
           {SERVICES.map((s, i) => {
             const isActive = i === active;
             return (

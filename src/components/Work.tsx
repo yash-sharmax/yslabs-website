@@ -27,7 +27,7 @@ export default function Work() {
           </p>
         </Reveal>
 
-        <div className="mt-12 overflow-hidden rounded-2xl border border-line">
+        <div className="glass mt-12 overflow-hidden rounded-2xl">
           {WORK.map((w, i) => (
             <motion.a
               key={w.name}
@@ -36,7 +36,7 @@ export default function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
-              className={`group relative block overflow-hidden border-line bg-ink transition-colors duration-300 hover:bg-panel ${
+              className={`shine group relative block overflow-hidden border-line bg-ink/70 transition-colors duration-300 hover:bg-panel ${
                 i > 0 ? "border-t" : ""
               }`}
             >

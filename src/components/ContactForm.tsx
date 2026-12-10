@@ -112,7 +112,7 @@ export default function ContactForm() {
   if (!CONFIGURED) {
     return (
       <div
-        className="flex h-full flex-col rounded-2xl border border-line bg-panel p-6 sm:p-8"
+        className="glass shine flex h-full flex-col rounded-2xl p-6 sm:p-8"
         role="status"
       >
         <h3 className="font-display text-2xl font-bold text-paper">
@@ -182,7 +182,7 @@ export default function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="flex h-full flex-col rounded-2xl border border-line bg-panel p-6 sm:p-8"
+      className="glass shine flex h-full flex-col rounded-2xl p-6 sm:p-8"
     >
       <h3 className="font-display text-2xl font-bold text-paper">
         Send an enquiry
