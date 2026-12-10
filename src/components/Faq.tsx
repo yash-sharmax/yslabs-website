@@ -10,7 +10,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section className="depth-room mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <Reveal>
         <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright">
           [ {FAQ_LABEL} ]
@@ -26,7 +26,7 @@ export default function Faq() {
           return (
             <Reveal key={item.q} delay={i * 0.08} variant="pop">
               <div
-                className={`glass-card shine-card overflow-hidden rounded-2xl transition-colors duration-300 ${
+                className={`glass-panel shine-card overflow-hidden rounded-2xl transition-colors duration-300 ${
                   isOpen ? "border-violet/60" : ""
                 }`}
               >

@@ -39,7 +39,8 @@ function useInViewOnce<T extends HTMLElement>() {
  * triggered once by an IntersectionObserver. No framer-motion, no blur,
  * no rotation — transform and opacity only. `delay` staggers items in a
  * grid so cards appear one by one. `variant="pop"` adds a slight scale
- * (0.97 -> 1) for a stronger card entrance; "rise" is the plain fade-up.
+ * (0.96 -> 1) so content arrives from depth, like stepping closer;
+ * "rise" is the plain fade-up.
  */
 export function Reveal({
   children,
@@ -54,7 +55,7 @@ export function Reveal({
 }) {
   const [ref, visible] = useInViewOnce<HTMLDivElement>();
   const hidden =
-    variant === "pop" ? "translateY(20px) scale(0.97)" : "translateY(16px)";
+    variant === "pop" ? "translateY(20px) scale(0.96)" : "translateY(16px)";
 
   return (
     <div
@@ -142,13 +143,14 @@ export function SectionHead({
           [ {index} / {label} ]
         </div>
       </div>
-      {/* heading: rises out of a clip, slightly after the label */}
+      {/* heading: rises out of a clip, slightly after the label, growing
+          from depth (0.96 -> 1) as it arrives. */}
       <div className="overflow-hidden pb-[0.08em]">
         <h2
           className="mt-5 font-display text-4xl uppercase leading-[0.95] tracking-[0.01em] text-paper sm:text-5xl lg:text-6xl"
           style={{
             opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : "translateY(28px)",
+            transform: visible ? "translateY(0) scale(1)" : "translateY(28px) scale(0.96)",
             transition: `opacity 0.6s ease 0.1s, transform 0.7s ${ease} 0.1s`,
           }}
         >

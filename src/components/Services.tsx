@@ -22,7 +22,7 @@ import { Reveal, SectionHead } from "./Reveal";
  */
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="services" className="depth-room-enter-only mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <SectionHead index={SERVICES_INDEX} label={SERVICES_LABEL} title={SERVICES_TITLE} />
       <Reveal delay={0.1}>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-mute">
@@ -38,7 +38,7 @@ export default function Services() {
             style={{ top: `calc(80px + ${i * 22}px)` }}
           >
             <Reveal delay={Math.min(i * 0.08, 0.32)} variant="pop" className="h-full w-full">
-              <div className="spot-card shine-card glass-card group relative flex h-full w-full flex-col gap-5 overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:border-violet/70 hover:shadow-[0_24px_70px_-20px_rgba(139,92,246,0.55)] active:scale-[0.98] active:border-violet/60 sm:flex-row sm:items-center sm:gap-8 sm:p-7">
+              <div className="spot-card shine-card glass-strong group relative flex h-full w-full flex-col gap-5 overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:border-violet/70 hover:shadow-[0_24px_70px_-20px_rgba(139,92,246,0.55)] active:scale-[0.98] active:border-violet/60 sm:flex-row sm:items-center sm:gap-8 sm:p-7">
                 <div
                   aria-hidden
                   className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-violet via-indigo to-cyan-400 transition-transform duration-500 group-hover:scale-x-100"

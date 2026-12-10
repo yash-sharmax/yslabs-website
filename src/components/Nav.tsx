@@ -52,7 +52,7 @@ export default function Nav() {
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-line text-paper transition-colors hover:border-violet/60 hover:text-violet-bright lg:hidden"
+            className="glass-panel grid size-10 place-items-center rounded-full border border-line text-paper transition-colors hover:border-violet/60 hover:text-violet-bright lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -63,7 +63,7 @@ export default function Nav() {
 
       {open && (
         <nav
-          className="overflow-hidden border-b border-line bg-ink/95 backdrop-blur-md lg:hidden"
+          className="glass-strong overflow-hidden border-b border-line lg:hidden"
           aria-label="Mobile"
         >
           <div className="space-y-1 px-5 py-5">

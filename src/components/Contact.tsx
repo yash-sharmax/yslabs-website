@@ -55,7 +55,7 @@ const CONTACTS = [
 export default function Contact() {
   return (
     <>
-      <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+      <section id="contact" className="depth-room mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <SectionHead index={CONTACT_INDEX} label={CONTACT_LABEL} title={CONTACT_TITLE} />
         <Reveal delay={0.1}>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-mute sm:text-lg">
@@ -75,7 +75,7 @@ export default function Contact() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {CONTACTS.map((c, i) => (
             <Reveal key={c.label} delay={0.1 + i * 0.1} variant="pop" className="h-full">
-              <div className="spot-card shine-card glass-card group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
+              <div className="spot-card shine-card glass-strong group flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/60">
                 <a
                   href={c.href}
                   {...(c.external
@@ -104,7 +104,7 @@ export default function Contact() {
         </div>
 
         <Reveal delay={0.2}>
-          <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-violet/40 bg-violet/[0.06] p-7 transition-shadow duration-300 hover:shadow-[0_0_44px_rgba(139,92,246,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="glass-featured mt-10 flex flex-col items-start gap-5 rounded-2xl border border-violet/40 p-7 transition-shadow duration-300 hover:shadow-[0_0_44px_rgba(139,92,246,0.22)] sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <p className="font-display text-2xl uppercase leading-tight tracking-wide text-paper sm:text-3xl">
               {CONTACT_CTA_TITLE}
               <span className="gradient-text-violet mt-1 block text-2xl sm:text-3xl">
@@ -143,7 +143,7 @@ export default function Contact() {
                 {FOOTER_PILLS.map((p) => (
                   <span
                     key={p}
-                    className="rounded-full border border-violet/40 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-bright transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/15 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)]"
+                    className="glass-panel rounded-full border border-violet/40 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-violet-bright transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/15 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)]"
                   >
                     {p}
                   </span>

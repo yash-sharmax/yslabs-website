@@ -21,7 +21,7 @@ export default function BackToTop() {
       aria-label={BACK_TO_TOP_LABEL}
       title={BACK_TO_TOP_LABEL}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`fixed bottom-6 right-6 z-[75] grid size-11 place-items-center rounded-full border border-violet/50 bg-panel/90 text-violet-bright backdrop-blur-md transition-all duration-300 hover:border-violet hover:bg-violet hover:text-white ${
+      className={`glass-strong fixed bottom-6 right-6 z-[75] grid size-11 place-items-center rounded-full border border-violet/50 text-violet-bright transition-all duration-300 hover:border-violet hover:bg-violet hover:text-white ${
         show
           ? "translate-y-0 opacity-100"
           : "pointer-events-none translate-y-4 opacity-0"

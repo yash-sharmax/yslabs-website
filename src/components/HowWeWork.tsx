@@ -9,7 +9,7 @@ import { Reveal } from "./Reveal";
  */
 export default function HowWeWork() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section className="depth-room mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
       <Reveal>
         <div className="font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright">
           [ {HOW_WE_WORK_LABEL} ]
@@ -22,7 +22,7 @@ export default function HowWeWork() {
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {HOW_WE_WORK.map((step, i) => (
           <Reveal key={step.title} delay={i * 0.1} variant="pop" className="h-full">
-            <div className="glass-card shine-card group relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
+            <div className="glass-panel shine-card group relative h-full overflow-hidden rounded-2xl p-6 transition-colors duration-300 hover:border-violet/60">
               <div
                 aria-hidden
                 className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-violet to-indigo transition-transform duration-500 group-hover:scale-x-100"

@@ -117,7 +117,7 @@ export default function Hero({ start }: { start: boolean }) {
         <Fade
           start={start}
           delay={0.05}
-          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright"
+          className="glass-panel flex w-fit items-center gap-3 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.25em] text-violet-bright"
         >
           <span className="h-px w-10 bg-violet" aria-hidden />
           {HERO_EYEBROW}
@@ -170,7 +170,7 @@ export default function Hero({ start }: { start: boolean }) {
           <div id="hero-pillars" className="flex flex-col gap-4 will-change-transform lg:pt-2">
             {HERO_PILLARS.map((p, i) => (
               <Fade key={p.label} start={start} delay={0.55 + i * 0.15} pop>
-                <div className="spot-card shine-card glass-card group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
+                <div className="spot-card shine-card glass-strong group rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/50 sm:p-7">
                   <div className="flex items-center gap-3 font-mono text-[12px] font-medium uppercase tracking-[0.22em] text-violet-bright">
                     <span className="text-violet transition-transform duration-300 group-hover:scale-x-150">—</span>
                     {p.label}
@@ -186,14 +186,14 @@ export default function Hero({ start }: { start: boolean }) {
 
         {/* stats — each cell pops in one by one (staggered), count-up kept */}
         <Fade start={start} delay={0.9}>
-          <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4 lg:mt-10">
+          <div className="glass-panel mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-16 md:grid-cols-4 lg:mt-10">
             {HERO_STATS.map((s, i) => (
               <Fade
                 key={s.label}
                 start={start}
                 delay={0.95 + i * 0.1}
                 pop
-                className="group bg-panel transition-colors duration-300 hover:bg-panel-2"
+                className="group bg-white/[0.03] transition-colors duration-300 hover:bg-white/[0.06]"
               >
                 <div className="px-5 py-5">
                   <div className="font-display text-3xl text-paper transition-colors duration-300 group-hover:text-violet-bright sm:text-4xl">

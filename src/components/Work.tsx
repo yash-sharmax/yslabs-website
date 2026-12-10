@@ -6,7 +6,7 @@ import { Reveal, SectionHead } from "./Reveal";
 
 export default function Work() {
   return (
-    <section id="work" className="border-y border-line bg-panel/40">
+    <section id="work" className="depth-room border-y border-line bg-panel/40">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <SectionHead index={WORK_INDEX} label={WORK_LABEL} title={WORK_TITLE} />
         <Reveal delay={0.1}>
@@ -21,8 +21,8 @@ export default function Work() {
               <div
                 className={`spot-card shine-card group relative h-full overflow-hidden rounded-2xl border p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-1 sm:p-8 ${
                   w.featured
-                    ? "border-violet/50 bg-violet/[0.07] hover:border-violet"
-                    : "border-line bg-panel hover:border-violet/60"
+                    ? "glass-featured border-violet/50 hover:border-violet"
+                    : "glass-panel border-line hover:border-violet/60"
                 }`}
               >
                 <a href={w.href} className="block" aria-label={`${w.name} — ${w.cta}`}>

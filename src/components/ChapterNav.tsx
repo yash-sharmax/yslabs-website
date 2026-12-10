@@ -87,13 +87,28 @@ export default function ChapterNav() {
         ))}
       </div>
 
-      {/* Side chapter rail — desktop only, dim until a chapter is active. */}
+      {/* Side chapter rail — desktop only, dim until a chapter is active.
+          A frosted glass chip with a vertical depth track: the violet fill
+          grows top -> bottom with page scroll (driven by ScrollEffects),
+          so the rail reads like a depth meter for how far inside the
+          site you are. */}
       <nav
         aria-label="Chapters"
-        className={`fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-5 transition-opacity duration-500 lg:flex ${
+        className={`glass-panel fixed right-6 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-5 rounded-2xl border border-line px-4 py-5 transition-opacity duration-500 lg:flex ${
           active ? "opacity-100" : "opacity-50"
         }`}
       >
+        {/* depth track — runs down the right edge, behind the chapter dashes */}
+        <div
+          aria-hidden
+          className="absolute bottom-5 right-4 top-5 w-px bg-white/10"
+        >
+          <div
+            id="chapter-depth-fill"
+            className="absolute inset-x-0 top-0 h-full origin-top bg-gradient-to-b from-violet to-indigo shadow-[0_0_8px_rgba(139,92,246,0.8)]"
+            style={{ transform: "scaleY(0)" }}
+          />
+        </div>
         {CHAPTERS.map((c) => {
           const isActive = active === c.id;
           return (
@@ -101,7 +116,7 @@ export default function ChapterNav() {
               key={c.id}
               href={`#${c.id}`}
               aria-current={isActive ? "true" : undefined}
-              className="group flex items-center gap-3"
+              className="group relative flex items-center gap-3"
             >
               <span
                 className={`font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 ${
@@ -123,6 +138,18 @@ export default function ChapterNav() {
             </a>
           );
         })}
+        {/* depth readout — how deep inside the site you are */}
+        <div className="relative mt-1 flex items-center gap-2 border-t border-line/60 pt-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-mute">
+            Depth
+          </span>
+          <span
+            id="chapter-depth-label"
+            className="font-mono text-[10px] tracking-[0.18em] text-violet-bright"
+          >
+            00%
+          </span>
+        </div>
       </nav>
     </>
   );
