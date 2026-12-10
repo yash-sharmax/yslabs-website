@@ -212,16 +212,13 @@ body {
 }
 
 /* Nav scrolled state — toggled by the single scroll listener in
-   ScrollEffects (adds .is-scrolled past 24px). The bar is ~95% opaque
-   once scrolled (NOT a light frost): page content scrolling underneath
-   must never show through it — a translucent bar let card text bleed
-   into the nav area. Static backdrop-blur, not an animation. */
+   ScrollEffects (adds .is-scrolled past 24px). The bar is SOLID once
+   scrolled: even 96% opaque let big white headings ghost through it
+   (seen live at the Services heading), so no alpha here at all — page
+   content scrolling underneath must never show through. */
 #site-nav.is-scrolled {
   border-bottom-color: rgb(255 255 255 / 0.09);
-  background:
-    linear-gradient(135deg, rgb(10 10 11 / 0.96), rgb(10 10 11 / 0.94));
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
+  background: #0a0a0b;
   box-shadow:
     inset 0 -1px 0 rgb(255 255 255 / 0.06),
     0 8px 32px rgb(0 0 0 / 0.45),
