@@ -72,17 +72,17 @@ export default function Capabilities() {
             return (
               <div
                 key={s.title}
-                className={`relative border-line transition-colors duration-300 ${
+                className={`relative overflow-hidden border-line transition-colors duration-300 ${
                   i > 0 ? "border-t" : ""
                 } ${isActive ? "bg-panel" : "bg-ink/60 hover:bg-panel/60"}`}
               >
-                {/* static diagonal glass streak on each row — short rows need
-                    a steeper, narrower band, or the diagonal compresses into
-                    a corner glow (the 115deg/420px band that works on tall
-                    cards reads as a wash here) */}
+                {/* diagonal light beam — a rotated stripe, not a gradient
+                    wash: on a ~76px row a gradient's edge can only shift a
+                    few dozen px, so it always reads as a corner glow. A
+                    rotated beam crosses the row at a real angle. */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute left-0 top-0 h-full w-[220px] max-w-full bg-[linear-gradient(150deg,rgba(255,255,255,0.13),rgba(255,255,255,0.04)_55%,transparent_80%)]"
+                  className="pointer-events-none absolute -top-[60%] left-[70px] h-[220%] w-[56px] rotate-[24deg] bg-[linear-gradient(90deg,transparent,rgba(255,255,255,0.14)_50%,transparent)]"
                 />
                 {/* gradient edge on the active row */}
                 <span
