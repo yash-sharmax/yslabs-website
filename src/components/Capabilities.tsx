@@ -53,7 +53,7 @@ export default function Capabilities() {
               onClick={() => setActive(i)}
               onFocus={() => setActive(i)}
               aria-pressed={i === active}
-              className={`flex items-baseline gap-2 text-left font-display text-[clamp(1.6rem,4.5vw,3.2rem)] font-extrabold uppercase leading-none tracking-tight transition-all duration-500 ${
+              className={`flex items-baseline gap-2 text-left font-display text-[clamp(1.6rem,4.5vw,3.2rem)] font-extrabold uppercase leading-none tracking-tight outline-none transition-all duration-500 focus-visible:outline-2 focus-visible:outline-lime/70 focus-visible:outline-offset-4 ${
                 i === active
                   ? "scale-[1.04] text-lime"
                   : "text-outline hover:text-paper"
@@ -68,7 +68,7 @@ export default function Capabilities() {
         </div>
 
         <div className="mt-8 min-h-16 border-t border-line pt-5 sm:min-h-12">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout">
             <motion.p
               key={current.index}
               initial={{ opacity: 0, y: 12 }}
