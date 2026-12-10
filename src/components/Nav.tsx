@@ -1,15 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { NAV_CTA_LABEL, NAV_LINKS, WHATSAPP_URL } from "@/lib/content";
-import { LogoMark } from "./LogoIntro";
+import { WHATSAPP_URL } from "@/lib/data";
+
+const LINKS = [
+  { label: "Services", href: "#services" },
+  { label: "Work", href: "#work" },
+  { label: "Process", href: "#process" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
+];
 
 export function Logo() {
   return (
-    <a href="#top" className="group flex items-center gap-3" aria-label="YS Labs — home">
-      <LogoMark interactive className="h-10 w-auto transition-transform duration-300 group-hover:scale-[1.06]" />
-      <span className="font-sans text-lg font-semibold tracking-[0.32em] text-paper transition-colors duration-300 group-hover:text-violet-bright">
+    <a href="#top" className="group flex items-center gap-2.5">
+      <span className="grid size-9 place-items-center bg-lime font-display text-xl font-extrabold text-ink transition-transform duration-300 group-hover:rotate-90">
+        ✳
+      </span>
+      <span className="font-display text-xl font-extrabold tracking-tight text-paper">
         YS&nbsp;LABS
       </span>
     </a>
@@ -17,42 +27,59 @@ export function Logo() {
 }
 
 export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header
-      id="site-nav"
-      className="fixed inset-x-0 top-0 z-50 border-b border-transparent bg-transparent transition-all duration-300"
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "border-b border-line bg-ink/85 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
+      }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <Logo />
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-          {NAV_LINKS.map((l) => (
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+          {LINKS.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="group relative py-1 text-[15px] font-medium text-paper/90 transition-all duration-300 hover:-translate-y-px hover:text-violet-bright"
+              className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-mute transition-colors hover:text-paper"
             >
               {l.label}
-              <span className="absolute -bottom-0.5 left-0 h-[2px] w-0 rounded-full bg-gradient-to-r from-violet to-indigo shadow-[0_0_12px_rgba(139,92,246,0.8)] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-lime transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
           <a
+            href="/store"
+            className="hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:border-lime hover:text-lime sm:flex"
+          >
+            YS Store
+            <ArrowUpRight className="size-3.5" />
+          </a>
+          <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-shine group hidden items-center gap-2 rounded-full border border-violet/70 bg-violet/[0.08] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-paper shadow-[0_0_24px_rgba(139,92,246,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:border-violet hover:bg-violet/20 hover:shadow-[0_0_36px_rgba(139,92,246,0.5)] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full bg-lime px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-transform duration-300 hover:scale-[1.04] sm:flex"
           >
-            {NAV_CTA_LABEL}
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            Chat on WhatsApp
           </a>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="glass-panel grid size-10 place-items-center rounded-full border border-line text-paper transition-colors hover:border-violet/60 hover:text-violet-bright lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-line text-paper lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
           >
@@ -61,41 +88,40 @@ export default function Nav() {
         </div>
       </div>
 
-      {open && (
-        <nav
-          className="glass-solid overflow-hidden border-b border-line lg:hidden"
-          aria-label="Mobile"
-        >
-          <div className="space-y-1 px-5 py-5">
-            {NAV_LINKS.map((l) => (
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-b border-line bg-ink/95 backdrop-blur-md lg:hidden"
+            aria-label="Mobile"
+          >
+            <div className="space-y-1 px-5 py-4">
+              {LINKS.map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block py-2.5 font-display text-2xl font-bold text-paper"
+                >
+                  {l.label}
+                </a>
+              ))}
               <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="block py-2.5 font-display text-4xl uppercase text-paper transition-colors hover:text-violet-bright"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-lime py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink"
               >
-                {l.label}
+                Chat on WhatsApp
+                <ArrowUpRight className="size-4" />
               </a>
-            ))}
-            <a
-              href="/store"
-              onClick={() => setOpen(false)}
-              className="block py-2.5 font-display text-4xl uppercase text-paper/70 transition-colors hover:text-violet-bright"
-            >
-              YS Store
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine mt-4 flex items-center justify-center gap-2 rounded-full border border-violet/70 bg-violet/[0.12] py-3.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-paper"
-            >
-              {NAV_CTA_LABEL}
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </nav>
-      )}
+            </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }
