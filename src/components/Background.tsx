@@ -13,10 +13,10 @@ export default function Background() {
       aria-hidden
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      <div className="absolute -right-40 top-[8%] size-[560px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(96,32,112,0.16),transparent_65%)]" />
-      <div className="absolute -left-48 top-[46%] size-[620px] animate-drift-2 rounded-full bg-[radial-gradient(circle,rgba(32,32,96,0.2),transparent_65%)]" />
+      <div className="absolute -right-40 top-[8%] size-[560px] animate-drift rounded-full bg-[radial-gradient(circle,rgba(96,32,112,0.2),transparent_55%)]" />
+      <div className="absolute -left-48 top-[46%] size-[620px] animate-drift-2 rounded-full bg-[radial-gradient(circle,rgba(32,32,96,0.24),transparent_55%)]" />
       <div className="absolute -bottom-32 left-1/3 size-[520px] animate-drift-3">
-        <div className="size-full animate-glow rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.1),transparent_65%)]" />
+        <div className="size-full animate-glow rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.14),transparent_55%)]" />
       </div>
     </div>
   );
