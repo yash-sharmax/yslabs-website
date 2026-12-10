@@ -1,47 +1,70 @@
 /*
- * YS LABS — design system (lime v2, fresh rebuild Dec 2026)
- * ---------------------------------------------------------
- * Identity: dark editorial, acid-lime accent. One theme, no variants.
- * Tokens: ink #0a0a0b · panel #121214 / #17171a · paper #f4f1ea ·
- *         mute #a09c90 · lime #d4ff3f · line #232326.
+ * YS LABS — design system ("The S Thread", logo-themed, Dec 2026)
+ * ---------------------------------------------------------------
+ * Identity: the real logo IS the theme. The Y is warm off-white
+ * #f0f0e0; the S is a violet→indigo gradient sampled from the mark:
+ * #602070 → #502070 → #402070 → #302060 → #202060 → #201050.
+ * Background is a violet-tinted near-black; text is the Y's off-white;
+ * the S-gradient is the signature accent — gradient text, gradient
+ * hairlines, gradient glows, and one continuous "thread" that runs
+ * down the page and fills as you scroll.
+ * Tokens: ink #0d0a14 · panel #151022 / #1c1531 · paper #f0f0e0 ·
+ *         mute #a79ec2 · line #2b2144 · accent #c084fc (bright violet
+ *         tint of the logo's violet, for legible text/small UI) ·
+ *         accent-2 #8b5cf6 · s-violet #602070 · s-indigo #202060 ·
+ *         s-deep #201050 (exact logo stops).
  * Type: Bricolage Grotesque (display) · Instrument Serif italic
  *       (accents) · Inter (body) · JetBrains Mono (labels).
  * Rhythm: container max-w-7xl, px-5 / sm:px-8. Sections py-24 /
- *         sm:py-32; bands (Capabilities) py-16 / sm:py-20.
- *         Section head → intro (mt-5) → content (mt-12).
- * Cards: rounded-2xl, border-line, bg-panel, hover border-lime/60.
+ *         sm:py-32. Section head → intro (mt-5) → content (mt-12).
+ * Cards: rounded-2xl, border-line, bg-panel, hover border-accent/60.
  * Motion: transform/opacity ONLY — Reveal on scroll, hover lifts,
- *         shine sweeps, drifting glow. No Lenis, cursor, tilt, grain
- *         animation, blur animation or WebGL: the site must stay fast
- *         on a mid-range phone. Reduced-motion disables the loops.
+ *         drifting gradient mesh, scroll thread. No Lenis, cursor,
+ *         tilt, grain animation, blur animation or WebGL: the site
+ *         must stay fast on a mid-range phone. Reduced-motion
+ *         disables the loops.
  * Content: real only, from src/lib/data.ts. No invented claims.
  */
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0b;
-  --color-panel: #121214;
-  --color-panel-2: #17171a;
-  --color-paper: #f4f1ea;
-  --color-mute: #a09c90;
-  --color-lime: #d4ff3f;
-  --color-line: #232326;
+  --color-ink: #0d0a14;
+  --color-panel: #151022;
+  --color-panel-2: #1c1531;
+  --color-paper: #f0f0e0;
+  --color-mute: #a79ec2;
+  --color-line: #2b2144;
+  --color-accent: #c084fc;
+  --color-accent-2: #8b5cf6;
+  --color-s-violet: #602070;
+  --color-s-indigo: #202060;
+  --color-s-deep: #201050;
 
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   --font-serif: var(--font-instrument), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
-  --animate-spin-slow: spin 14s linear infinite;
-  --animate-drift: drift 16s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 16s linear infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-drift-2: drift2 22s ease-in-out infinite alternate;
   --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
 
   @keyframes drift {
     from {
       transform: translate3d(0, 0, 0);
     }
     to {
-      transform: translate3d(-24px, 32px, 0);
+      transform: translate3d(-32px, 40px, 0);
+    }
+  }
+  @keyframes drift2 {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(36px, -28px, 0);
     }
   }
   @keyframes bob {
@@ -53,15 +76,52 @@
       transform: translateY(6px);
     }
   }
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
 }
 
-@utility text-outline {
-  -webkit-text-stroke: 1.5px rgb(244 241 234 / 0.28);
+/* The S-gradient, exactly as sampled from the logo (top → bottom). */
+@utility bg-gradient-s {
+  background-image: linear-gradient(
+    135deg,
+    #602070 0%,
+    #502070 25%,
+    #402070 45%,
+    #302060 65%,
+    #202060 85%,
+    #201050 100%
+  );
+}
+
+/* Gradient text: the logo's violet lifted with a light tint at the
+   bright end so it stays legible on the dark background. */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    #e9d5ff 0%,
+    #c084fc 30%,
+    #8b5cf6 60%,
+    #602070 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
 }
 
-@utility text-outline-lime {
-  -webkit-text-stroke: 1.5px rgb(212 255 63 / 0.55);
+@utility text-outline {
+  -webkit-text-stroke: 1.5px rgb(240 240 224 / 0.3);
+  color: transparent;
+}
+
+@utility text-outline-violet {
+  -webkit-text-stroke: 1.5px rgb(192 132 252 / 0.5);
   color: transparent;
 }
 
@@ -76,25 +136,25 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: #0a0a0b;
+  background: var(--color-accent);
+  color: #0d0a14;
 }
 
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #0d0a14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2e;
+  background: #3a2a5e;
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a3a3e;
+  background: #4d3a78;
 }
 
-/* Film grain overlay */
+/* Film grain overlay (static) */
 .grain::after {
   content: "";
   position: fixed;
@@ -105,7 +165,7 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Shine sweep on hover — a faint lime sheen slides across the card.
+/* Sheen sweep on hover — a faint violet sheen slides across the card.
    Transform-only, so it stays cheap on phones. */
 .shine {
   position: relative;
@@ -118,7 +178,7 @@ body {
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgb(212 255 63 / 0.07) 50%,
+    rgb(192 132 252 / 0.08) 50%,
     transparent 60%
   );
   transform: translateX(-120%);
@@ -134,7 +194,9 @@ body {
     scroll-behavior: auto;
   }
   .animate-drift,
+  .animate-drift-2,
   .animate-bob,
+  .animate-glow,
   .animate-spin-slow {
     animation: none;
   }

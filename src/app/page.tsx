@@ -6,10 +6,12 @@ import Work from "@/components/Work";
 import Process from "@/components/Process";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
+import Thread from "@/components/Thread";
 
 export default function Home() {
   return (
     <main className="relative">
+      <Thread />
       <Nav />
       <Hero />
       <Capabilities />

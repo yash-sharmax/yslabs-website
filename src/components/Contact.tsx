@@ -38,12 +38,12 @@ export default function Contact() {
     <>
       <section id="contact" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
         <SectionHead
-          index="05"
+          index="06"
           label="Talk to us"
           title={
             <>
               Let&apos;s build{" "}
-              <em className="font-serif font-normal italic text-lime">
+              <em className="font-serif font-normal italic text-gradient">
                 yours.
               </em>
             </>
@@ -64,9 +64,9 @@ export default function Contact() {
                 {...(c.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="group shine flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/60"
+                className="group shine flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60"
               >
-                <span className="grid size-12 place-items-center rounded-xl bg-lime text-ink transition-transform duration-300 group-hover:rotate-6">
+                <span className="grid size-12 place-items-center rounded-xl bg-gradient-s text-paper transition-transform duration-300 group-hover:rotate-6">
                   <c.icon className="size-6" strokeWidth={1.75} />
                 </span>
                 <span className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mute">
@@ -76,7 +76,7 @@ export default function Contact() {
                   {c.value}
                 </span>
                 <span className="mt-1 text-sm text-mute">{c.note}</span>
-                <span className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-lime">
+                <span className="mt-5 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-accent">
                   Reach out
                   <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -90,14 +90,18 @@ export default function Contact() {
             <ContactForm />
           </Reveal>
           <Reveal delay={0.18} className="lg:col-span-2">
-            <div className="flex h-full flex-col justify-between gap-8 rounded-2xl border border-lime/40 bg-lime/[0.05] p-7 sm:p-8">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">
+            <div className="relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-accent/40 bg-panel p-7 sm:p-8">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-s-violet/40 blur-[70px]"
+              />
+              <div className="relative">
+                <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                   Prefer to talk?
                 </p>
                 <p className="mt-4 font-display text-2xl font-bold leading-tight text-paper sm:text-3xl">
                   Have a project in mind?
-                  <span className="block font-serif text-2xl font-normal italic text-lime sm:text-3xl">
+                  <span className="block font-serif text-2xl font-normal italic text-gradient sm:text-3xl">
                     Message us — it takes a minute.
                   </span>
                 </p>
@@ -110,7 +114,7 @@ export default function Contact() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+                className="relative inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
               >
                 Chat on WhatsApp
                 <ArrowUpRight className="size-4" />
@@ -131,21 +135,21 @@ export default function Contact() {
               </p>
             </div>
             <nav className="grid grid-cols-2 gap-x-12 gap-y-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:grid-cols-3" aria-label="Footer">
-              <a href="#services" className="transition-colors hover:text-lime">Services</a>
-              <a href="#work" className="transition-colors hover:text-lime">Our work</a>
-              <a href="#process" className="transition-colors hover:text-lime">Process</a>
-              <a href="#about" className="transition-colors hover:text-lime">About</a>
-              <a href="/store" className="transition-colors hover:text-lime">YS Store</a>
-              <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">Portfolio ↗</a>
+              <a href="#services" className="transition-colors hover:text-accent">Services</a>
+              <a href="#work" className="transition-colors hover:text-accent">Our work</a>
+              <a href="#process" className="transition-colors hover:text-accent">Process</a>
+              <a href="#about" className="transition-colors hover:text-accent">About</a>
+              <a href="/store" className="transition-colors hover:text-accent">YS Store</a>
+              <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">Portfolio ↗</a>
             </nav>
           </div>
-          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline transition-all duration-700 hover:text-lime hover:[-webkit-text-stroke:0px]" aria-hidden>
+          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline transition-all duration-700 hover:text-gradient hover:[-webkit-text-stroke:0px]" aria-hidden>
             YS LABS
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
             <span>© 2026 YS Labs, Indore</span>
             <span>Built by Yash Sharma</span>
-            <a href="#top" className="flex items-center gap-1.5 transition-colors hover:text-lime">
+            <a href="#top" className="flex items-center gap-1.5 transition-colors hover:text-accent">
               Back to top
               <ArrowUp className="size-3.5" />
             </a>

@@ -30,7 +30,7 @@ const CONFIGURED = !!ACCESS_KEY && !PLACEHOLDER_KEYS.includes(ACCESS_KEY);
 type Status = "idle" | "sending" | "success" | "error";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute/60 outline-none transition-colors duration-300 focus:border-lime/70";
+  "w-full rounded-xl border border-line bg-ink px-4 py-3 text-sm text-paper placeholder:text-mute/60 outline-none transition-colors duration-300 focus:border-accent/70";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -129,7 +129,7 @@ export default function ContactForm() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-lime px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+          className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
         >
           <MessageCircle className="size-4" />
           Chat on WhatsApp
@@ -142,10 +142,10 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div
-        className="flex h-full flex-col items-start justify-center rounded-2xl border border-lime/50 bg-lime/[0.05] p-6 sm:p-8"
+        className="flex h-full flex-col items-start justify-center rounded-2xl border border-accent/50 bg-accent/[0.05] p-6 sm:p-8"
         role="status"
       >
-        <span className="grid size-12 place-items-center rounded-full bg-lime text-ink">
+        <span className="grid size-12 place-items-center rounded-full bg-accent text-ink">
           <CheckCircle2 className="size-6" />
         </span>
         <h3 className="mt-5 font-display text-2xl font-bold text-paper sm:text-3xl">
@@ -160,7 +160,7 @@ export default function ContactForm() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95"
           >
             Chat on WhatsApp
             <ArrowUpRight className="size-4" />
@@ -168,7 +168,7 @@ export default function ContactForm() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors duration-300 hover:border-lime hover:text-lime"
+            className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors duration-300 hover:border-accent hover:text-accent"
           >
             Send another enquiry
           </button>
@@ -304,7 +304,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-all duration-300 hover:scale-[1.04] active:scale-95 disabled:cursor-wait disabled:opacity-60 disabled:hover:scale-100"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-all duration-300 hover:scale-[1.04] active:scale-95 disabled:cursor-wait disabled:opacity-60 disabled:hover:scale-100"
         >
           {status === "sending" ? "Sending…" : "Send enquiry"}
           <ArrowUpRight className="size-4" />

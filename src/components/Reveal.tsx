@@ -46,9 +46,9 @@ export function SectionHead({
 }) {
   return (
     <Reveal>
-      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-lime">
+      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-accent">
         <span>{index}</span>
-        <span className="h-px w-10 bg-lime/60" aria-hidden />
+        <span className="h-[2px] w-10 bg-gradient-s" aria-hidden />
         <span>{label}</span>
       </div>
       <h2 className="mt-5 font-display text-4xl font-bold leading-[0.95] tracking-[-0.02em] text-paper sm:text-5xl lg:text-6xl">

@@ -17,14 +17,20 @@ const LINKS = [
 export function Logo() {
   return (
     <a href="#top" className="group flex items-center gap-2.5">
-      <Image
-        src="/ys-mark.png"
-        alt="YS Labs logo"
-        width={33}
-        height={36}
-        className="h-9 w-auto transition-transform duration-300 group-hover:rotate-6"
-        priority
-      />
+      <span className="relative grid place-items-center">
+        <span
+          aria-hidden
+          className="absolute inset-0 scale-150 rounded-full bg-s-violet/40 blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        />
+        <Image
+          src="/ys-mark.png"
+          alt="YS Labs logo"
+          width={33}
+          height={36}
+          className="relative h-9 w-auto transition-transform duration-300 group-hover:rotate-6"
+          priority
+        />
+      </span>
       <span className="font-display text-xl font-extrabold tracking-tight text-paper">
         YS&nbsp;LABS
       </span>
@@ -47,7 +53,7 @@ export default function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-line bg-ink/85 shadow-[0_8px_32px_rgb(0_0_0/0.45)] backdrop-blur-md"
+          ? "border-b border-line bg-ink/85 shadow-[0_8px_32px_rgb(0_0_0/0.55)] backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -62,7 +68,7 @@ export default function Nav() {
               className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-mute transition-colors hover:text-paper"
             >
               {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-lime transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-s transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
@@ -70,7 +76,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <a
             href="/store"
-            className="hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:border-lime hover:text-lime sm:flex"
+            className="hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:border-accent hover:text-accent sm:flex"
           >
             YS Store
             <ArrowUpRight className="size-3.5" />
@@ -79,7 +85,7 @@ export default function Nav() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-1.5 rounded-full bg-lime px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-transform duration-300 hover:scale-[1.04] sm:flex"
+            className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-transform duration-300 hover:scale-[1.04] sm:flex"
           >
             Chat on WhatsApp
           </a>
@@ -119,7 +125,7 @@ export default function Nav() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-lime py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink"
+                className="mt-3 flex items-center justify-center gap-2 rounded-full bg-accent py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink"
               >
                 Chat on WhatsApp
                 <ArrowUpRight className="size-4" />

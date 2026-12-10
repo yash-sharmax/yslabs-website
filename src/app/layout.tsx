@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -35,6 +35,10 @@ const SITE_URL = "https://www.yslabs.xyz";
 const SITE_TITLE = "YS Labs — Websites, Apps & AI Tools";
 const SITE_DESCRIPTION =
   "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
+
+export const viewport: Viewport = {
+  themeColor: "#0d0a14",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
