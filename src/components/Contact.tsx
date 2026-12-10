@@ -2,6 +2,7 @@
 
 import { ArrowUp, ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, WHATSAPP_URL } from "@/lib/data";
+import { scrollToSection } from "@/lib/scroll";
 import { Reveal, SectionHead } from "./Reveal";
 import { Logo } from "./Nav";
 import ContactForm from "./ContactForm";
@@ -149,7 +150,14 @@ export default function Contact() {
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
             <span>© 2026 YS Labs, Indore</span>
             <span>Built by Yash Sharma</span>
-            <a href="#top" className="flex items-center gap-1.5 transition-colors hover:text-accent">
+            <a
+              href="#top"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection("#top");
+              }}
+              className="flex items-center gap-1.5 transition-colors hover:text-accent"
+            >
               Back to top
               <ArrowUp className="size-3.5" />
             </a>

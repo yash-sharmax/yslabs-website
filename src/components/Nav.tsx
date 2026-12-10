@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import { WHATSAPP_URL } from "@/lib/data";
+import { scrollToSection } from "@/lib/scroll";
 
 const LINKS = [
   { label: "Services", href: "#services" },
@@ -76,30 +77,13 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /**
-   * Deterministic anchor jumps. The native hash jump + CSS smooth scroll
-   * is unreliable on this page: the Capabilities accordion changes height
-   * as it auto-advances, so a jump computed mid-scroll lands short or
-   * doesn't move at all on the first click. So: prevent the native jump,
-   * smooth-scroll in JS (scroll-margin-top clears the fixed nav), and one
-   * corrective pass after the layout settles if we drifted off target.
-   */
   function handleNavClick(
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) {
     e.preventDefault();
     setOpen(false);
-    history.replaceState(null, "", href);
-    const el = document.querySelector(href);
-    if (!el) return;
-    const go = () =>
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    go();
-    window.setTimeout(() => {
-      const top = el.getBoundingClientRect().top;
-      if (Math.abs(top - 96) > 48) go();
-    }, 750);
+    scrollToSection(href);
   }
 
   /* Mobile menu: Escape closes it, and the page behind it can't scroll. */

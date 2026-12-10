@@ -40,6 +40,12 @@ export default function Work() {
                 i > 0 ? "border-t" : ""
               }`}
             >
+              {/* static diagonal glass streak on each row (the container's
+                  ::before sits behind the rows, so each row gets its own) */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.09),rgba(255,255,255,0.02)_35%,transparent_55%)]"
+              />
               {/* gradient wash slides in from the left on hover */}
               <span
                 aria-hidden
