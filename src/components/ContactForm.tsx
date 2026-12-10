@@ -14,13 +14,16 @@ import { SERVICES, WHATSAPP_URL } from "@/lib/data";
  * Enquiry form, powered by Web3Forms (https://web3forms.com) — NO captcha.
  * Spam protection is Web3Forms' invisible honeypot field (botcheck) only.
  *
- * The access key comes from the client env variable
- * NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY. It is NOT in the repo: set it in the
- * Vercel project environment (Production) and redeploy. Until a real key is
- * set, the form shows a clear "not configured yet" state instead of failing
- * silently — never a fake success.
+ * The access key is a PUBLIC Web3Forms key — it is designed to live in
+ * client-side form code (every Web3Forms HTML snippet embeds it), so it is
+ * committed here. It can be overridden with the client env variable
+ * NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY if ever rotated. Form: "YS Labs Contact
+ * Form" (Free plan, 250 submissions/month), recipient team.yslabs@gmail.com,
+ * Captcha Protection: None.
  */
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+const ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  "c92d43c6-b677-4d67-b8e4-6f83c9444d3d";
 const PLACEHOLDER_KEYS = ["", "YOUR_ACCESS_KEY_HERE", "YOUR_WEB3FORMS_ACCESS_KEY"];
 const CONFIGURED = !!ACCESS_KEY && !PLACEHOLDER_KEYS.includes(ACCESS_KEY);
 
