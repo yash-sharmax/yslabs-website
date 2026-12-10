@@ -30,10 +30,10 @@ function Line({
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 sm:pt-40">
-      {/* ambient glow */}
+      {/* ambient glow — slow drift, transform-only */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 right-[-10%] size-[560px] rounded-full bg-lime/[0.07] blur-[120px]"
+        className="pointer-events-none absolute -top-40 right-[-10%] size-[560px] animate-drift rounded-full bg-lime/[0.07] blur-[120px]"
       />
       <div
         aria-hidden
@@ -117,8 +117,11 @@ export default function Hero() {
             ["24×7", "AI support on WhatsApp"],
             ["01", "Team that answers you"],
           ].map(([num, label]) => (
-            <div key={label} className="bg-panel px-5 py-5">
-              <div className="font-display text-3xl font-extrabold text-paper">
+            <div
+              key={label}
+              className="group bg-panel px-5 py-5 transition-colors duration-300 hover:bg-panel-2"
+            >
+              <div className="font-display text-3xl font-extrabold text-paper transition-colors duration-300 group-hover:text-lime">
                 {num}
               </div>
               <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
@@ -126,6 +129,19 @@ export default function Hero() {
               </div>
             </div>
           ))}
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 1.05 }}
+          className="mt-10 flex justify-center"
+          aria-hidden
+        >
+          <span className="flex animate-bob flex-col items-center gap-1 font-mono text-[10px] uppercase tracking-[0.25em] text-mute">
+            Scroll
+            <ArrowDown className="size-3.5 text-lime" />
+          </span>
         </motion.div>
       </div>
     </section>

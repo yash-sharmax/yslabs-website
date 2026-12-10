@@ -1,6 +1,6 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
+import Capabilities from "@/components/Capabilities";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
 import Process from "@/components/Process";
@@ -12,7 +12,7 @@ export default function Home() {
     <main className="relative">
       <Nav />
       <Hero />
-      <Marquee />
+      <Capabilities />
       <Services />
       <Work />
       <Process />

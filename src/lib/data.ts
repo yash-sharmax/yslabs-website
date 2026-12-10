@@ -138,13 +138,3 @@ export const PROCESS = [
     desc: "Something breaks or needs changing? You talk to the person who built it, not a sales desk.",
   },
 ];
-
-export const MARQUEE_ITEMS = [
-  "Website Development",
-  "ERP Systems",
-  "CRM",
-  "Custom Web Apps",
-  "AI Chatbots",
-  "WhatsApp Automation",
-  "Software Development",
-];

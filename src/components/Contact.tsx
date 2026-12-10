@@ -63,7 +63,7 @@ export default function Contact() {
                 {...(c.external
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/60"
+                className="group shine flex h-full flex-col rounded-2xl border border-line bg-panel p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/60"
               >
                 <span className="grid size-12 place-items-center rounded-xl bg-lime text-ink transition-transform duration-300 group-hover:rotate-6">
                   <c.icon className="size-6" strokeWidth={1.75} />
@@ -124,7 +124,7 @@ export default function Contact() {
               <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">Portfolio ↗</a>
             </nav>
           </div>
-          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline" aria-hidden>
+          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline transition-all duration-700 hover:text-lime hover:[-webkit-text-stroke:0px]" aria-hidden>
             YS LABS
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">

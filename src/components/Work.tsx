@@ -37,7 +37,7 @@ export default function Work() {
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
-              className={`group relative overflow-hidden rounded-2xl border p-7 transition-colors duration-300 sm:p-8 ${
+              className={`group shine relative overflow-hidden rounded-2xl border p-7 transition-colors duration-300 sm:p-8 ${
                 w.featured
                   ? "border-lime/50 bg-lime/[0.06] hover:border-lime"
                   : "border-line bg-panel hover:border-lime/60"
