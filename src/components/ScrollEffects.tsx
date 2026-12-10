@@ -8,7 +8,7 @@ import { useEffect } from "react";
  * layers + the scroll-journey hero (pinned hero scales down and fades as
  * the content wrapper slides up over it, like a camera pulling away) +
  * the "going inside" depth cues: the hero recedes on every viewport, the
- * blueprint grid slowly zooms as you descend (like sinking into the
+ * blueprint grid zooms (1 -> 1.16) as you descend (like sinking into the
  * blueprint), and the chapter rail's depth meter fills with page progress.
  * Passive, requestAnimationFrame-throttled, transform + opacity only
  * (direct style writes, no React state, no re-renders). No other scroll
@@ -51,10 +51,13 @@ export default function ScrollEffects() {
         const pageP = Math.min(1, Math.max(0, y / max));
         // Parallax: background drifts down slower than the page, so the
         // content feels like it floats over it. The blueprint grid also
-        // slowly zooms (1 -> 1.05) as you descend — like sinking into the
-        // blueprint. Tiny rates, hard caps.
+        // zooms (1 -> 1.16) as you descend — like sinking into the
+        // blueprint. The zoom is large enough to be felt (the 1.05 it
+        // replaced read as static); the -inset-12 bleed on the grid
+        // layer still covers the edges at full zoom. Tiny rates otherwise,
+        // hard caps.
         if (grid)
-          grid.style.transform = `translate3d(0, ${Math.min(y * 0.03, 36)}px, 0) scale(${(1 + 0.05 * pageP).toFixed(3)})`;
+          grid.style.transform = `translate3d(0, ${Math.min(y * 0.05, 56)}px, 0) scale(${(1 + 0.16 * pageP).toFixed(3)})`;
         if (orbs) orbs.style.transform = `translate3d(0, ${Math.min(y * 0.09, 64)}px, 0)`;
         // Hero pillar cards rise very slightly against the scroll, like
         // they float a touch slower than the page. Capped at 20px.

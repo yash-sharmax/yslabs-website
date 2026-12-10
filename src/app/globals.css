@@ -130,6 +130,29 @@
     0 0 32px rgb(139 92 246 / 0.1);
 }
 
+/* glass-solid — OPAQUE frosted card, for STACKING cards (Services) and
+   the mobile nav menu only. Same frost gradient + inset rings + glow
+   shadow as glass-strong, but painted over an opaque ink base (~98%)
+   with a solid background-color underneath, so the composite is 100%
+   opaque: a covered card can NEVER show through the covering one, and
+   page content can never bleed through the nav. No backdrop-filter —
+   there is nothing to blur through an opaque base, so dropping it also
+   saves GPU on low-end phones. Every other card keeps glass-strong /
+   glass-panel / glass-featured (they never stack, so translucency is
+   safe there). */
+@utility glass-solid {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.035)),
+    linear-gradient(135deg, rgb(24 24 29 / 0.98), rgb(15 15 18 / 0.98));
+  background-color: rgb(18 18 20);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.13),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    inset 0 -1px 0 rgb(255 255 255 / 0.05),
+    0 12px 40px rgb(0 0 0 / 0.35),
+    0 0 32px rgb(139 92 246 / 0.1);
+}
+
 @utility glass-featured {
   background: linear-gradient(
     135deg,
@@ -189,13 +212,14 @@ body {
 }
 
 /* Nav scrolled state — toggled by the single scroll listener in
-   ScrollEffects (adds .is-scrolled past 24px). Frosted glass: the bar
-   turns into a translucent panel with a soft shadow and a faint bottom
-   highlight. Static backdrop-blur, not an animation. */
+   ScrollEffects (adds .is-scrolled past 24px). The bar is ~95% opaque
+   once scrolled (NOT a light frost): page content scrolling underneath
+   must never show through it — a translucent bar let card text bleed
+   into the nav area. Static backdrop-blur, not an animation. */
 #site-nav.is-scrolled {
   border-bottom-color: rgb(255 255 255 / 0.09);
   background:
-    linear-gradient(135deg, rgb(10 10 11 / 0.72), rgb(10 10 11 / 0.6));
+    linear-gradient(135deg, rgb(10 10 11 / 0.96), rgb(10 10 11 / 0.94));
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   box-shadow:
@@ -345,11 +369,13 @@ body {
 /* Depth journey — scrolling feels like going INSIDE the site, room by
    room, instead of sliding past a page. Each chapter section arrives
    from depth (scale 0.97 -> 1 + fade in) and the one you leave recedes
-   (scale -> 0.96 + slight fade), like zooming through a door. Pure CSS
-   scroll-driven animation (Chrome/Edge/Safari 26+, Firefox 144+);
-   without support the page is exactly unchanged. Transform + opacity
-   only. Services gets the entry zoom only — its stacking cards already
-   do the "going inside" work on the way out. */
+   (scale -> 0.985 + a gentle fade to 0.8) — the exit fade is deliberately
+   shallow, so the departing section stays present and the gap between
+   sections never reads as an empty black void. Pure CSS scroll-driven
+   animation (Chrome/Edge/Safari 26+, Firefox 144+); without support the
+   page is exactly unchanged. Transform + opacity only. Services gets
+   the entry zoom only — its stacking cards already do the "going
+   inside" work on the way out. */
 @supports (animation-timeline: view()) {
   .depth-room {
     animation:
@@ -381,8 +407,8 @@ body {
       transform: scale(1);
     }
     to {
-      opacity: 0.5;
-      transform: scale(0.96);
+      opacity: 0.8;
+      transform: scale(0.985);
     }
   }
 }
@@ -405,8 +431,8 @@ body {
       transform: scale(1);
     }
     to {
-      opacity: 0.65;
-      transform: scale(0.98);
+      opacity: 0.85;
+      transform: scale(0.99);
     }
   }
 }

@@ -8,11 +8,14 @@ import { useEffect, useState } from "react";
  *
  * The page is one story in four chapters (01 About, 02 Work, 03 Services,
  * 04 Contact). A fixed side rail (desktop only) shows the chapters with
- * the current one highlighted; an IntersectionObserver watching the
- * middle band of the viewport decides which chapter is current (the
- * last-seen chapter stays active through the unnumbered strips between
- * Services and Contact). Clicking a chapter jumps to it via the native
- * anchor (CSS smooth scroll).
+ * the current one highlighted; an IntersectionObserver watching a
+ * slightly-below-centre band of the viewport (55–65%) decides which
+ * chapter is current, so the next chapter activates as soon as its top
+ * enters the lower middle — the old centred 45–55% band lagged a full
+ * section behind (it still showed 03 Services while the user was
+ * already in FAQ). The last-seen chapter stays active through the
+ * unnumbered strips between Services and Contact. Clicking a chapter
+ * jumps to it via the native anchor (CSS smooth scroll).
  *
  * The same active chapter drives a faint full-screen tint wash (fixed,
  * pointer-events-none, opacity crossfade only) so the background tone
@@ -56,7 +59,7 @@ export default function ChapterNav() {
           if (entry.isIntersecting) setActive(entry.target.id);
         }
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { rootMargin: "-55% 0px -35% 0px" },
     );
     CHAPTERS.forEach((c) => {
       const el = document.getElementById(c.id);

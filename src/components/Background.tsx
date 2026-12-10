@@ -29,11 +29,11 @@ const CORNERS = [
 export default function Background() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* grid layer — parallax rate 0.02, capped at 24px */}
+      {/* grid layer — parallax rate 0.05, capped at 56px; zooms 1 -> 1.16 */}
       <div id="bg-grid" className="absolute -inset-12 will-change-transform">
         <div className="blueprint-grid absolute inset-0" />
       </div>
-      {/* orbs + markers layer — parallax rate 0.06, capped at 48px */}
+      {/* orbs + markers layer — parallax rate 0.09, capped at 64px */}
       <div id="bg-orbs" className="absolute -inset-12 will-change-transform">
         {/* static glow orbs — soft radial gradients, no blur filter, no motion */}
         <div className="absolute -top-32 right-[-8%] size-[540px] bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.20)_0%,rgba(139,92,246,0.07)_45%,transparent_70%)]" />

@@ -63,7 +63,7 @@ export default function Nav() {
 
       {open && (
         <nav
-          className="glass-strong overflow-hidden border-b border-line lg:hidden"
+          className="glass-solid overflow-hidden border-b border-line lg:hidden"
           aria-label="Mobile"
         >
           <div className="space-y-1 px-5 py-5">
