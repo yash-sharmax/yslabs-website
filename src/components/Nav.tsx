@@ -41,6 +41,7 @@ export function Logo() {
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -48,6 +49,38 @@ export default function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  /* Scroll-spy: highlight the nav link for the section in view. */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    LINKS.forEach((l) => {
+      const el = document.querySelector(l.href);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  /* Mobile menu: Escape closes it, and the page behind it can't scroll. */
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open ]);
 
   return (
     <header
@@ -61,16 +94,26 @@ export default function Nav() {
         <Logo />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-mute transition-colors hover:text-paper"
-            >
-              {l.label}
-              <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-s transition-all duration-300 group-hover:w-full" />
-            </a>
-          ))}
+          {LINKS.map((l) => {
+            const isActive = active === l.href;
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                aria-current={isActive ? "true" : undefined}
+                className={`group relative font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:text-paper ${
+                  isActive ? "text-paper" : "text-mute"
+                }`}
+              >
+                {l.label}
+                <span
+                  className={`absolute -bottom-1 left-0 h-[2px] bg-gradient-s transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
+              </a>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
@@ -111,16 +154,38 @@ export default function Nav() {
             aria-label="Mobile"
           >
             <div className="space-y-1 px-5 py-4">
-              {LINKS.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-2.5 font-display text-2xl font-bold text-paper"
-                >
-                  {l.label}
-                </a>
-              ))}
+              {LINKS.map((l, i) => {
+                const isActive = active === l.href;
+                return (
+                  <motion.a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.05 + i * 0.05 }}
+                    className="flex items-baseline gap-3 py-2.5 font-display text-2xl font-bold text-paper"
+                  >
+                    <span className="font-mono text-[11px] tracking-[0.2em] text-accent">
+                      0{i + 1}
+                    </span>
+                    {l.label}
+                    {isActive && (
+                      <span className="ml-auto size-2 rounded-full bg-gradient-s" />
+                    )}
+                  </motion.a>
+                );
+              })}
+              <motion.a
+                href="/store"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.3, delay: 0.3 }}
+                className="mt-2 flex items-center justify-center gap-2 rounded-full border border-line py-3 font-mono text-xs uppercase tracking-[0.18em] text-paper"
+              >
+                YS Store
+                <ArrowUpRight className="size-4" />
+              </motion.a>
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
