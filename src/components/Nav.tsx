@@ -58,7 +58,7 @@ export default function Nav() {
           if (entry.isIntersecting) setActive(`#${entry.target.id}`);
         }
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-35% 0px -55% 0px" }
     );
     LINKS.forEach((l) => {
       const el = document.querySelector(l.href);
@@ -66,6 +66,41 @@ export default function Nav() {
     });
     return () => observer.disconnect();
   }, []);
+
+  /* Near the top (hero) no section is active — clear the highlight. */
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY < 200) setActive("");
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  /**
+   * Deterministic anchor jumps. The native hash jump + CSS smooth scroll
+   * is unreliable on this page: the Capabilities accordion changes height
+   * as it auto-advances, so a jump computed mid-scroll lands short or
+   * doesn't move at all on the first click. So: prevent the native jump,
+   * smooth-scroll in JS (scroll-margin-top clears the fixed nav), and one
+   * corrective pass after the layout settles if we drifted off target.
+   */
+  function handleNavClick(
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    e.preventDefault();
+    setOpen(false);
+    history.replaceState(null, "", href);
+    const el = document.querySelector(href);
+    if (!el) return;
+    const go = () =>
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    go();
+    window.setTimeout(() => {
+      const top = el.getBoundingClientRect().top;
+      if (Math.abs(top - 96) > 48) go();
+    }, 750);
+  }
 
   /* Mobile menu: Escape closes it, and the page behind it can't scroll. */
   useEffect(() => {
@@ -100,6 +135,7 @@ export default function Nav() {
               <a
                 key={l.href}
                 href={l.href}
+                onClick={(e) => handleNavClick(e, l.href)}
                 aria-current={isActive ? "true" : undefined}
                 className={`group relative font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:text-paper ${
                   isActive ? "text-paper" : "text-mute"
@@ -160,7 +196,7 @@ export default function Nav() {
                   <motion.a
                     key={l.href}
                     href={l.href}
-                    onClick={() => setOpen(false)}
+                    onClick={(e) => handleNavClick(e, l.href)}
                     initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: 0.05 + i * 0.05 }}
