@@ -15,7 +15,7 @@ export default function Work() {
           title={
             <>
               Tools we&apos;ve built.{" "}
-              <em className="font-serif font-normal italic text-lime">
+              <em className="font-serif font-semibold italic text-lime">
                 Live today.
               </em>
             </>
@@ -56,7 +56,7 @@ export default function Work() {
                       </span>
                     )}
                   </h3>
-                  <p className="mt-1 font-serif text-xl italic text-paper/85">
+                  <p className="mt-1 font-serif text-xl font-medium italic text-paper/85">
                     {w.tagline}
                   </p>
                 </div>

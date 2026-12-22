@@ -21,7 +21,7 @@ export default function About() {
             title={
               <>
                 Small team.{" "}
-                <em className="font-serif font-normal italic text-lime">
+                <em className="font-serif font-semibold italic text-lime">
                   Real support.
                 </em>
               </>

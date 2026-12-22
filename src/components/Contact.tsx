@@ -42,7 +42,7 @@ export default function Contact() {
           title={
             <>
               Let&apos;s build{" "}
-              <em className="font-serif font-normal italic text-lime">
+              <em className="font-serif font-semibold italic text-lime">
                 yours.
               </em>
             </>
@@ -88,7 +88,7 @@ export default function Contact() {
           <div className="mt-10 flex flex-col items-start gap-5 rounded-2xl border border-lime/40 bg-lime/[0.05] p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <p className="font-display text-2xl font-bold leading-tight text-paper sm:text-3xl">
               Have a project in mind?
-              <span className="block font-serif text-2xl font-normal italic text-lime sm:text-3xl">
+              <span className="block font-serif text-2xl font-semibold italic text-lime sm:text-3xl">
                 Message us — it takes a minute.
               </span>
             </p>
@@ -124,7 +124,7 @@ export default function Contact() {
               <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">Portfolio ↗</a>
             </nav>
           </div>
-          <div className="mt-12 select-none text-center font-display text-[clamp(4rem,17vw,13rem)] font-extrabold leading-[0.8] tracking-[-0.03em] text-outline" aria-hidden>
+          <div className="mt-12 select-none whitespace-nowrap text-center font-display text-[clamp(3.4rem,15.5vw,12rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper/[0.08]" aria-hidden>
             YS LABS
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">

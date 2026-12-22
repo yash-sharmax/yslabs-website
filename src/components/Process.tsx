@@ -13,7 +13,7 @@ export default function Process() {
         title={
           <>
             No jargon.{" "}
-            <em className="font-serif font-normal italic text-lime">
+            <em className="font-serif font-semibold italic text-lime">
               No sales desk.
             </em>
           </>
@@ -42,7 +42,7 @@ export default function Process() {
       </div>
 
       <Reveal delay={0.15}>
-        <p className="mt-8 max-w-2xl font-serif text-2xl italic leading-snug text-paper/85 sm:text-[1.7rem]">
+        <p className="mt-8 max-w-2xl font-serif text-2xl font-medium italic leading-snug text-paper/85 sm:text-[1.7rem]">
           “You talk to the person who builds your tool — not a sales desk.”
         </p>
       </Reveal>

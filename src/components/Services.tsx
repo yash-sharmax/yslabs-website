@@ -14,7 +14,7 @@ export default function Services() {
         title={
           <>
             Six services.{" "}
-            <em className="font-serif font-normal italic text-lime">
+            <em className="font-serif font-semibold italic text-lime">
               Done properly.
             </em>
           </>

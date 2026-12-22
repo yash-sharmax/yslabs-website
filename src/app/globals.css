@@ -10,7 +10,7 @@
   --color-line: #232326;
 
   --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
@@ -37,12 +37,12 @@
 }
 
 @utility text-outline {
-  -webkit-text-stroke: 1.5px rgb(244 241 234 / 0.28);
-  color: transparent;
+  -webkit-text-stroke: 1px rgb(244 241 234 / 0.4);
+  color: rgb(244 241 234 / 0.05);
 }
 
 @utility text-outline-lime {
-  -webkit-text-stroke: 1.5px rgb(212 255 63 / 0.55);
+  -webkit-text-stroke: 1px rgb(212 255 63 / 0.6);
   color: transparent;
 }
 

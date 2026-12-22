@@ -59,7 +59,7 @@ export default function Hero() {
           <Line delay={0.15}>We build websites,</Line>
           <Line delay={0.27}>
             apps &{" "}
-            <em className="font-serif font-normal italic tracking-normal text-lime">
+            <em className="font-serif font-semibold italic tracking-normal text-lime">
               AI tools
             </em>
           </Line>
