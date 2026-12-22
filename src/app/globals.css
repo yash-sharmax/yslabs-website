@@ -36,26 +36,101 @@
   }
 }
 
-/* Clean hollow outline text: thin 1px stroke, transparent fill.
-   paint-order keeps the fill from eating into the stroke, so joins
-   stay clean with no crossing/overlap artifacts. Pair with normal
-   or wide letter-spacing — tight tracking makes strokes collide. */
+/* Hollow outline text with ONE continuous boundary, no crossings.
+   -webkit-text-stroke draws every glyph contour (outer + inner
+   counters), so bold letters show crossing/double lines inside
+   (Y, S, A, B...). Instead: fill the glyph with the ink
+   background colour and ring it with 24 text-shadows in every
+   direction. The shadows merge into a single continuous outline
+   around the letter silhouette — no internal lines at all.
+   Alpha is low because the 24 shadows stack. Background behind
+   outlined text must be ink (#0a0a0b), which it is everywhere
+   this is used (hero, marquee dark strip, process, footer). */
 @utility text-outline {
-  -webkit-text-stroke: 1px rgb(244 241 234 / 0.55);
-  color: transparent;
-  paint-order: stroke fill;
+  color: var(--color-ink);
+  text-shadow:
+    1.25px 0.00px 0 rgb(244 241 234 / 0.32),
+    1.21px 0.32px 0 rgb(244 241 234 / 0.32),
+    1.08px 0.62px 0 rgb(244 241 234 / 0.32),
+    0.88px 0.88px 0 rgb(244 241 234 / 0.32),
+    0.63px 1.08px 0 rgb(244 241 234 / 0.32),
+    0.32px 1.21px 0 rgb(244 241 234 / 0.32),
+    0.00px 1.25px 0 rgb(244 241 234 / 0.32),
+    -0.32px 1.21px 0 rgb(244 241 234 / 0.32),
+    -0.62px 1.08px 0 rgb(244 241 234 / 0.32),
+    -0.88px 0.88px 0 rgb(244 241 234 / 0.32),
+    -1.08px 0.62px 0 rgb(244 241 234 / 0.32),
+    -1.21px 0.32px 0 rgb(244 241 234 / 0.32),
+    -1.25px 0.00px 0 rgb(244 241 234 / 0.32),
+    -1.21px -0.32px 0 rgb(244 241 234 / 0.32),
+    -1.08px -0.62px 0 rgb(244 241 234 / 0.32),
+    -0.88px -0.88px 0 rgb(244 241 234 / 0.32),
+    -0.63px -1.08px 0 rgb(244 241 234 / 0.32),
+    -0.32px -1.21px 0 rgb(244 241 234 / 0.32),
+    -0.00px -1.25px 0 rgb(244 241 234 / 0.32),
+    0.32px -1.21px 0 rgb(244 241 234 / 0.32),
+    0.63px -1.08px 0 rgb(244 241 234 / 0.32),
+    0.88px -0.88px 0 rgb(244 241 234 / 0.32),
+    1.08px -0.63px 0 rgb(244 241 234 / 0.32),
+    1.21px -0.32px 0 rgb(244 241 234 / 0.32);
 }
 
 @utility text-outline-soft {
-  -webkit-text-stroke: 1px rgb(244 241 234 / 0.35);
-  color: transparent;
-  paint-order: stroke fill;
+  color: var(--color-ink);
+  text-shadow:
+    1.50px 0.00px 0 rgb(244 241 234 / 0.2),
+    1.45px 0.39px 0 rgb(244 241 234 / 0.2),
+    1.30px 0.75px 0 rgb(244 241 234 / 0.2),
+    1.06px 1.06px 0 rgb(244 241 234 / 0.2),
+    0.75px 1.30px 0 rgb(244 241 234 / 0.2),
+    0.39px 1.45px 0 rgb(244 241 234 / 0.2),
+    0.00px 1.50px 0 rgb(244 241 234 / 0.2),
+    -0.39px 1.45px 0 rgb(244 241 234 / 0.2),
+    -0.75px 1.30px 0 rgb(244 241 234 / 0.2),
+    -1.06px 1.06px 0 rgb(244 241 234 / 0.2),
+    -1.30px 0.75px 0 rgb(244 241 234 / 0.2),
+    -1.45px 0.39px 0 rgb(244 241 234 / 0.2),
+    -1.50px 0.00px 0 rgb(244 241 234 / 0.2),
+    -1.45px -0.39px 0 rgb(244 241 234 / 0.2),
+    -1.30px -0.75px 0 rgb(244 241 234 / 0.2),
+    -1.06px -1.06px 0 rgb(244 241 234 / 0.2),
+    -0.75px -1.30px 0 rgb(244 241 234 / 0.2),
+    -0.39px -1.45px 0 rgb(244 241 234 / 0.2),
+    -0.00px -1.50px 0 rgb(244 241 234 / 0.2),
+    0.39px -1.45px 0 rgb(244 241 234 / 0.2),
+    0.75px -1.30px 0 rgb(244 241 234 / 0.2),
+    1.06px -1.06px 0 rgb(244 241 234 / 0.2),
+    1.30px -0.75px 0 rgb(244 241 234 / 0.2),
+    1.45px -0.39px 0 rgb(244 241 234 / 0.2);
 }
 
 @utility text-outline-lime {
-  -webkit-text-stroke: 1px rgb(212 255 63 / 0.65);
-  color: transparent;
-  paint-order: stroke fill;
+  color: var(--color-ink);
+  text-shadow:
+    1.25px 0.00px 0 rgb(212 255 63 / 0.4),
+    1.21px 0.32px 0 rgb(212 255 63 / 0.4),
+    1.08px 0.62px 0 rgb(212 255 63 / 0.4),
+    0.88px 0.88px 0 rgb(212 255 63 / 0.4),
+    0.63px 1.08px 0 rgb(212 255 63 / 0.4),
+    0.32px 1.21px 0 rgb(212 255 63 / 0.4),
+    0.00px 1.25px 0 rgb(212 255 63 / 0.4),
+    -0.32px 1.21px 0 rgb(212 255 63 / 0.4),
+    -0.62px 1.08px 0 rgb(212 255 63 / 0.4),
+    -0.88px 0.88px 0 rgb(212 255 63 / 0.4),
+    -1.08px 0.62px 0 rgb(212 255 63 / 0.4),
+    -1.21px 0.32px 0 rgb(212 255 63 / 0.4),
+    -1.25px 0.00px 0 rgb(212 255 63 / 0.4),
+    -1.21px -0.32px 0 rgb(212 255 63 / 0.4),
+    -1.08px -0.62px 0 rgb(212 255 63 / 0.4),
+    -0.88px -0.88px 0 rgb(212 255 63 / 0.4),
+    -0.63px -1.08px 0 rgb(212 255 63 / 0.4),
+    -0.32px -1.21px 0 rgb(212 255 63 / 0.4),
+    -0.00px -1.25px 0 rgb(212 255 63 / 0.4),
+    0.32px -1.21px 0 rgb(212 255 63 / 0.4),
+    0.63px -1.08px 0 rgb(212 255 63 / 0.4),
+    0.88px -0.88px 0 rgb(212 255 63 / 0.4),
+    1.08px -0.63px 0 rgb(212 255 63 / 0.4),
+    1.21px -0.32px 0 rgb(212 255 63 / 0.4);
 }
 
 html {
