@@ -37,7 +37,7 @@ const SITE_DESCRIPTION =
   "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
 
 export const viewport: Viewport = {
-  themeColor: "#0d0a14",
+  themeColor: "#0a0a0b",
 };
 
 export const metadata: Metadata = {
