@@ -13,8 +13,10 @@ function Row({
       {content.map((item, i) => (
         <span key={i} className="flex items-center">
           <span
-            className={`whitespace-nowrap px-5 font-display text-xl font-bold uppercase tracking-[0.02em] sm:px-7 sm:text-2xl ${
-              variant === "dark" ? "text-paper/40" : ""
+            className={`whitespace-nowrap px-5 font-display text-xl font-bold uppercase leading-none sm:px-7 sm:text-2xl ${
+              variant === "dark"
+                ? "text-outline tracking-[0.08em]"
+                : "tracking-[0.02em]"
             }`}
           >
             {item}

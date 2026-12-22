@@ -30,7 +30,7 @@ export default function Process() {
             transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="group bg-ink p-7 transition-colors duration-300 hover:bg-panel"
           >
-            <div className="font-display text-5xl font-extrabold text-outline transition-all duration-300 group-hover:text-lime group-hover:[-webkit-text-stroke:0px]">
+            <div className="text-outline py-1 font-display text-5xl font-extrabold leading-none tracking-[0.04em] transition-all duration-300 group-hover:text-lime group-hover:[-webkit-text-stroke:0px]">
               {p.index}
             </div>
             <h3 className="mt-5 font-display text-xl font-bold leading-snug text-paper">

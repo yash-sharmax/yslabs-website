@@ -36,14 +36,26 @@
   }
 }
 
+/* Clean hollow outline text: thin 1px stroke, transparent fill.
+   paint-order keeps the fill from eating into the stroke, so joins
+   stay clean with no crossing/overlap artifacts. Pair with normal
+   or wide letter-spacing — tight tracking makes strokes collide. */
 @utility text-outline {
-  -webkit-text-stroke: 1px rgb(244 241 234 / 0.4);
-  color: rgb(244 241 234 / 0.05);
+  -webkit-text-stroke: 1px rgb(244 241 234 / 0.55);
+  color: transparent;
+  paint-order: stroke fill;
+}
+
+@utility text-outline-soft {
+  -webkit-text-stroke: 1px rgb(244 241 234 / 0.35);
+  color: transparent;
+  paint-order: stroke fill;
 }
 
 @utility text-outline-lime {
-  -webkit-text-stroke: 1px rgb(212 255 63 / 0.6);
+  -webkit-text-stroke: 1px rgb(212 255 63 / 0.65);
   color: transparent;
+  paint-order: stroke fill;
 }
 
 html {

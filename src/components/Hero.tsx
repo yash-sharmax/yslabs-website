@@ -64,7 +64,10 @@ export default function Hero() {
             </em>
           </Line>
           <Line delay={0.39}>
-            for <span className="text-outline">real businesses.</span>
+            for{" "}
+            <span className="text-outline tracking-[-0.01em]">
+              real businesses.
+            </span>
           </Line>
         </h1>
 

@@ -124,7 +124,7 @@ export default function Contact() {
               <a href="https://yashx.xyz" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-lime">Portfolio ↗</a>
             </nav>
           </div>
-          <div className="mt-12 select-none whitespace-nowrap text-center font-display text-[clamp(3.4rem,15.5vw,12rem)] font-extrabold leading-[0.95] tracking-[-0.02em] text-paper/[0.08]" aria-hidden>
+          <div className="text-outline-soft mt-12 select-none whitespace-nowrap py-2 text-center font-display text-[clamp(3rem,14vw,11rem)] font-extrabold leading-[1.05] tracking-[0.02em]" aria-hidden>
             YS LABS
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.18em] text-mute sm:flex-row">
