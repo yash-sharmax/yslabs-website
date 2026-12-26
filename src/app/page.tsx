@@ -1,9 +1,9 @@
-import LabHome from "@/components/LabHome";
+import CosmosHome from "@/components/CosmosHome";
 
 export default function Home() {
   return (
     <main className="relative">
-      <LabHome />
+      <CosmosHome />
     </main>
   );
 }

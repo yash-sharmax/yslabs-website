@@ -147,7 +147,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-[#f2f0e6] font-sans text-[#0a0a0b] antialiased">
+      <body className="min-h-screen bg-[#d4ff3f] font-sans text-[#0a0a0b] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
