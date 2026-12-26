@@ -37,7 +37,7 @@ const SITE_DESCRIPTION =
   "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#d4ff3f",
 };
 
 export const metadata: Metadata = {
@@ -147,7 +147,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="grain min-h-screen bg-ink font-sans text-paper antialiased">
+      <body className="min-h-screen bg-[#f2f0e6] font-sans text-[#0a0a0b] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,9 +1,9 @@
-import NewHome from "@/components/NewHome";
+import LabHome from "@/components/LabHome";
 
 export default function Home() {
   return (
     <main className="relative">
-      <NewHome />
+      <LabHome />
     </main>
   );
 }
