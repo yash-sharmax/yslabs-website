@@ -196,6 +196,31 @@ html[data-theme="dark"] .ys-labs-word {
   color: #0b0c0a;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
+/* Main studio typography: Sora headings + Inter body.
+   Scoped to .theme-studio so backup/innovate variants keep
+   their own fonts. */
+.theme-studio {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+.theme-studio h1,
+.theme-studio h2,
+.theme-studio h3 {
+  font-family: var(--font-sora), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.theme-studio h1 {
+  line-height: 1.04;
+}
+.theme-studio p {
+  text-wrap: pretty;
+}
+.theme-studio nav a,
+.theme-studio button {
+  letter-spacing: -0.01em;
+}
 .studio-header {
   background: rgba(246, 246, 240, 0.92);
   backdrop-filter: blur(12px);
