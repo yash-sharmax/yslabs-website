@@ -10,7 +10,7 @@ import Contact from "@/components/Contact";
 /* Sabse pehli YS Labs UI (original lime green, 22 Dec restored, 26647b9). */
 export default function OriginalHome() {
   return (
-    <div className="grain min-h-screen bg-ink text-paper">
+    <div className="theme-original grain min-h-screen bg-ink text-paper">
       <Nav />
       <Hero />
       <Marquee />

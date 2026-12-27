@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/data";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const LINKS = [
   { label: "Services", href: "#services" },
@@ -61,6 +62,7 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle className="border-line text-paper hover:border-lime hover:text-lime" />
           <a
             href="/store"
             className="hidden items-center gap-1.5 rounded-full border border-line px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper transition-colors hover:border-lime hover:text-lime sm:flex"

@@ -142,12 +142,17 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const variant = process.env.NEXT_PUBLIC_UI_VARIANT;
+  const defaultTheme = variant === "backup" ? "dark" : "light";
+  const themeScript = `(function(){try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("yslabs-theme");if(t!=="dark"&&t!=="light")t="${defaultTheme}";document.documentElement.dataset.theme=t;document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.dataset.theme="${defaultTheme}";}})();`;
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-[#f6f6f0] font-sans text-[#0a0a0b] antialiased">
+      <body className="min-h-screen font-sans antialiased">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

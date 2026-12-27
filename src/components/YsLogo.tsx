@@ -27,7 +27,7 @@ export default function YsLogo({
       <YsMark className={markClass} />
       <span className="leading-none">
         <span className="block text-[22px] font-extrabold tracking-tight">
-          YS <span style={{ color: dark ? "#a6e813" : "#65a300" }}>Labs</span>
+          YS <span className="ys-labs-word" style={{ color: dark ? "#a6e813" : "#65a300" }}>Labs</span>
         </span>
         {tagline && (
           <span className="mt-1 block text-[9px] font-bold tracking-[0.22em] opacity-50">

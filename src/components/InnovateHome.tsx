@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { EMAIL, WHATSAPP_URL } from "@/lib/data";
 import YsLogo, { YsMark } from "@/components/YsLogo";
+import { useTheme } from "@/components/ThemeToggle";
 
 const LIME = "#8ee000";
 const LIME2 = "#c8f31d";
@@ -63,7 +64,7 @@ const PROJECTS = [
 ];
 
 export default function InnovateHome() {
-  const [dark, setDark] = useState(false);
+  const { dark, toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const bg = dark ? "#050705" : "#f7faf2";
   const ink = dark ? "#f4f8ec" : "#0c1206";
@@ -88,7 +89,7 @@ export default function InnovateHome() {
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          <button onClick={() => setDark(!dark)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+          <button onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
             className="flex h-11 w-11 items-center justify-center rounded-full border transition hover:scale-105" style={{ borderColor: line, background: card }}>
             {dark ? <Sun size={19} style={{ color: LIME2 }} /> : <Moon size={19} />}
           </button>

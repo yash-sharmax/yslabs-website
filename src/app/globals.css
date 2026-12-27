@@ -172,3 +172,135 @@ body {
   opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+
+/* ---- Light / dark mode (all three UI variants) ----
+   Theme is set on <html data-theme> before paint (layout.tsx),
+   toggled by ThemeToggle, persisted in localStorage. */
+body {
+  background: #f6f6f0;
+  color: #0b0c0a;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+html[data-theme="dark"] body {
+  background: #0a0c08;
+  color: #f2f5e9;
+}
+html[data-theme="dark"] .ys-labs-word {
+  color: #a6e813 !important;
+}
+
+/* Main studio UI (yslabs.xyz): light by default, dark overrides */
+.theme-studio {
+  --studio-bg: #f6f6f0;
+  background: var(--studio-bg);
+  color: #0b0c0a;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.studio-header {
+  background: rgba(246, 246, 240, 0.92);
+  backdrop-filter: blur(12px);
+}
+.studio-header [data-active] {
+  background: #eef7c8;
+}
+.studio-card { background: #ffffff; }
+.studio-soft { background: #eef7c8; }
+.studio-alt { background: #efefe7; }
+.studio-glow { background: #e3f49b; }
+
+html[data-theme="dark"] .theme-studio {
+  --studio-bg: #0a0c08;
+  background: var(--studio-bg);
+  color: #f2f5e9;
+}
+html[data-theme="dark"] .theme-studio .studio-header {
+  background: rgba(10, 12, 8, 0.92);
+}
+html[data-theme="dark"] .theme-studio .studio-header [data-active] {
+  background: rgba(200, 243, 29, 0.16);
+}
+html[data-theme="dark"] .theme-studio .studio-card,
+html[data-theme="dark"] .theme-studio .bg-white {
+  background-color: #171a12;
+}
+html[data-theme="dark"] .theme-studio .bg-white\/60,
+html[data-theme="dark"] .theme-studio .bg-white\/70 {
+  background-color: rgba(23, 26, 18, 0.78);
+}
+html[data-theme="dark"] .theme-studio .studio-soft {
+  background: rgba(200, 243, 29, 0.16);
+}
+html[data-theme="dark"] .theme-studio .studio-alt {
+  background: #101208;
+}
+html[data-theme="dark"] .theme-studio .studio-glow {
+  background: rgba(200, 243, 29, 0.14);
+}
+html[data-theme="dark"] .theme-studio .text-black\/45 { color: rgba(242, 245, 233, 0.45); }
+html[data-theme="dark"] .theme-studio .text-black\/50 { color: rgba(242, 245, 233, 0.5); }
+html[data-theme="dark"] .theme-studio .text-black\/55 { color: rgba(242, 245, 233, 0.55); }
+html[data-theme="dark"] .theme-studio .text-black\/60 { color: rgba(242, 245, 233, 0.6); }
+html[data-theme="dark"] .theme-studio .text-black\/65 { color: rgba(242, 245, 233, 0.65); }
+html[data-theme="dark"] .theme-studio .text-black\/70 { color: rgba(242, 245, 233, 0.7); }
+html[data-theme="dark"] .theme-studio .hover\:text-black:hover { color: #f2f5e9; }
+html[data-theme="dark"] .theme-studio .border-black\/10 { border-color: rgba(242, 245, 233, 0.12); }
+html[data-theme="dark"] .theme-studio .border-black\/15 { border-color: rgba(242, 245, 233, 0.16); }
+html[data-theme="dark"] .theme-studio .border-black\/20 { border-color: rgba(242, 245, 233, 0.2); }
+html[data-theme="dark"] .theme-studio .border-black\/30 { border-color: rgba(242, 245, 233, 0.3); }
+html[data-theme="dark"] .theme-studio .bg-black\/5 { background-color: rgba(242, 245, 233, 0.07); }
+html[data-theme="dark"] .theme-studio .bg-black\/15 { background-color: rgba(242, 245, 233, 0.15); }
+html[data-theme="dark"] .theme-studio .hover\:bg-black\/5:hover { background-color: rgba(242, 245, 233, 0.08); }
+html[data-theme="dark"] .theme-studio .hover\:bg-black:hover { background-color: #c8f31d; color: #0b0c0a; }
+html[data-theme="dark"] .theme-studio input {
+  background-color: transparent;
+  color: #f2f5e9;
+}
+html[data-theme="dark"] .theme-studio input::placeholder {
+  color: rgba(242, 245, 233, 0.45);
+}
+/* Lime surfaces keep dark text in both modes */
+html[data-theme="dark"] .theme-studio .keep-dark-text,
+html[data-theme="dark"] .theme-studio .keep-dark-text .text-black\/65 {
+  color: #0b0c0a;
+}
+html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
+  border-color: rgba(11, 12, 10, 0.2);
+}
+
+/* Backup original UI: dark by default; light mode swaps the tokens.
+   text-ink is only used on lime surfaces, so it stays dark. */
+html[data-theme="light"] .theme-original {
+  --color-ink: #f6f6f0;
+  --color-paper: #0b0c0a;
+  --color-panel: #ffffff;
+  --color-panel-2: #eef0e4;
+  --color-mute: #5c6055;
+  --color-line: #d9dccf;
+}
+html[data-theme="light"] .theme-original .text-ink,
+html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
+  color: #0b0c0a;
+}
+html[data-theme="light"] .theme-original .text-ink\/60 {
+  color: rgba(11, 12, 10, 0.6);
+}
+html[data-theme="light"] .theme-original .text-outline,
+html[data-theme="light"] .theme-original .text-outline-soft {
+  color: #f6f6f0;
+  text-shadow:
+    1.25px 0 0 rgb(11 12 10 / 0.35),
+    -1.25px 0 0 rgb(11 12 10 / 0.35),
+    0 1.25px 0 rgb(11 12 10 / 0.35),
+    0 -1.25px 0 rgb(11 12 10 / 0.35),
+    0.9px 0.9px 0 rgb(11 12 10 / 0.35),
+    -0.9px 0.9px 0 rgb(11 12 10 / 0.35),
+    0.9px -0.9px 0 rgb(11 12 10 / 0.35),
+    -0.9px -0.9px 0 rgb(11 12 10 / 0.35);
+}
+html[data-theme="light"] .theme-original .text-lime {
+  color: #5c9400;
+}
+html[data-theme="light"] .theme-original .bg-lime .text-ink,
+html[data-theme="light"] .theme-original .bg-lime {
+  color: #0b0c0a;
+}
