@@ -118,8 +118,8 @@ function DashboardMock() {
 function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="studio-glow pointer-events-none absolute -right-40 top-24 hidden h-[560px] w-[560px] rounded-full sm:block" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 [&>*]:min-w-0 px-5 pb-14 pt-10 lg:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-16 lg:pt-14">
+      <div className="studio-glow pointer-events-none absolute -right-40 top-24 hidden h-[min(560px,70vw)] w-[min(560px,70vw)] rounded-full sm:block" />
+      <div className="relative mx-auto grid max-w-[1440px] gap-12 [&>*]:min-w-0 px-5 pb-14 pt-10 xl:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-16 lg:pt-14">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/60 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em]">
             <span className="h-2 w-2 rounded-full" style={{ background: LIME }} />
@@ -144,15 +144,15 @@ function Hero() {
             <a href="/work" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold" style={{ background: LIME }}>
               Explore Our Work <ArrowUpRight size={18} />
             </a>
-            <a href="/store" className="flex items-center gap-2.5 rounded-full border border-black/20 bg-white/70 px-5 py-3.5 text-[15px] font-semibold">
+            <a href="/staffmanager/" className="flex items-center gap-2.5 rounded-full border border-black/20 bg-white/70 px-5 py-3.5 text-[15px] font-semibold">
               <span className="flex h-6 w-6 items-center justify-center rounded-full border border-black/30"><Play size={11} fill="currentColor" /></span>
-              See It Live <span className="text-black/45">YS Store</span>
+              See It Live <span className="text-black/45">Staff Manager</span>
             </a>
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
             <div className="flex items-center gap-3">
               <div className="flex -space-x-2.5">
-                {["SM", "MM", "LG", "YS"].map((x, i) => (
+                {["SM", "MM", "LG"].map((x, i) => (
                   <span key={x} className="flex h-10 w-10 items-center justify-center rounded-full border-2 text-[11px] font-extrabold"
                     style={{ borderColor: "var(--studio-bg)", background: i % 2 ? INK : LIME, color: i % 2 ? LIME : INK }}>{x}</span>
                 ))}
@@ -164,16 +164,16 @@ function Hero() {
             </div>
             <div className="hidden h-9 w-px bg-black/15 sm:block" />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-bold tracking-wide text-black/70">
-              <span>STAFF MANAGER</span><span>MathMitra</span><span>Life Game</span><span>YS STORE</span>
+              <span>STAFF MANAGER</span><span>MathMitra</span><span>Life Game</span>
             </div>
           </div>
         </div>
 
-        <div className="relative min-h-[440px] min-w-0 lg:min-h-[540px]">
+        <div className="relative mx-auto min-h-[400px] w-full max-w-[640px] min-w-0 sm:min-h-[480px] xl:max-w-none lg:min-h-[540px]">
           <div className="absolute inset-x-0 top-10 bottom-10 overflow-hidden rounded-[28px] shadow-2xl sm:left-14">
             <DashboardMock />
           </div>
-          <div className="absolute left-0 top-0 w-[210px] rounded-2xl bg-white p-4 shadow-xl">
+          <div className="absolute left-0 top-0 w-[min(210px,52vw)] rounded-2xl bg-white p-4 shadow-xl">
             <span className="studio-soft flex h-9 w-9 items-center justify-center rounded-full"><Sparkles size={17} /></span>
             <div className="mt-2.5 text-[14px] font-bold">Product Launched</div>
             <div className="text-[12px] text-black/55">Staff Manager — attendance &amp; salary</div>
@@ -186,12 +186,12 @@ function Hero() {
           <div className="keep-dark-text absolute right-2 top-52 flex items-center gap-2 rounded-full px-4 py-2.5 sm:top-14 text-[12px] font-extrabold tracking-wide shadow-lg" style={{ background: LIME }}>
             <Sparkles size={15} /> UI/UX • WEB • MOBILE • AI
           </div>
-          <div className="absolute bottom-0 left-0 w-[240px] rounded-2xl p-4 shadow-xl sm:left-2" style={{ background: INK }}>
+          <div className="absolute bottom-0 left-0 w-[min(240px,58vw)] rounded-2xl p-4 shadow-xl sm:left-2" style={{ background: INK }}>
             <svg viewBox="0 0 200 56" className="w-full" aria-hidden>
               <polyline points="0,48 30,40 55,44 85,28 115,34 145,16 175,20 200,4" fill="none" stroke={LIME} strokeWidth="2.5" />
             </svg>
             <div className="mt-2 flex items-center justify-between text-white">
-              <span className="text-[13px] font-semibold">4 Live Products</span>
+              <span className="text-[13px] font-semibold">3 Live Products</span>
               <ArrowUpRight size={16} style={{ color: LIME }} />
             </div>
           </div>
@@ -200,7 +200,7 @@ function Hero() {
 
       <div style={{ background: INK }}>
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-10 gap-y-3 px-5 py-5 text-white lg:px-10">
-          <span className="text-[15px]"><b className="text-[20px]" style={{ color: LIME }}>4</b> Live Products Shipped</span>
+          <span className="text-[15px]"><b className="text-[20px]" style={{ color: LIME }}>3</b> Live Products Shipped</span>
           <span className="hidden h-6 w-px bg-white/25 md:block" />
           <span className="text-[15px]"><b className="text-[20px]">ERP • CRM • AI</b> WhatsApp Tools</span>
           <span className="text-[15px]"><b className="text-[20px]">Web + Mobile</b> Apps</span>
@@ -216,7 +216,7 @@ function Hero() {
 }
 
 const SERVICE_CARDS = [
-  { icon: Layers, title: "Web Development", desc: "High-speed, scalable websites & web apps built with modern stacks.", tags: ["React", "Next.js", "Node"], lime: true },
+  { icon: Layers, title: "Web Development", desc: "High-speed, scalable websites & web apps built with modern stacks.", tags: ["React", "Next.js", "Node"] },
   { icon: Database, title: "ERP & CRM Systems", desc: "Records, billing, leads and follow-ups — one system instead of scattered sheets.", tags: ["Records", "Billing", "Reports"] },
   { icon: Smartphone, title: "Custom Apps", desc: "Tools built for your exact workflow — attendance, fees, stock and more.", tags: ["Flutter", "Web Apps", "PWA"] },
   { icon: Bot, robot: true, title: "AI & WhatsApp Solutions", desc: "AI chatbots on your WhatsApp number that answer customers and capture leads 24×7.", tags: ["AI Chatbots", "WhatsApp", "Automation"] },
@@ -225,7 +225,7 @@ const SERVICE_CARDS = [
 export function Services({ preview = false }: { preview?: boolean }) {
   return (
     <section id="services" className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-      <div className="grid gap-10 lg:grid-cols-[300px_1fr]">
+      <div className="grid gap-10 xl:grid-cols-[300px_1fr]">
         <div>
           <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
             <span className="h-px w-5" style={{ background: LIME }} /> WHAT WE DO
@@ -249,9 +249,8 @@ export function Services({ preview = false }: { preview?: boolean }) {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICE_CARDS.map((s) => (
             <a key={s.title} href="/contact"
-              className={`group relative flex min-h-[270px] flex-col rounded-[22px] border border-black/10 p-6 transition hover:-translate-y-1 hover:shadow-xl ${s.lime ? "keep-dark-text" : "studio-card"}`}
-              style={s.lime ? { background: LIME } : undefined}>
-              <span className={`flex h-12 w-12 items-center justify-center rounded-full ${s.lime ? "" : "studio-soft"}`} style={"robot" in s && s.robot ? { background: INK } : s.lime ? { background: "rgba(0,0,0,.08)" } : undefined}>
+              className="svc-card group relative flex min-h-[270px] flex-col overflow-hidden rounded-[22px] border border-black/10 p-6">
+              <span className="svc-icon flex h-12 w-12 items-center justify-center rounded-full" style={"robot" in s && s.robot ? { background: INK } : undefined}>
                 {"robot" in s && s.robot ? <KavyaAvatar size={44} plain /> : <s.icon size={22} />}
               </span>
               <h3 className="mt-5 text-[19px] font-extrabold tracking-tight">{s.title}</h3>
@@ -286,54 +285,27 @@ export function Services({ preview = false }: { preview?: boolean }) {
   );
 }
 
-type WorkCard = { name: string; cat: string; metric: string; metricLabel: string; href: string; kind: "web" | "mobile" | "ai"; visual: "dark" | "lime" | "store" };
+type WorkCard = { name: string; cat: string; metric: string; metricLabel: string; href: string; kind: "web" | "mobile" | "ai"; img: string; bg: string };
 const WORK_CARDS: WorkCard[] = [
-  { name: "Staff Manager — Attendance & Salary", cat: "Web App / Business Tool", metric: "Live", metricLabel: "v3.1.1 · PIN lock", href: "/staffmanager/", kind: "web", visual: "dark" },
-  { name: "MathMitra — Formula Library", cat: "Education / Learning App", metric: "v1.2.4", metricLabel: "Free for students", href: "/MathMitra", kind: "mobile", visual: "lime" },
-  { name: "YS Store — Every App, One Place", cat: "App Store / Web", metric: "Open", metricLabel: "All YS Labs apps", href: "/store", kind: "web", visual: "store" },
-  { name: "Life Game — Habit Game", cat: "Mobile / Simulation", metric: "v2.11.7", metricLabel: "XP · Streaks · Levels", href: "/lifegame", kind: "mobile", visual: "dark" },
+  { name: "Staff Manager — Attendance & Salary", cat: "Web App / Business Tool", metric: "Live", metricLabel: "v3.1.1 · PIN lock", href: "/staffmanager/", kind: "web", img: "/work/staffmanager.jpg", bg: "#e7f2ef" },
+  { name: "MathMitra — Formula Library", cat: "Education / Learning App", metric: "v1.2.4", metricLabel: "Free for students", href: "/MathMitra", kind: "mobile", img: "/work/mathmitra.jpg", bg: "#ece9ff" },
+  { name: "Life Game — Habit Game", cat: "Mobile / Simulation", metric: "v2.11.7", metricLabel: "XP · Streaks · Levels", href: "/lifegame", kind: "mobile", img: "/work/lifegame.jpg", bg: "#14121f" },
 ];
 
-function WorkVisual({ kind }: { kind: WorkCard["visual"] }) {
-  if (kind === "lime") {
-    return (
-      <div className="flex h-full items-end justify-center gap-4 pt-6" style={{ background: `linear-gradient(160deg, ${LIME}, #6fa300)` }}>
-        {[0, 1].map((i) => (
-          <div key={i} className="w-[38%] rounded-t-[22px] border-[5px] border-black bg-white p-3 pb-0 shadow-xl" style={{ transform: `rotate(${i ? 3 : -3}deg) translateY(14px)` }}>
-            <div className="text-[11px] font-bold">{i ? "Formulas" : "Today"}</div>
-            <div className="mt-2 space-y-1.5">
-              {[80, 60, 90, 50].map((w, j) => <div key={j} className="h-2 rounded-full" style={{ width: `${w}%`, background: j === 0 ? LIME : "#e5e5dc" }} />)}
-            </div>
-            <div className="mx-auto my-3 flex h-14 w-14 items-center justify-center rounded-full text-[12px] font-extrabold" style={{ background: `conic-gradient(${INK} 0 70%, #e5e5dc 70% 100%)`, color: "#fff" }}>
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white">AI</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
+function WorkVisual({ card }: { card: WorkCard }) {
   return (
-    <div className="h-full p-5" style={{ background: "linear-gradient(150deg,#191c14,#0b0c0a 65%)" }}>
-      <div className="flex items-center justify-between">
-        <span className="text-[12px] font-extrabold text-white">Y<span style={{ color: LIME }}>L</span> <span className="font-medium text-white/60">{kind === "store" ? "YS Store" : "Dashboard"}</span></span>
-        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: LIME }}>LIVE</span>
-      </div>
-      <svg viewBox="0 0 320 90" className="mt-4 w-full" aria-hidden>
-        <polyline points="0,78 45,62 90,70 135,42 180,52 225,26 270,34 320,8" fill="none" stroke={LIME} strokeWidth="3" />
-        {[45, 135, 225, 320].map((x, i) => <circle key={x} cx={x} cy={[62, 42, 26, 8][i]} r="4" fill={LIME} />)}
-      </svg>
-      <div className="mt-3 grid grid-cols-3 gap-2">
-        {(kind === "store" ? ["Apps", "Install", "Updates"] : ["Attendance", "Salary", "Reports"]).map((x) => (
-          <div key={x} className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-2 text-[10px] text-white/70">{x}</div>
-        ))}
-      </div>
+    <div className="relative flex h-full items-start justify-center overflow-hidden" style={{ background: card.bg }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={card.img} alt={`${card.name} screenshot`} loading="lazy"
+        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
+      <span className="absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide" style={{ background: LIME }}>LIVE</span>
     </div>
   );
 }
 
 export function Work({ preview = false }: { preview?: boolean }) {
   const [filter, setFilter] = useState<"all" | WorkCard["kind"]>("all");
-  const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter).slice(0, preview ? 3 : 4);
+  const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter);
   const filters: [typeof filter, string][] = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["ai", "AI"]];
   return (
     <section id="work" className="studio-alt border-y border-black/10">
@@ -346,8 +318,8 @@ export function Work({ preview = false }: { preview?: boolean }) {
             <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Recent work,<br />real impact.</h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <a href={preview ? "/work" : "/store"} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white" style={{ background: INK }}>
-              {preview ? "See more" : "View All Projects"} <ArrowUpRight size={16} />
+            <a href={preview ? "/work" : "/contact"} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white" style={{ background: INK }}>
+              {preview ? "See more" : "Start a Project"} <ArrowUpRight size={16} />
             </a>
             {filters.map(([key, label]) => (
               <button key={key} onClick={() => setFilter(key)}
@@ -358,11 +330,11 @@ export function Work({ preview = false }: { preview?: boolean }) {
             ))}
           </div>
         </div>
-        <div className={`mt-10 grid gap-5 md:grid-cols-3 ${preview ? "" : "xl:grid-cols-4"}`}>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((w) => (
             <a key={w.name} href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
               className="group overflow-hidden rounded-[22px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="h-[210px] overflow-hidden"><WorkVisual kind={w.visual} /></div>
+              <div className="h-[210px] overflow-hidden"><WorkVisual card={w} /></div>
               <div className="flex items-start justify-between gap-3 p-5">
                 <div>
                   <h3 className="text-[16px] font-extrabold tracking-tight">{w.name}</h3>
@@ -758,7 +730,6 @@ export function ServicesPage() {
 const WORK_DETAIL: Record<string, string> = {
   "Staff Manager — Attendance & Salary": "Daily and monthly pay for staff, with PIN lock and Excel export — built for a real business workflow and live today.",
   "MathMitra — Formula Library": "Every first-year engineering maths formula in one free app, with an AI Tutor for students.",
-  "YS Store — Every App, One Place": "Browse and install all YS Labs apps from one store page.",
   "Life Game — Habit Game": "Turn everyday habits into a game — XP, streaks and levels that keep you going.",
 };
 
@@ -772,7 +743,7 @@ export function WorkPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           {WORK_CARDS.map((w) => (
             <article key={w.name} className="group overflow-hidden rounded-[24px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="h-[260px] overflow-hidden"><WorkVisual kind={w.visual} /></div>
+              <div className="h-[260px] overflow-hidden"><WorkVisual card={w} /></div>
               <div className="p-7">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide" style={{ background: LIME }}>{w.metric}</span>
@@ -911,7 +882,7 @@ export function Footer() {
         </div>
       </div>
       {/* Link columns */}
-      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 pb-4 pt-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
+      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 pb-4 pt-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
           <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block rounded-2xl bg-white px-3 py-2 text-black">
             <YsLogo tagline />
@@ -945,7 +916,6 @@ export function Footer() {
         <nav aria-label="Live products">
           <h3 className={col}>Live Products</h3>
           <ul className="mt-4 space-y-2.5">
-            <li><a className={link} href="/store">YS Store</a></li>
             <li><a className={link} href="/staffmanager/">Staff Manager</a></li>
             <li><a className={link} href="/MathMitra">MathMitra</a></li>
             <li><a className={link} href="/lifegame">Life Game</a></li>
@@ -1114,7 +1084,7 @@ export function WhatsAppFloat() {
       if (!open) { document.body.style.paddingRight = ""; return; }
       const w = window.innerWidth;
       document.body.style.transition = "padding-right .38s cubic-bezier(.32,.72,.24,1)";
-      document.body.style.paddingRight = w >= 1024 ? "400px" : w >= 768 ? "360px" : "";
+      document.body.style.paddingRight = w >= 1280 ? "400px" : "";
     };
     apply();
     window.addEventListener("resize", apply);
@@ -1162,7 +1132,7 @@ export function WhatsAppFloat() {
       {/* Kavya panel — desktop par layout ka apna hissa (divider ke saath), mobile par full-screen.
           Chat UI iPhone/iMessage style: safed, frosted header, neele bubbles — lime theme nahi */}
       <aside aria-label="Chat with Kavya" aria-hidden={!open}
-        className={`fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] md:inset-y-0 md:left-auto md:right-0 md:w-[360px] md:border-l md:border-neutral-200 lg:w-[400px] ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
+        className={`fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[min(400px,100vw)] sm:border-l sm:border-neutral-200 ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
         style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif", boxShadow: "-16px 0 40px rgba(15,23,42,.07)" }}>
         {/* iMessage-style frosted header */}
         <div className="relative border-b border-neutral-200/80 bg-white/80 px-3 pb-2.5 pt-3 backdrop-blur-xl">

@@ -3,7 +3,7 @@ import { PageShell, WorkPage } from "@/components/StudioHome";
 
 export const metadata: Metadata = {
   title: "Work — YS Labs",
-  description: "Live products by YS Labs: Staff Manager, MathMitra, YS Store and Life Game.",
+  description: "Live products by YS Labs: Staff Manager, MathMitra and Life Game.",
   alternates: { canonical: "https://www.yslabs.xyz/work" },
   openGraph: {
     type: "website",

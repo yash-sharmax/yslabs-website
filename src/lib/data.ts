@@ -80,15 +80,6 @@ export type WorkItem = {
 export const WORK: WorkItem[] = [
   {
     index: "01",
-    name: "YS Store",
-    category: "App Store",
-    tagline: "Every app, in one place",
-    desc: "Browse and install all our apps from the YS Store.",
-    href: "/store",
-    featured: true,
-  },
-  {
-    index: "02",
     name: "Life Game",
     version: "v2.11.7",
     category: "Simulation · Casual",
@@ -97,7 +88,7 @@ export const WORK: WorkItem[] = [
     href: "/lifegame",
   },
   {
-    index: "03",
+    index: "02",
     name: "MathMitra",
     version: "v1.2.4",
     category: "Education · Learning",
@@ -106,7 +97,7 @@ export const WORK: WorkItem[] = [
     href: "/MathMitra",
   },
   {
-    index: "04",
+    index: "03",
     name: "Staff Manager",
     version: "v3.0.0",
     category: "Productivity · Business",

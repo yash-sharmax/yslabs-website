@@ -223,8 +223,52 @@ html[data-theme="dark"] .ys-labs-word {
 .studio-header [data-active] {
   background: #dff0ae;
 }
+/* Dynamic layout: resize/divide par koi cheez stretch ya bahar na jaye */
+html, body { overflow-x: clip; }
+img, video, svg { max-width: 100%; }
+.theme-studio { min-width: 0; }
+.theme-studio section, .theme-studio footer, .theme-studio header { max-width: 100%; }
+
 .studio-card { background: #ffffff; }
 .studio-soft { background: #dff0ae; }
+
+/* Service cards: safed base, hover par green fill neeche se upar sweep */
+.svc-card {
+  background: #ffffff;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.svc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(165deg, #a5e635, #8fce00 55%, #74ad00);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.svc-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 44px -18px rgba(116, 173, 0, 0.55);
+  border-color: rgba(116, 173, 0, 0.5);
+}
+.svc-card:hover::before { transform: translateY(0); }
+.svc-card .svc-icon {
+  background: #dff0ae;
+  transition: background 0.35s ease, transform 0.35s ease;
+}
+.svc-card:hover .svc-icon {
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(1.08) rotate(-4deg);
+}
+.svc-card p, .svc-card h3 { transition: color 0.35s ease; }
+.svc-card:hover p { color: rgba(11, 12, 10, 0.72); }
+html[data-theme="dark"] .theme-studio .svc-card { background: #151810; }
+html[data-theme="dark"] .theme-studio .svc-card:hover { color: #0b0c0a; }
+html[data-theme="dark"] .theme-studio .svc-card:hover p { color: rgba(11, 12, 10, 0.72); }
+@media (prefers-reduced-motion: reduce) {
+  .svc-card, .svc-card::before, .svc-card .svc-icon { transition: none; }
+}
 .studio-alt { background: #efefe7; }
 .studio-glow { background: #cde88a; }
 
