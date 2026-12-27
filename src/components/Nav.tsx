@@ -16,9 +16,8 @@ const LINKS = [
 export function Logo() {
   return (
     <a href="#top" className="group flex items-center gap-2.5">
-      <span className="grid size-9 place-items-center bg-lime font-display text-xl font-extrabold text-ink transition-transform duration-300 group-hover:rotate-90">
-        ✳
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/ys-logo-mark.png" alt="YS Labs" className="size-9 object-contain" />
       <span className="font-display text-xl font-extrabold tracking-tight text-paper">
         YS&nbsp;LABS
       </span>
