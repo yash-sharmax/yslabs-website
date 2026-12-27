@@ -6,13 +6,10 @@
   --color-panel-2: #17171a;
   --color-paper: #f4f1ea;
   --color-mute: #a09c90;
-  --color-lime: #d4ff3f;
+  --color-lime: #8fce00;
   --color-line: #232326;
 
-  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-serif: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-rev: marquee-rev 44s linear infinite;
@@ -107,30 +104,30 @@
 @utility text-outline-lime {
   color: var(--color-ink);
   text-shadow:
-    1.25px 0.00px 0 rgb(212 255 63 / 0.4),
-    1.21px 0.32px 0 rgb(212 255 63 / 0.4),
-    1.08px 0.62px 0 rgb(212 255 63 / 0.4),
-    0.88px 0.88px 0 rgb(212 255 63 / 0.4),
-    0.63px 1.08px 0 rgb(212 255 63 / 0.4),
-    0.32px 1.21px 0 rgb(212 255 63 / 0.4),
-    0.00px 1.25px 0 rgb(212 255 63 / 0.4),
-    -0.32px 1.21px 0 rgb(212 255 63 / 0.4),
-    -0.62px 1.08px 0 rgb(212 255 63 / 0.4),
-    -0.88px 0.88px 0 rgb(212 255 63 / 0.4),
-    -1.08px 0.62px 0 rgb(212 255 63 / 0.4),
-    -1.21px 0.32px 0 rgb(212 255 63 / 0.4),
-    -1.25px 0.00px 0 rgb(212 255 63 / 0.4),
-    -1.21px -0.32px 0 rgb(212 255 63 / 0.4),
-    -1.08px -0.62px 0 rgb(212 255 63 / 0.4),
-    -0.88px -0.88px 0 rgb(212 255 63 / 0.4),
-    -0.63px -1.08px 0 rgb(212 255 63 / 0.4),
-    -0.32px -1.21px 0 rgb(212 255 63 / 0.4),
-    -0.00px -1.25px 0 rgb(212 255 63 / 0.4),
-    0.32px -1.21px 0 rgb(212 255 63 / 0.4),
-    0.63px -1.08px 0 rgb(212 255 63 / 0.4),
-    0.88px -0.88px 0 rgb(212 255 63 / 0.4),
-    1.08px -0.63px 0 rgb(212 255 63 / 0.4),
-    1.21px -0.32px 0 rgb(212 255 63 / 0.4);
+    1.25px 0.00px 0 rgb(143 206 0 / 0.4),
+    1.21px 0.32px 0 rgb(143 206 0 / 0.4),
+    1.08px 0.62px 0 rgb(143 206 0 / 0.4),
+    0.88px 0.88px 0 rgb(143 206 0 / 0.4),
+    0.63px 1.08px 0 rgb(143 206 0 / 0.4),
+    0.32px 1.21px 0 rgb(143 206 0 / 0.4),
+    0.00px 1.25px 0 rgb(143 206 0 / 0.4),
+    -0.32px 1.21px 0 rgb(143 206 0 / 0.4),
+    -0.62px 1.08px 0 rgb(143 206 0 / 0.4),
+    -0.88px 0.88px 0 rgb(143 206 0 / 0.4),
+    -1.08px 0.62px 0 rgb(143 206 0 / 0.4),
+    -1.21px 0.32px 0 rgb(143 206 0 / 0.4),
+    -1.25px 0.00px 0 rgb(143 206 0 / 0.4),
+    -1.21px -0.32px 0 rgb(143 206 0 / 0.4),
+    -1.08px -0.62px 0 rgb(143 206 0 / 0.4),
+    -0.88px -0.88px 0 rgb(143 206 0 / 0.4),
+    -0.63px -1.08px 0 rgb(143 206 0 / 0.4),
+    -0.32px -1.21px 0 rgb(143 206 0 / 0.4),
+    -0.00px -1.25px 0 rgb(143 206 0 / 0.4),
+    0.32px -1.21px 0 rgb(143 206 0 / 0.4),
+    0.63px -1.08px 0 rgb(143 206 0 / 0.4),
+    0.88px -0.88px 0 rgb(143 206 0 / 0.4),
+    1.08px -0.63px 0 rgb(143 206 0 / 0.4),
+    1.21px -0.32px 0 rgb(143 206 0 / 0.4);
 }
 
 html {
@@ -173,7 +170,7 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---- Light / dark mode (all three UI variants) ----
+/* ---- Light / dark mode ----
    Theme is set on <html data-theme> before paint (layout.tsx),
    toggled by ThemeToggle, persisted in localStorage. */
 body {
@@ -196,9 +193,7 @@ html[data-theme="dark"] .ys-labs-word {
   color: #0b0c0a;
   transition: background-color 0.35s ease, color 0.35s ease;
 }
-/* Main studio typography: Sora headings + Inter body.
-   Scoped to .theme-studio so backup/innovate variants keep
-   their own fonts. */
+/* Typography: Sora headings + Inter body. */
 .theme-studio {
   font-family: var(--font-inter), system-ui, sans-serif;
   font-feature-settings: "cv11", "ss01";
@@ -226,12 +221,12 @@ html[data-theme="dark"] .ys-labs-word {
   backdrop-filter: blur(12px);
 }
 .studio-header [data-active] {
-  background: #eef7c8;
+  background: #dff0ae;
 }
 .studio-card { background: #ffffff; }
-.studio-soft { background: #eef7c8; }
+.studio-soft { background: #dff0ae; }
 .studio-alt { background: #efefe7; }
-.studio-glow { background: #e3f49b; }
+.studio-glow { background: #cde88a; }
 
 html[data-theme="dark"] .theme-studio {
   --studio-bg: #0a0c08;
@@ -242,7 +237,7 @@ html[data-theme="dark"] .theme-studio .studio-header {
   background: rgba(10, 12, 8, 0.92);
 }
 html[data-theme="dark"] .theme-studio .studio-header [data-active] {
-  background: rgba(200, 243, 29, 0.16);
+  background: rgba(143, 206, 0, 0.16);
 }
 html[data-theme="dark"] .theme-studio .studio-card,
 html[data-theme="dark"] .theme-studio .bg-white {
@@ -253,13 +248,13 @@ html[data-theme="dark"] .theme-studio .bg-white\/70 {
   background-color: rgba(23, 26, 18, 0.78);
 }
 html[data-theme="dark"] .theme-studio .studio-soft {
-  background: rgba(200, 243, 29, 0.16);
+  background: rgba(143, 206, 0, 0.16);
 }
 html[data-theme="dark"] .theme-studio .studio-alt {
   background: #101208;
 }
 html[data-theme="dark"] .theme-studio .studio-glow {
-  background: rgba(200, 243, 29, 0.14);
+  background: rgba(143, 206, 0, 0.14);
 }
 html[data-theme="dark"] .theme-studio .text-black\/45 { color: rgba(242, 245, 233, 0.45); }
 html[data-theme="dark"] .theme-studio .text-black\/50 { color: rgba(242, 245, 233, 0.5); }
@@ -275,7 +270,7 @@ html[data-theme="dark"] .theme-studio .border-black\/30 { border-color: rgba(242
 html[data-theme="dark"] .theme-studio .bg-black\/5 { background-color: rgba(242, 245, 233, 0.07); }
 html[data-theme="dark"] .theme-studio .bg-black\/15 { background-color: rgba(242, 245, 233, 0.15); }
 html[data-theme="dark"] .theme-studio .hover\:bg-black\/5:hover { background-color: rgba(242, 245, 233, 0.08); }
-html[data-theme="dark"] .theme-studio .hover\:bg-black:hover { background-color: #c8f31d; color: #0b0c0a; }
+html[data-theme="dark"] .theme-studio .hover\:bg-black:hover { background-color: #8fce00; color: #0b0c0a; }
 html[data-theme="dark"] .theme-studio input {
   background-color: transparent;
   color: #f2f5e9;
@@ -290,77 +285,4 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .text-black\/65 {
 }
 html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
   border-color: rgba(11, 12, 10, 0.2);
-}
-
-/* Backup original UI: dark by default; light mode swaps the tokens.
-   text-ink is only used on lime surfaces, so it stays dark.
-   Light palette tuned for contrast on cream: darker mute/line,
-   deeper lime token so lime borders/tints stay visible, white
-   cards lifted with a soft shadow. */
-html[data-theme="light"] .theme-original {
-  --color-ink: #f5f3ea;
-  --color-paper: #101208;
-  --color-panel: #ffffff;
-  --color-panel-2: #e9ebd8;
-  --color-mute: #43483b;
-  --color-line: #c6cab2;
-  --color-lime: #a3d90b;
-}
-html[data-theme="light"] .theme-original.grain::after {
-  opacity: 0.03;
-}
-html[data-theme="light"] .theme-original .rounded-2xl {
-  box-shadow:
-    0 1px 2px rgb(16 18 8 / 0.05),
-    0 16px 36px -20px rgb(16 18 8 / 0.22);
-}
-html[data-theme="light"] .theme-original .text-ink,
-html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
-  color: #0b0c0a;
-}
-html[data-theme="light"] .theme-original .text-ink\/60 {
-  color: rgba(11, 12, 10, 0.6);
-}
-html[data-theme="light"] .theme-original .text-outline {
-  color: #f5f3ea;
-  text-shadow:
-    1.5px 0 0 rgb(16 18 8 / 0.62),
-    -1.5px 0 0 rgb(16 18 8 / 0.62),
-    0 1.5px 0 rgb(16 18 8 / 0.62),
-    0 -1.5px 0 rgb(16 18 8 / 0.62),
-    1.06px 1.06px 0 rgb(16 18 8 / 0.62),
-    -1.06px 1.06px 0 rgb(16 18 8 / 0.62),
-    1.06px -1.06px 0 rgb(16 18 8 / 0.62),
-    -1.06px -1.06px 0 rgb(16 18 8 / 0.62);
-}
-html[data-theme="light"] .theme-original .text-outline-soft {
-  color: #f5f3ea;
-  text-shadow:
-    1.5px 0 0 rgb(16 18 8 / 0.48),
-    -1.5px 0 0 rgb(16 18 8 / 0.48),
-    0 1.5px 0 rgb(16 18 8 / 0.48),
-    0 -1.5px 0 rgb(16 18 8 / 0.48),
-    1.06px 1.06px 0 rgb(16 18 8 / 0.48),
-    -1.06px 1.06px 0 rgb(16 18 8 / 0.48),
-    1.06px -1.06px 0 rgb(16 18 8 / 0.48),
-    -1.06px -1.06px 0 rgb(16 18 8 / 0.48);
-}
-html[data-theme="light"] .theme-original .text-outline-lime {
-  color: #f5f3ea;
-  text-shadow:
-    1.25px 0 0 rgb(76 127 0 / 0.6),
-    -1.25px 0 0 rgb(76 127 0 / 0.6),
-    0 1.25px 0 rgb(76 127 0 / 0.6),
-    0 -1.25px 0 rgb(76 127 0 / 0.6),
-    0.9px 0.9px 0 rgb(76 127 0 / 0.6),
-    -0.9px 0.9px 0 rgb(76 127 0 / 0.6),
-    0.9px -0.9px 0 rgb(76 127 0 / 0.6),
-    -0.9px -0.9px 0 rgb(76 127 0 / 0.6);
-}
-html[data-theme="light"] .theme-original .text-lime {
-  color: #4c7f00;
-}
-html[data-theme="light"] .theme-original .bg-lime .text-ink,
-html[data-theme="light"] .theme-original .bg-lime {
-  color: #0b0c0a;
 }

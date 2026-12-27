@@ -1,53 +1,51 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
-  ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check, ChevronDown,
-  Database, Globe, Layers, LayoutGrid, Mail, Menu, MessageCircle, PenTool,
-  Play, Search, ShieldCheck, Smartphone, Sparkles, Users, X, Zap,
+  ArrowRight, ArrowUpRight, BarChart3, Bot, Check,
+  Database, Globe, Layers, Mail, Menu, MessageCircle,
+  Play, ShieldCheck, Smartphone, Sparkles, Users, X, Zap,
 } from "lucide-react";
-import { EMAIL, WHATSAPP_URL } from "@/lib/data";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
 import YsLogo from "@/components/YsLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const LIME = "#c8f31d";
+const LIME = "#8fce00";
 const INK = "#0b0c0a";
 
 function Logo() {
   return (
-    <a href="#top" aria-label="YS Labs — Learn, Build, Innovate">
+    <a href="/" aria-label="YS Labs — Learn, Build, Innovate">
       <YsLogo tagline />
     </a>
   );
 }
 
 const NAV = [
-  ["Home", "#top"], ["Services", "#services"], ["Work", "#work"],
-  ["Studio", "#studio"], ["Insights", "#work"], ["Careers", "#contact"], ["Contact", "#contact"],
+  ["Home", "/"], ["Services", "/services"], ["Work", "/work"],
+  ["Insights", "/insights"], ["Contact", "/contact"],
 ] as const;
 
-function Header() {
+export function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   return (
     <header className="studio-header sticky top-0 z-50 border-b border-black/10">
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
         <Logo />
         <nav className="hidden items-center gap-1 text-[14px] font-medium lg:flex" aria-label="Main">
-          {NAV.map(([label, href], i) => (
+          {NAV.map(([label, href]) => (
             <a key={label} href={href}
               className="relative flex items-center gap-1 rounded-full px-3.5 py-2 transition hover:bg-black/5"
-              style={undefined} data-active={i === 0 || undefined}>
+              data-active={pathname === href || undefined}>
               {label}
-              {label === "Services" && <ChevronDown size={14} />}
-              {label === "Careers" && <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full" style={{ background: LIME }} />}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle className="border-black/15 hover:bg-black/5" />
-          <a href="#work" aria-label="Search work" className="hidden h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 sm:flex"><Search size={19} /></a>
-          <a href="#services" aria-label="All services" className="hidden h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 sm:flex"><LayoutGrid size={19} /></a>
-          <a href="#contact" className="hidden items-center gap-3 rounded-full py-2 pl-5 pr-2 text-[14px] font-semibold text-white sm:flex" style={{ background: INK }}>
+          <a href="/contact" className="hidden items-center gap-3 rounded-full py-2 pl-5 pr-2 text-[14px] font-semibold text-white sm:flex" style={{ background: INK }}>
             Start a Project
             <span className="flex h-8 w-8 items-center justify-center rounded-full text-black" style={{ background: LIME }}><ArrowUpRight size={17} /></span>
           </a>
@@ -61,7 +59,7 @@ function Header() {
           {NAV.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-[16px] font-semibold hover:bg-black/5">{label}</a>
           ))}
-          <a href="#contact" onClick={() => setOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-full py-3.5 font-semibold text-white" style={{ background: INK }}>
+          <a href="/contact" onClick={() => setOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-full py-3.5 font-semibold text-white" style={{ background: INK }}>
             Start a Project <ArrowUpRight size={17} />
           </a>
         </nav>
@@ -126,7 +124,7 @@ function Hero() {
             <span className="h-2 w-2 rounded-full" style={{ background: LIME }} />
             DIGITAL PRODUCT STUDIO — INDORE, INDIA
           </span>
-          <h1 className="mt-6 text-[clamp(33px,9.8vw,54px)] font-extrabold leading-[0.98] tracking-[-0.035em] lg:text-[52px] xl:text-[68px] 2xl:text-[76px]">
+          <h1 className="mt-6 text-[clamp(30px,8.6vw,54px)] font-extrabold leading-[0.98] tracking-[-0.035em] lg:text-[52px] xl:text-[68px] 2xl:text-[76px]">
             We Build<br />
             Digital{" "}
             <span className="relative inline-block">Products
@@ -142,7 +140,7 @@ function Hero() {
             businesses and schools.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#work" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold" style={{ background: LIME }}>
+            <a href="/work" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold" style={{ background: LIME }}>
               Explore Our Work <ArrowUpRight size={18} />
             </a>
             <a href="/store" className="flex items-center gap-2.5 rounded-full border border-black/20 bg-white/70 px-5 py-3.5 text-[15px] font-semibold">
@@ -206,7 +204,7 @@ function Hero() {
           <span className="text-[15px]"><b className="text-[20px]">ERP • CRM • AI</b> WhatsApp Tools</span>
           <span className="text-[15px]"><b className="text-[20px]">Web + Mobile</b> Apps</span>
           <span className="flex items-center gap-2 text-[15px]"><Globe size={18} style={{ color: LIME }} /><b className="text-[20px]">Indore</b> India</span>
-          <a href="#contact" className="ml-auto flex items-center gap-3 text-[14px] font-medium">
+          <a href="/contact" className="ml-auto flex items-center gap-3 text-[14px] font-medium">
             Built for schools &amp; businesses
             <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40"><ArrowRight size={15} /></span>
           </a>
@@ -223,7 +221,7 @@ const SERVICE_CARDS = [
   { icon: Bot, title: "AI & WhatsApp Solutions", desc: "AI chatbots on your WhatsApp number that answer customers and capture leads 24×7.", tags: ["AI Chatbots", "WhatsApp", "Automation"] },
 ];
 
-function Services() {
+export function Services({ preview = false }: { preview?: boolean }) {
   return (
     <section id="services" className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
       <div className="grid gap-10 lg:grid-cols-[300px_1fr]">
@@ -243,13 +241,13 @@ function Services() {
             From idea to launch and beyond — we combine strategy, design and
             technology under one roof.
           </p>
-          <a href="#contact" className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
-            View All Services <ArrowRight size={16} />
+          <a href={preview ? "/services" : "/contact"} className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
+            {preview ? "Read more" : "Start a Project"} <ArrowRight size={16} />
           </a>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {SERVICE_CARDS.map((s) => (
-            <a key={s.title} href="#contact"
+            <a key={s.title} href="/contact"
               className={`group relative flex min-h-[270px] flex-col rounded-[22px] border border-black/10 p-6 transition hover:-translate-y-1 hover:shadow-xl ${s.lime ? "keep-dark-text" : "studio-card"}`}
               style={s.lime ? { background: LIME } : undefined}>
               <span className={`flex h-12 w-12 items-center justify-center rounded-full ${s.lime ? "" : "studio-soft"}`} style={s.lime ? { background: "rgba(0,0,0,.08)" } : undefined}>
@@ -269,6 +267,20 @@ function Services() {
           ))}
         </div>
       </div>
+      {!preview && (
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
+          {ALL_SERVICES.map((sv) => (
+            <div key={sv.title} className="studio-card rounded-[22px] border border-black/10 p-6">
+              <p className="text-[12px] font-bold tracking-[0.18em] text-black/50">{sv.index}</p>
+              <h3 className="mt-2 text-[20px] font-extrabold tracking-tight">{sv.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-black/65">{sv.desc}</p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {sv.tags.map((t) => <span key={t} className="rounded-full border border-black/15 px-2.5 py-1 text-[11px] font-medium">{t}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -284,7 +296,7 @@ const WORK_CARDS: WorkCard[] = [
 function WorkVisual({ kind }: { kind: WorkCard["visual"] }) {
   if (kind === "lime") {
     return (
-      <div className="flex h-full items-end justify-center gap-4 pt-6" style={{ background: `linear-gradient(160deg, ${LIME}, #a8d90f)` }}>
+      <div className="flex h-full items-end justify-center gap-4 pt-6" style={{ background: `linear-gradient(160deg, ${LIME}, #6fa300)` }}>
         {[0, 1].map((i) => (
           <div key={i} className="w-[38%] rounded-t-[22px] border-[5px] border-black bg-white p-3 pb-0 shadow-xl" style={{ transform: `rotate(${i ? 3 : -3}deg) translateY(14px)` }}>
             <div className="text-[11px] font-bold">{i ? "Formulas" : "Today"}</div>
@@ -318,9 +330,9 @@ function WorkVisual({ kind }: { kind: WorkCard["visual"] }) {
   );
 }
 
-function Work() {
+export function Work({ preview = false }: { preview?: boolean }) {
   const [filter, setFilter] = useState<"all" | WorkCard["kind"]>("all");
-  const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter).slice(0, 3);
+  const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter).slice(0, preview ? 3 : 4);
   const filters: [typeof filter, string][] = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["ai", "AI"]];
   return (
     <section id="work" className="studio-alt border-y border-black/10">
@@ -333,8 +345,8 @@ function Work() {
             <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Recent work,<br />real impact.</h2>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <a href="/store" className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white" style={{ background: INK }}>
-              View All Projects <ArrowUpRight size={16} />
+            <a href={preview ? "/work" : "/store"} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white" style={{ background: INK }}>
+              {preview ? "See more" : "View All Projects"} <ArrowUpRight size={16} />
             </a>
             {filters.map(([key, label]) => (
               <button key={key} onClick={() => setFilter(key)}
@@ -345,7 +357,7 @@ function Work() {
             ))}
           </div>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <div className={`mt-10 grid gap-5 md:grid-cols-3 ${preview ? "" : "xl:grid-cols-4"}`}>
           {shown.map((w) => (
             <a key={w.name} href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
               className="group overflow-hidden rounded-[22px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
@@ -373,14 +385,72 @@ function Work() {
   );
 }
 
-function CtaWhy() {
+
+/* Web3Forms: form message seedhe team.yslabs@gmail.com par aata hai.
+   Access key public hai (form code me rehne ke liye hi hoti hai). */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "c92d43c6-b677-4d67-b8e4-6f83c9444d3d";
+
+export function ContactForm() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [idea, setIdea] = useState("");
-  const submit = (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hi YS Labs, I want to build a product.${idea ? ` Idea: ${idea}` : ""}${email ? ` My email: ${email}` : ""}`;
-    window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, "_blank");
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "New enquiry — YS Labs website",
+          from_name: "YS Labs Website",
+          name, email, message: idea,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      setStatus(res.ok && data.success ? "success" : "error");
+    } catch { setStatus("error"); }
   };
+  const input = "w-full rounded-2xl border border-white/25 bg-transparent px-5 py-3.5 text-[15px] text-white placeholder:text-white/45 outline-none focus:border-white/60";
+  return (
+    <div className="relative overflow-hidden rounded-[26px] p-8 text-white sm:p-10" style={{ background: INK }}>
+      <span aria-hidden className="pointer-events-none absolute -right-4 bottom-0 select-none text-[190px] font-extrabold leading-none tracking-[-0.08em] text-transparent"
+        style={{ WebkitTextStroke: "1.5px rgba(143,206,0,.4)" }}>YL</span>
+      <h2 className="relative text-[34px] font-extrabold leading-tight tracking-[-0.02em]">
+        Let&rsquo;s turn your idea into a <span style={{ color: LIME }}>product.</span>
+      </h2>
+      <p className="relative mt-3 text-[15px] leading-relaxed text-white/65">
+        Tell us what you want to build. Your message comes straight to our email.
+      </p>
+      {status === "success" ? (
+        <p className="relative mt-7 flex items-center gap-2 rounded-2xl border border-white/25 px-5 py-4 text-[15px] font-semibold">
+          <Check size={18} style={{ color: LIME }} /> Message sent. We will reply on your email.
+        </p>
+      ) : (
+        <form onSubmit={submit} className="relative mt-7 flex max-w-[520px] flex-col gap-2.5">
+          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={input} />
+          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className={input} />
+          <textarea required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="What do you want to build?" rows={3} className={input} />
+          <button type="submit" disabled={status === "sending"}
+            className="keep-dark-text flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold disabled:opacity-60" style={{ background: LIME }}>
+            {status === "sending" ? "Sending..." : "Send Message"} <ArrowRight size={17} />
+          </button>
+          {status === "error" && <p className="text-[14px] text-red-300">Message nahi gaya. Email kar dijiye: {EMAIL}</p>}
+        </form>
+      )}
+      <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/70">
+        {["Free consultation", "Reply on email", "No commitment"].map((x) => (
+          <span key={x} className="flex items-center gap-1.5"><Check size={15} style={{ color: LIME }} />{x}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Why() {
   const why = [
     { icon: Zap, title: "Fast & Practical", desc: "Smallest useful version first, then we improve it with you." },
     { icon: ShieldCheck, title: "Quality First", desc: "Tested on real phones and real workflows before launch." },
@@ -388,121 +458,126 @@ function CtaWhy() {
     { icon: BarChart3, title: "Built for Your Workflow", desc: "Not a template — shaped around how your work actually runs." },
   ];
   return (
-    <section id="studio" className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 lg:grid-cols-2 lg:px-10">
-      <div id="contact" className="relative overflow-hidden rounded-[26px] p-8 text-white sm:p-10" style={{ background: INK }}>
-        <span aria-hidden className="pointer-events-none absolute -right-4 bottom-0 select-none text-[190px] font-extrabold leading-none tracking-[-0.08em] text-transparent"
-          style={{ WebkitTextStroke: "1.5px rgba(200,243,29,.35)" }}>YL</span>
-        <div aria-hidden className="pointer-events-none absolute bottom-8 left-[46%] grid grid-cols-6 gap-2">
-          {Array.from({ length: 30 }).map((_, i) => <span key={i} className="h-1.5 w-1.5 rounded-full" style={{ background: LIME, opacity: 0.25 + (i % 5) * 0.15 }} />)}
-        </div>
-        <h2 className="relative text-[34px] font-extrabold leading-tight tracking-[-0.02em]">
-          Let&rsquo;s turn your idea into a <span style={{ color: LIME }}>product.</span>
-        </h2>
-        <p className="relative mt-3 text-[15px] leading-relaxed text-white/65">
-          Tell us what you want to build.<br />We reply on WhatsApp.
-        </p>
-        <form onSubmit={submit} className="relative mt-7 flex max-w-[480px] flex-col gap-2.5 sm:flex-row sm:items-center sm:rounded-full sm:border sm:border-white/25 sm:p-1.5">
-          <input value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="What do you want to build?"
-            className="w-full min-w-0 rounded-full border border-white/25 bg-transparent px-5 py-3 text-[15px] text-white placeholder:text-white/45 outline-none sm:border-0 sm:py-2" />
-          <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Your email"
-            className="hidden" aria-hidden tabIndex={-1} />
-          <button type="submit" className="flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-bold text-black" style={{ background: LIME }}>
-            Get Started <ArrowRight size={17} />
-          </button>
-        </form>
-        <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/70">
-          {["Free consultation", "Direct WhatsApp support", "No commitment"].map((x) => (
-            <span key={x} className="flex items-center gap-1.5"><Check size={15} style={{ color: LIME }} />{x}</span>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-          <span className="h-px w-5" style={{ background: LIME }} /> WHY CHOOSE US
-        </p>
-        <h2 className="mt-4 text-[34px] font-extrabold tracking-[-0.02em]">A lab, not just an agency.</h2>
-        <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-          {why.map((w) => (
-            <div key={w.title} className="flex gap-4">
-              <span className="keep-dark-text flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LIME }}><w.icon size={22} /></span>
-              <div>
-                <h3 className="text-[16px] font-extrabold">{w.title}</h3>
-                <p className="mt-1 text-[14px] leading-relaxed text-black/60">{w.desc}</p>
-              </div>
+    <div>
+      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+        <span className="h-px w-5" style={{ background: LIME }} /> WHY CHOOSE US
+      </p>
+      <h2 className="mt-4 text-[34px] font-extrabold tracking-[-0.02em]">A lab, not just an agency.</h2>
+      <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        {why.map((w) => (
+          <div key={w.title} className="flex gap-4">
+            <span className="keep-dark-text flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LIME }}><w.icon size={22} /></span>
+            <div>
+              <h3 className="text-[16px] font-extrabold">{w.title}</h3>
+              <p className="mt-1 text-[14px] leading-relaxed text-black/60">{w.desc}</p>
             </div>
-          ))}
-        </div>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="keep-dark-text flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold" style={{ background: LIME }}>
-            <MessageCircle size={17} /> Chat on WhatsApp
+          </div>
+        ))}
+      </div>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="keep-dark-text flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold" style={{ background: LIME }}>
+          <MessageCircle size={17} /> Chat on WhatsApp
+        </a>
+        <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-black/20 bg-white px-5 py-3 text-[14px] font-bold">
+          <Mail size={17} /> {EMAIL}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+const INSIGHTS = [
+  { tag: "ERP", title: "Registers se system tak: school aur business ke records ek jagah",
+    short: "Attendance, fees aur reports alag-alag sheets me hon to galti pakki hai. Ek system sab jod deta hai.",
+    full: "Jab attendance ek register me, fees dusri sheet me aur reports teesri jagah hon, to har month end par milan karna padta hai aur galtiyan chhup jaati hain. ERP system me ek baar entry hoti hai aur wahi data report, receipt aur summary — teeno me dikhta hai. Staff Manager isi soch par bana hai: attendance mark karo, salary khud banti hai, Excel export ready milta hai." },
+  { tag: "AI / WhatsApp", title: "WhatsApp par AI assistant: customer ko jawab, aapko lead",
+    short: "Customer raat ko message kare to bhi jawab mile, aur har enquiry aapke paas save ho jaye.",
+    full: "Zyada tar customers WhatsApp par hi poochhte hain — price, timing, location. AI assistant in sawalon ke jawab turant deta hai, naam aur number save kar leta hai, aur jab baat deal par aaye to aapko handover kar deta hai. Isse koi enquiry miss nahi hoti aur aapko har message ka jawab khud nahi dena padta." },
+  { tag: "Websites", title: "Website slow hai to customer gaya: speed kyun sabse pehle",
+    short: "Phone par 3 second se zyada load hone wali site aadhe visitors kho deti hai. Halki, fast site hi kaam karti hai.",
+    full: "India me zyada tar log phone aur mobile data par site kholte hain. Bhari images aur faltu scripts site ko slow kar dete hain, aur visitor back dabaa deta hai. Hum sites halki rakhte hain — sahi size ki images, kam code, fast hosting — taaki page turant khule aur customer ruk kar padhe." },
+];
+
+export function Insights({ preview = false }: { preview?: boolean }) {
+  return (
+    <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
+      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+        <span className="h-px w-5" style={{ background: LIME }} /> INSIGHTS
+      </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Kaam ki baatein,<br />seedhi bhasha me.</h2>
+        {preview && (
+          <a href="/insights" className="flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
+            Read more <ArrowRight size={16} />
           </a>
-          <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-black/20 bg-white px-5 py-3 text-[14px] font-bold">
-            <Mail size={17} /> {EMAIL}
-          </a>
-        </div>
+        )}
+      </div>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {INSIGHTS.map((a) => (
+          <article key={a.title} className="studio-card rounded-[22px] border border-black/10 p-6">
+            <span className="keep-dark-text rounded-full px-3 py-1 text-[11px] font-extrabold tracking-wide" style={{ background: LIME }}>{a.tag}</span>
+            <h3 className="mt-4 text-[18px] font-extrabold leading-snug tracking-tight">{a.title}</h3>
+            <p className="mt-2 text-[14px] leading-relaxed text-black/65">{preview ? a.short : a.full}</p>
+            {preview && <a href="/insights" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold">Read more <ArrowRight size={15} /></a>}
+          </article>
+        ))}
       </div>
     </section>
   );
 }
 
-function Footer() {
-  const [email, setEmail] = useState("");
-  const cols: [string, [string, string][]][] = [
-    ["Company", [["About Us", "#studio"], ["Work", "#work"], ["Services", "#services"], ["Contact", "#contact"]]],
-    ["Services", [["Web Development", "#services"], ["ERP & CRM", "#services"], ["Custom Apps", "#services"], ["AI Solutions", "#services"], ["WhatsApp Bots", "#services"]]],
-    ["Live Products", [["YS Store", "/store"], ["Staff Manager", "/staffmanager/"], ["MathMitra", "/MathMitra"], ["Life Game", "/lifegame"]]],
-  ];
+export function Footer() {
   return (
     <footer className="border-t border-black/10">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.5fr] lg:px-10">
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:px-10">
         <div>
           <Logo />
-          <p className="mt-4 max-w-[240px] text-[14px] leading-relaxed text-black/60">
-            Building digital products that move people forward.
+          <p className="mt-4 max-w-[260px] text-[14px] leading-relaxed text-black/60">
+            Websites, apps &amp; AI tools for real businesses. Indore, India.
           </p>
-          <div className="mt-5 flex gap-2">
-            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black hover:text-white"><MessageCircle size={17} /></a>
-            <a href={`mailto:${EMAIL}`} aria-label="Email" className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black hover:text-white"><Mail size={17} /></a>
-            <a href="/store" aria-label="YS Store" className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black hover:text-white"><LayoutGrid size={17} /></a>
-            <a href="#work" aria-label="Work" className="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 bg-white hover:bg-black hover:text-white"><PenTool size={17} /></a>
-          </div>
         </div>
-        {cols.map(([title, links]) => (
-          <div key={title}>
-            <h3 className="text-[14px] font-extrabold">{title}</h3>
-            <ul className="mt-4 space-y-2.5">
-              {links.map(([label, href]) => (
-                <li key={label}><a href={href} className="text-[14px] text-black/60 hover:text-black">{label}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <div className="rounded-[20px] border border-black/10 bg-white p-6">
-          <h3 className="text-[17px] font-extrabold">Stay in the loop.</h3>
-          <p className="mt-1.5 text-[14px] text-black/60">Get product updates from YS Labs.</p>
-          <form className="mt-4 flex items-center gap-2" onSubmit={(e) => {
-            e.preventDefault();
-            window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(`Hi YS Labs, keep me updated.${email ? ` My email: ${email}` : ""}`)}`, "_blank");
-          }}>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="Your email"
-              className="w-full min-w-0 rounded-full border border-black/15 px-4 py-3 text-[14px] outline-none focus:border-black/40" />
-            <button aria-label="Subscribe" className="keep-dark-text flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: LIME }}>
-              <ArrowRight size={18} />
-            </button>
-          </form>
+        <div>
+          <h3 className="text-[14px] font-extrabold">Explore</h3>
+          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
+            {NAV.map(([label, href]) => <li key={label}><a className="hover:text-black" href={href}>{label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-[14px] font-extrabold">Live Products</h3>
+          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
+            <li><a className="hover:text-black" href="/store">YS Store</a></li>
+            <li><a className="hover:text-black" href="/staffmanager/">Staff Manager</a></li>
+            <li><a className="hover:text-black" href="/MathMitra">MathMitra</a></li>
+            <li><a className="hover:text-black" href="/lifegame">Life Game</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-[14px] font-extrabold">Contact</h3>
+          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
+            <li><a className="hover:text-black" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a className="hover:text-black" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></li>
+            <li><a className="hover:text-black" href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
+            <li>Indore, Madhya Pradesh, India</li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-black/10">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-5 py-5 text-[13px] text-black/55 lg:px-10">
-          <span>© 2026 YSLABS. All rights reserved.</span>
-          <span className="flex items-center gap-1.5">Made with <span style={{ color: "#84b800" }}>●</span> in the Lab · Indore, India</span>
-          <a href="#top" className="flex items-center gap-2 rounded-full border border-black/15 bg-white px-4 py-2 font-semibold shadow-sm">
-            Back to top <ArrowUp size={15} />
-          </a>
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-[13px] text-black/55 lg:px-10">
+          <span>© 2026 YS Labs. All rights reserved.</span>
+          <span>Learn • Build • Innovate</span>
         </div>
       </div>
     </footer>
+  );
+}
+
+export function PageShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="theme-studio min-h-screen overflow-x-clip font-sans antialiased">
+      <Header />
+      {children}
+      <Footer />
+    </div>
   );
 }
 
@@ -511,9 +586,13 @@ export default function StudioHome() {
     <div className="theme-studio min-h-screen overflow-x-clip font-sans antialiased">
       <Header />
       <Hero />
-      <Services />
-      <Work />
-      <CtaWhy />
+      <Services preview />
+      <Work preview />
+      <Insights preview />
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 [&>*]:min-w-0 lg:grid-cols-2 lg:px-10">
+        <ContactForm />
+        <Why />
+      </section>
       <Footer />
     </div>
   );

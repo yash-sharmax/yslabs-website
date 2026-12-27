@@ -7,6 +7,8 @@ export function YsMark({ className = "h-10 w-auto" }: { className?: string }) {
     <img
       src="/ys-logo-mark.png"
       alt="YS Labs logo"
+      width={509}
+      height={325}
       className={className}
       draggable={false}
     />

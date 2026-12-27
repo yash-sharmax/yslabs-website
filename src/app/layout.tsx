@@ -1,21 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -32,20 +17,13 @@ const sora = Sora({
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-});
-
 const SITE_URL = "https://www.yslabs.xyz";
 const SITE_TITLE = "YS Labs — Websites, Apps & AI Tools";
 const SITE_DESCRIPTION =
   "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
 
 export const viewport: Viewport = {
-  themeColor: "#d4ff3f",
+  themeColor: "#8fce00",
 };
 
 export const metadata: Metadata = {
@@ -83,7 +61,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     images: [
       {
-        url: "/og.png",
+        url: "/og-v2.png",
         width: 1200,
         height: 630,
         alt: "YS Labs — Websites, Apps & AI Tools",
@@ -95,7 +73,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description:
       "We build websites, apps & AI tools for real businesses. Small team from Indore, real support on WhatsApp.",
-    images: ["/og.png"],
+    images: ["/og-v2.png"],
   },
   robots: {
     index: true,
@@ -150,14 +128,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const variant = process.env.NEXT_PUBLIC_UI_VARIANT;
-  const defaultTheme = variant === "backup" ? "dark" : "light";
+  const defaultTheme = "light";
   const themeScript = `(function(){try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("yslabs-theme");if(t!=="dark"&&t!=="light")t="${defaultTheme}";document.documentElement.dataset.theme=t;document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.dataset.theme="${defaultTheme}";}})();`;
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${sora.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${sora.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
