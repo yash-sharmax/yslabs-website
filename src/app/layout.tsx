@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/`,
   },
   icons: {
-    icon: "/ys-mark.png",
-    shortcut: "/ys-mark.png",
-    apple: "/ys-mark.png",
+    icon: "/yslabs-icon.png",
+    shortcut: "/yslabs-icon.png",
+    apple: "/yslabs-icon.png",
   },
   openGraph: {
     type: "website",

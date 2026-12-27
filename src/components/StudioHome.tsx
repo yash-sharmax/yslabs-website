@@ -12,15 +12,11 @@ const LIME = "#c8f31d";
 const INK = "#0b0c0a";
 const CREAM = "#f6f6f0";
 
-function Logo({ dark = false }: { dark?: boolean }) {
+function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2 shrink-0" aria-label="YSLABS home">
-      <span className="text-[34px] leading-none font-extrabold tracking-[-0.08em]" style={{ color: dark ? "#fff" : INK }}>
-        Y<span style={{ color: LIME }}>L</span>
-      </span>
-      <span className="text-[22px] leading-none font-extrabold tracking-[-0.03em]" style={{ color: dark ? "#fff" : INK }}>
-        YSLABS<span style={{ color: LIME }}>.</span>
-      </span>
+    <a href="#top" className="shrink-0" aria-label="YSLABS — Website Solutions">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/yslabs-logo.png" alt="YSLABS — Website Solutions" className="h-16 w-auto" />
     </a>
   );
 }
@@ -34,7 +30,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 border-b border-black/10" style={{ background: "rgba(246,246,240,.92)", backdropFilter: "blur(12px)" }}>
-      <div className="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
+      <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
         <Logo />
         <nav className="hidden items-center gap-1 text-[14px] font-medium lg:flex" aria-label="Main">
           {NAV.map(([label, href], i) => (
