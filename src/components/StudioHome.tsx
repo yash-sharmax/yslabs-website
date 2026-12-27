@@ -983,37 +983,90 @@ const KAVYA_GREETING: ChatMsg = {
   text: "Hello! I'm Kavya, the AI assistant at YS Labs. How can I help you today?",
 };
 
-/* Kavya avatar — shining white pearl orb with a blue-violet AI spark */
-function KavyaAvatar({ size = 40 }: { size?: number }) {
+/* Kavya avatar — animated white robot, cyan glowing face (reference image jaisa):
+   float/hover bob, blink, brow bob, glow pulse, mic sway, wave rings.
+   Hover (excited) par tez float + head wave tilt. */
+function KavyaAvatar({ size = 40, excited = false }: { size?: number; excited?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden
-        style={{ filter: "drop-shadow(0 4px 10px rgba(59,91,219,.28))" }}>
+      <svg viewBox="0 0 96 96" width={size} height={size} aria-hidden className="overflow-visible"
+        style={{ filter: "drop-shadow(0 6px 14px rgba(8,145,178,.30))" }}>
         <defs>
-          <radialGradient id={`kavya-pearl-${uid}`} cx="0.32" cy="0.26" r="0.95">
+          <radialGradient id={`kavya-shell-${uid}`} cx="0.34" cy="0.22" r="1">
             <stop offset="0" stopColor="#ffffff" />
-            <stop offset="0.45" stopColor="#f4f7ff" />
-            <stop offset="0.72" stopColor="#c9dbff" />
-            <stop offset="1" stopColor="#93b4ff" />
+            <stop offset="0.55" stopColor="#f4f7fa" />
+            <stop offset="0.85" stopColor="#dbe3ec" />
+            <stop offset="1" stopColor="#b9c6d4" />
           </radialGradient>
-          <linearGradient id={`kavya-spark-${uid}`} x1="14" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#38bdf8" />
-            <stop offset="0.55" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#7c3aed" />
+          <linearGradient id={`kavya-face-${uid}`} x1="24" y1="24" x2="72" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#4b5563" />
+            <stop offset="0.45" stopColor="#23272e" />
+            <stop offset="1" stopColor="#101216" />
           </linearGradient>
+          <radialGradient id={`kavya-eye-${uid}`} cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor="#ecfeff" />
+            <stop offset="0.45" stopColor="#67e8f9" />
+            <stop offset="1" stopColor="#06b6d4" />
+          </radialGradient>
         </defs>
-        <circle cx="24" cy="24" r="23" fill={`url(#kavya-pearl-${uid})`} />
-        <circle cx="24" cy="24" r="22.4" fill="none" stroke="rgba(147,180,255,.85)" strokeWidth="1.2" />
-        {/* glossy shine */}
-        <ellipse cx="17" cy="13.5" rx="10.5" ry="5.6" fill="#ffffff" opacity=".95" transform="rotate(-24 17 13.5)" />
-        {/* spark */}
-        <path d="M24 8.5c1.3 7.6 3.8 10.1 11.4 11.4-7.6 1.3-10.1 3.8-11.4 11.4-1.3-7.6-3.8-10.1-11.4-11.4 7.6-1.3 10.1-3.8 11.4-11.4Z" fill={`url(#kavya-spark-${uid})`} />
-        <circle cx="34.6" cy="32.8" r="2.3" fill="#2563eb" opacity=".85" />
-        <circle cx="14.2" cy="33.4" r="1.5" fill="#38bdf8" opacity=".9" />
+
+        {/* wave rings — bot ke peeche se nikalti hui */}
+        <circle cx="48" cy="47" r="34" fill="none" stroke="#22d3ee" strokeWidth="1.6" className="kavya-ring" />
+        <circle cx="48" cy="47" r="34" fill="none" stroke="#22d3ee" strokeWidth="1.6" className="kavya-ring kavya-ring-2" />
+
+        {/* ground shadow — float ke saath sikudti-badhti hai */}
+        <ellipse cx="48" cy="90" rx="24" ry="4" fill="#0e7490" opacity="0.22" className="kavya-shadow" />
+
+        <g className={excited ? "kavya-bot kavya-bot-excited" : "kavya-bot"}>
+          {/* ear pods */}
+          <rect x="5" y="37" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
+          <rect x="80" y="37" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
+          <rect x="8.2" y="41" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
+          <rect x="85.2" y="41" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
+
+          {/* white helmet head */}
+          <ellipse cx="48" cy="46" rx="38" ry="35" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" strokeWidth="1.2" />
+          <ellipse cx="33" cy="24" rx="17" ry="8" fill="#ffffff" opacity="0.85" transform="rotate(-18 33 24)" />
+          {/* top cap */}
+          <rect x="37" y="7" width="22" height="13" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+          <ellipse cx="48" cy="13.5" rx="4.2" ry="2.6" fill="#cbd5e1" className="kavya-glow" />
+          {/* shell seam lines */}
+          <path d="M17 27 Q13 46 18 65" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
+          <path d="M79 27 Q83 46 78 65" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
+
+          {/* dark face screen, cyan rim */}
+          <rect x="19" y="25" width="58" height="44" rx="19" fill={`url(#kavya-face-${uid})`} stroke="#22d3ee" strokeWidth="1.8" className="kavya-face-rim" />
+          <ellipse cx="38" cy="33" rx="16" ry="5.5" fill="#ffffff" opacity="0.14" transform="rotate(-8 38 33)" />
+
+          {/* glowing face features */}
+          <g className="kavya-glow" style={{ filter: "drop-shadow(0 0 4px rgba(34,211,238,.95))" }}>
+            <g className="kavya-brows" stroke="#4de8f7" strokeWidth="3" strokeLinecap="round" fill="none">
+              <path d="M29 39.5 Q35.5 34.5 42 39" />
+              <path d="M54 39 Q60.5 34.5 67 39.5" />
+            </g>
+            <circle cx="35.5" cy="48" r="5.6" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
+            <circle cx="60.5" cy="48" r="5.6" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
+            <path d="M36 58.5 Q48 69.5 60 58.5 Q48 64.5 36 58.5Z" fill="#4de8f7" className="kavya-smile" />
+          </g>
+
+          {/* headset mic — halka sway karta hai */}
+          <g className="kavya-mic">
+            <path d="M85 60 Q82 76 65 78.5" fill="none" stroke="#1f2937" strokeWidth="2.6" strokeLinecap="round" />
+            <ellipse cx="58" cy="78.5" rx="8.5" ry="5.2" fill="#111827" transform="rotate(-8 58 78.5)" />
+            <ellipse cx="55" cy="76.8" rx="3" ry="1.6" fill="#4b5563" opacity="0.8" transform="rotate(-8 55 76.8)" />
+          </g>
+
+          {/* bow tie */}
+          <g className="kavya-bow">
+            <path d="M48 86 L35.5 80.5 Q33 86 35.5 91.5 Z" fill="#3d4e6b" />
+            <path d="M48 86 L60.5 80.5 Q63 86 60.5 91.5 Z" fill="#46597a" />
+            <rect x="44.6" y="82.6" width="6.8" height="6.8" rx="1.8" fill="#2e3c55" />
+          </g>
+        </g>
       </svg>
-      <span className="absolute bottom-0 right-0 block rounded-full bg-[#30d158] ring-2 ring-white"
-        style={{ width: Math.max(9, size * 0.26), height: Math.max(9, size * 0.26) }} aria-hidden />
+      <span className="absolute bottom-0.5 right-0.5 block rounded-full bg-[#30d158] ring-2 ring-white"
+        style={{ width: Math.max(9, size * 0.22), height: Math.max(9, size * 0.22) }} aria-hidden />
     </span>
   );
 }
@@ -1199,13 +1252,12 @@ export function WhatsAppFloat() {
 
       {/* Floating buttons — panel khulne par divider ke left shift ho jate hain */}
       <div className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:bottom-6 sm:right-6 ${open ? "max-md:hidden md:right-[380px] lg:right-[420px]" : ""}`}>
-        {/* Kavya — shining white professional button, hover par shine sweep + naam */}
+        {/* Kavya — animated hovering robot button, hover par wave + naam */}
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
           onMouseEnter={() => setFabHover(true)} onMouseLeave={() => setFabHover(false)}
-          className={`relative flex items-center overflow-hidden rounded-full border border-neutral-200/80 bg-white p-1.5 transition-all duration-300 ${fabHover ? "-translate-y-0.5 gap-2.5 pr-5" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
-          style={{ boxShadow: fabHover ? "0 16px 40px rgba(37,99,235,.38), inset 0 1px 0 rgba(255,255,255,1)" : "0 12px 32px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.9)" }}>
-          <span aria-hidden className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-[24deg] bg-gradient-to-r from-transparent via-white to-transparent transition-transform duration-700 ease-out ${fabHover ? "translate-x-[320%]" : "-translate-x-[220%]"}`} />
-          <KavyaAvatar size={48} />
+          className={`relative flex items-center rounded-full border border-cyan-100 bg-white/95 p-1 backdrop-blur transition-all duration-300 ${fabHover ? "-translate-y-1 gap-2 pr-5" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+          style={{ boxShadow: fabHover ? "0 18px 44px rgba(8,145,178,.42), inset 0 1px 0 rgba(255,255,255,1)" : "0 12px 32px rgba(8,145,178,.30), inset 0 1px 0 rgba(255,255,255,.9)" }}>
+          <KavyaAvatar size={58} excited={fabHover} />
           <span className={`overflow-hidden whitespace-nowrap text-[14px] font-semibold text-neutral-900 transition-all duration-300 ${fabHover ? "max-w-[160px] opacity-100" : "max-w-0 opacity-0"}`}>
             Chat with Kavya
           </span>

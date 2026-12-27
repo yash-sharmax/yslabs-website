@@ -286,3 +286,103 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .text-black\/65 {
 html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
   border-color: rgba(11, 12, 10, 0.2);
 }
+
+/* ---- Kavya robot icon: animated hovering bot ----
+   Float bob + tilt, blink, brow bob, cyan glow pulse,
+   mic sway, bow wiggle, wave rings, ground shadow sync.
+   Hover (excited) = tez float + head wave. */
+.kavya-bot {
+  transform-box: fill-box;
+  transform-origin: 50% 58%;
+  animation: kavya-float 3.2s ease-in-out infinite;
+}
+.kavya-bot-excited {
+  animation: kavya-wave 0.9s ease-in-out infinite;
+}
+@keyframes kavya-float {
+  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+  50% { transform: translateY(-5px) rotate(1.6deg); }
+}
+@keyframes kavya-wave {
+  0%, 100% { transform: translateY(-2px) rotate(-5deg); }
+  50% { transform: translateY(-8px) rotate(5deg); }
+}
+.kavya-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kavya-shadow 3.2s ease-in-out infinite;
+}
+@keyframes kavya-shadow {
+  0%, 100% { transform: scaleX(1); opacity: 0.22; }
+  50% { transform: scaleX(0.78); opacity: 0.13; }
+}
+.kavya-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kavya-blink 4.6s ease-in-out infinite;
+}
+@keyframes kavya-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%, 96% { transform: scaleY(0.08); }
+}
+.kavya-brows { animation: kavya-brow 3.2s ease-in-out infinite; }
+@keyframes kavya-brow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6px); }
+}
+.kavya-glow { animation: kavya-glow 2.4s ease-in-out infinite; }
+@keyframes kavya-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+.kavya-face-rim { animation: kavya-rim 2.4s ease-in-out infinite; }
+@keyframes kavya-rim {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.45; }
+}
+.kavya-smile {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kavya-smile 3.2s ease-in-out infinite;
+}
+@keyframes kavya-smile {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+.kavya-mic {
+  transform-box: fill-box;
+  transform-origin: 92% 8%;
+  animation: kavya-mic 3.2s ease-in-out infinite;
+}
+@keyframes kavya-mic {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3.5deg); }
+}
+.kavya-bow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kavya-bow 3.2s ease-in-out infinite;
+}
+@keyframes kavya-bow {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.kavya-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: kavya-ring 3.2s ease-out infinite;
+}
+.kavya-ring-2 { animation-delay: 1.6s; }
+@keyframes kavya-ring {
+  0% { transform: scale(0.82); opacity: 0.55; }
+  70% { opacity: 0.12; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kavya-bot, .kavya-bot-excited, .kavya-shadow, .kavya-eye, .kavya-brows,
+  .kavya-glow, .kavya-face-rim, .kavya-smile, .kavya-mic, .kavya-bow, .kavya-ring {
+    animation: none;
+  }
+  .kavya-ring { opacity: 0; }
+}
