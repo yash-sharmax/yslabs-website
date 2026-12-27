@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Fraunces, Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,7 +17,12 @@ const sora = Sora({
   display: "swap",
 });
 
-const SITE_URL = "https://www.yslabs.xyz";
+const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400","500","600","700","800"], display: "swap" });
+const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["400","500","600","700"], style: ["normal","italic"], display: "swap" });
+const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400","500"], display: "swap" });
+
+const IS_BACKUP = process.env.NEXT_PUBLIC_UI_VARIANT === "backup";
+const SITE_URL = IS_BACKUP ? "https://yslabs-backup-ui.vercel.app" : "https://www.yslabs.xyz";
 const SITE_TITLE = "YS Labs — Websites, Apps & AI Tools";
 const SITE_DESCRIPTION =
   "YS Labs is a small software team from Indore. We build websites, ERP systems, CRM, custom web apps, and AI chatbots & WhatsApp automation — and we support what we build.";
@@ -134,7 +139,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${sora.variable}`}
+      className={`${inter.variable} ${sora.variable} ${bricolage.variable} ${fraunces.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

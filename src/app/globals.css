@@ -10,6 +10,9 @@
   --color-line: #232326;
 
   --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --animate-marquee: marquee 32s linear infinite;
   --animate-marquee-rev: marquee-rev 44s linear infinite;
@@ -407,3 +410,112 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
     animation: none;
   }
 }
+
+
+/* ---- Backup original UI (yslabs-backup-ui.vercel.app) ----
+   Dynamic layout + card hover + form, light theme tuned below. */
+.theme-original { min-width: 0; overflow-x: clip; }
+.theme-original section, .theme-original footer, .theme-original header { max-width: 100%; }
+.orig-svc-card { isolation: isolate; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease; }
+.orig-svc-card::before { content:""; position:absolute; inset:0; z-index:-1;
+  background: linear-gradient(165deg,#a5e635,#8fce00 55%,#74ad00);
+  transform: translateY(101%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.orig-svc-card:hover { transform: translateY(-6px); border-color: rgba(116,173,0,.55);
+  box-shadow: 0 24px 44px -18px rgba(116,173,0,.5); }
+.orig-svc-card:hover::before { transform: translateY(0); }
+.orig-svc-card:hover h3, .orig-svc-card:hover p { color:#0b0c0a; }
+.orig-svc-card:hover .text-mute, .orig-svc-card:hover .font-mono { color: rgba(11,12,10,.72); }
+.orig-svc-card h3, .orig-svc-card p { transition: color .35s ease; }
+@media (prefers-reduced-motion: reduce){ .orig-svc-card,.orig-svc-card::before{transition:none} }
+/* Contact form inside original theme: dark mode inputs readable */
+html[data-theme="dark"] .theme-original .orig-form-card { color:#f4f1ea; }
+html[data-theme="dark"] .theme-original .orig-form-card input,
+html[data-theme="dark"] .theme-original .orig-form-card select,
+html[data-theme="dark"] .theme-original .orig-form-card textarea {
+  border-color: rgba(244,241,234,.22); color:#f4f1ea; background:transparent; }
+html[data-theme="dark"] .theme-original .orig-form-card option { color:#0b0c0a; }
+html[data-theme="dark"] .theme-original .orig-form-card ::placeholder { color: rgba(244,241,234,.45); }
+html[data-theme="dark"] .theme-original .orig-form-card .bg-black\/5 { background: rgba(244,241,234,.1); }
+html[data-theme="dark"] .theme-original .orig-form-card .text-black\/45 { color: rgba(244,241,234,.55); }
+
+/* Backup original UI: dark by default; light mode swaps the tokens.
+   text-ink is only used on lime surfaces, so it stays dark.
+   Light palette tuned for contrast on cream: darker mute/line,
+   deeper lime token so lime borders/tints stay visible, white
+   cards lifted with a soft shadow. */
+html[data-theme="light"] .theme-original {
+  --color-ink: #f5f3ea;
+  --color-paper: #101208;
+  --color-panel: #ffffff;
+  --color-panel-2: #e9ebd8;
+  --color-mute: #43483b;
+  --color-line: #c6cab2;
+  --color-lime: #a3d90b;
+}
+html[data-theme="light"] .theme-original.grain::after {
+  opacity: 0.03;
+}
+html[data-theme="light"] .theme-original .rounded-2xl {
+  box-shadow:
+    0 1px 2px rgb(16 18 8 / 0.05),
+    0 16px 36px -20px rgb(16 18 8 / 0.22);
+}
+html[data-theme="light"] .theme-original .text-ink,
+html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
+  color: #0b0c0a;
+}
+html[data-theme="light"] .theme-original .text-ink\/60 {
+  color: rgba(11, 12, 10, 0.6);
+}
+html[data-theme="light"] .theme-original .text-outline {
+  color: #f5f3ea;
+  text-shadow:
+    1.5px 0 0 rgb(16 18 8 / 0.62),
+    -1.5px 0 0 rgb(16 18 8 / 0.62),
+    0 1.5px 0 rgb(16 18 8 / 0.62),
+    0 -1.5px 0 rgb(16 18 8 / 0.62),
+    1.06px 1.06px 0 rgb(16 18 8 / 0.62),
+    -1.06px 1.06px 0 rgb(16 18 8 / 0.62),
+    1.06px -1.06px 0 rgb(16 18 8 / 0.62),
+    -1.06px -1.06px 0 rgb(16 18 8 / 0.62);
+}
+html[data-theme="light"] .theme-original .text-outline-soft {
+  color: #f5f3ea;
+  text-shadow:
+    1.5px 0 0 rgb(16 18 8 / 0.48),
+    -1.5px 0 0 rgb(16 18 8 / 0.48),
+    0 1.5px 0 rgb(16 18 8 / 0.48),
+    0 -1.5px 0 rgb(16 18 8 / 0.48),
+    1.06px 1.06px 0 rgb(16 18 8 / 0.48),
+    -1.06px 1.06px 0 rgb(16 18 8 / 0.48),
+    1.06px -1.06px 0 rgb(16 18 8 / 0.48),
+    -1.06px -1.06px 0 rgb(16 18 8 / 0.48);
+}
+html[data-theme="light"] .theme-original .text-outline-lime {
+  color: #f5f3ea;
+  text-shadow:
+    1.25px 0 0 rgb(76 127 0 / 0.6),
+    -1.25px 0 0 rgb(76 127 0 / 0.6),
+    0 1.25px 0 rgb(76 127 0 / 0.6),
+    0 -1.25px 0 rgb(76 127 0 / 0.6),
+    0.9px 0.9px 0 rgb(76 127 0 / 0.6),
+    -0.9px 0.9px 0 rgb(76 127 0 / 0.6),
+    0.9px -0.9px 0 rgb(76 127 0 / 0.6),
+    -0.9px -0.9px 0 rgb(76 127 0 / 0.6);
+}
+html[data-theme="light"] .theme-original .text-lime {
+  color: #4c7f00;
+}
+html[data-theme="light"] .theme-original .bg-lime .text-ink,
+html[data-theme="light"] .theme-original .bg-lime {
+  color: #0b0c0a;
+}
+
+/* Light theme extra sahi: nav blur, marquee, borders, form */
+html[data-theme="light"] .theme-original header { }
+html[data-theme="light"] .theme-original .bg-ink\/85,
+html[data-theme="light"] .theme-original .bg-ink\/95 { background-color: rgba(245,243,234,.9); }
+html[data-theme="light"] .theme-original .orig-form-card { background:#ffffff; color:#101208; }
+html[data-theme="light"] .theme-original .orig-svc-card:hover h3,
+html[data-theme="light"] .theme-original .orig-svc-card:hover p { color:#0b0c0a; }
+html[data-theme="light"] body:has(.theme-original) { background:#f5f3ea; }

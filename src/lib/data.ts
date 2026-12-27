@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const WHATSAPP_URL = "https://wa.me/919826875811";
+export const WHATSAPP_URL = "https://wa.me/919826875811?text=Hi%20Kavya%2C%20I%20want%20to%20know%20about%20YS%20Labs%20services.";
 export const PHONE_DISPLAY = "+91 92019 80161";
 export const PHONE_TEL = "tel:+919201980161";
 export const EMAIL = "team.yslabs@gmail.com";
@@ -74,7 +74,7 @@ export type WorkItem = {
   tagline: string;
   desc: string;
   href: string;
-  featured?: boolean;
+  thumb: string;
 };
 
 export const WORK: WorkItem[] = [
@@ -86,6 +86,7 @@ export const WORK: WorkItem[] = [
     tagline: "Small steps, every day",
     desc: "Turn everyday habits into a game — XP, streaks and levels.",
     href: "/lifegame",
+    thumb: "/work/lifegame.jpg",
   },
   {
     index: "02",
@@ -95,15 +96,17 @@ export const WORK: WorkItem[] = [
     tagline: "Every maths formula. One app.",
     desc: "A free formula library for first-year engineering students, with an AI Tutor.",
     href: "/MathMitra",
+    thumb: "/work/mathmitra.jpg",
   },
   {
     index: "03",
     name: "Staff Manager",
-    version: "v3.0.0",
+    version: "v3.1.1",
     category: "Productivity · Business",
     tagline: "Attendance, salary & payments",
     desc: "Daily and monthly pay, with Excel export — in one place.",
     href: "/staffmanager/",
+    thumb: "/work/staffmanager.jpg",
   },
 ];
 
