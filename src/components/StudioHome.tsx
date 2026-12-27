@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, Bot, Check,
-  Database, Globe, Layers, Mail, Menu, SendHorizonal,
+  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check,
+  Database, Globe, Layers, Mail, Menu, Plus, SendHorizonal,
   Play, ShieldCheck, Smartphone, Sparkles, Trash2, Users, X, Zap,
 } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
@@ -621,26 +621,36 @@ const KAVYA_GREETING: ChatMsg = {
   text: "Hello! I'm Kavya, the AI assistant at YS Labs. How can I help you today?",
 };
 
-/* Professional Kavya avatar — gradient orb with AI spark + online dot */
+/* Kavya avatar — shining white pearl orb with a blue-violet AI spark */
 function KavyaAvatar({ size = 40 }: { size?: number }) {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
-      <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden>
+      <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden
+        style={{ filter: "drop-shadow(0 4px 10px rgba(59,91,219,.28))" }}>
         <defs>
-          <linearGradient id="kavya-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#b8e62e" />
-            <stop offset="0.55" stopColor="#8fce00" />
-            <stop offset="1" stopColor="#4d7c0f" />
+          <radialGradient id={`kavya-pearl-${uid}`} cx="0.32" cy="0.26" r="0.95">
+            <stop offset="0" stopColor="#ffffff" />
+            <stop offset="0.45" stopColor="#f4f7ff" />
+            <stop offset="0.72" stopColor="#c9dbff" />
+            <stop offset="1" stopColor="#93b4ff" />
+          </radialGradient>
+          <linearGradient id={`kavya-spark-${uid}`} x1="14" y1="10" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#38bdf8" />
+            <stop offset="0.55" stopColor="#2563eb" />
+            <stop offset="1" stopColor="#7c3aed" />
           </linearGradient>
         </defs>
-        <circle cx="24" cy="24" r="23" fill="url(#kavya-grad)" />
-        <circle cx="24" cy="24" r="23" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1.5" />
+        <circle cx="24" cy="24" r="23" fill={`url(#kavya-pearl-${uid})`} />
+        <circle cx="24" cy="24" r="22.4" fill="none" stroke="rgba(147,180,255,.85)" strokeWidth="1.2" />
+        {/* glossy shine */}
+        <ellipse cx="17" cy="13.5" rx="10.5" ry="5.6" fill="#ffffff" opacity=".95" transform="rotate(-24 17 13.5)" />
         {/* spark */}
-        <path d="M24 10c1.2 6.8 3.4 9 10.2 10.2-6.8 1.2-9 3.4-10.2 10.2-1.2-6.8-3.4-9-10.2-10.2C20.6 19 22.8 16.8 24 10Z" fill="#0b0c0a" />
-        <circle cx="35.5" cy="33.5" r="2.6" fill="#0b0c0a" opacity=".85" />
-        <circle cx="13" cy="34" r="1.7" fill="#ffffff" opacity=".9" />
+        <path d="M24 8.5c1.3 7.6 3.8 10.1 11.4 11.4-7.6 1.3-10.1 3.8-11.4 11.4-1.3-7.6-3.8-10.1-11.4-11.4 7.6-1.3 10.1-3.8 11.4-11.4Z" fill={`url(#kavya-spark-${uid})`} />
+        <circle cx="34.6" cy="32.8" r="2.3" fill="#2563eb" opacity=".85" />
+        <circle cx="14.2" cy="33.4" r="1.5" fill="#38bdf8" opacity=".9" />
       </svg>
-      <span className="absolute bottom-0 right-0 block rounded-full bg-[#22c55e] ring-2 ring-white"
+      <span className="absolute bottom-0 right-0 block rounded-full bg-[#30d158] ring-2 ring-white"
         style={{ width: Math.max(9, size * 0.26), height: Math.max(9, size * 0.26) }} aria-hidden />
     </span>
   );
@@ -651,6 +661,8 @@ export function WhatsAppFloat() {
   const [msgs, setMsgs] = useState<ChatMsg[]>([KAVYA_GREETING]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showQuick, setShowQuick] = useState(false);
+  const [fabHover, setFabHover] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -676,6 +688,20 @@ export function WhatsAppFloat() {
     if (open) inputRef.current?.focus();
   }, [msgs, busy, open]);
 
+  /* Desktop par panel layout ka hissa hai — body ko utni jagah chhodni padti hai,
+     taki website aur bot ke beech saaf divider rahe, panel website par hover na kare */
+  useEffect(() => {
+    const apply = () => {
+      if (!open) { document.body.style.paddingRight = ""; return; }
+      const w = window.innerWidth;
+      document.body.style.transition = "padding-right .38s cubic-bezier(.32,.72,.24,1)";
+      document.body.style.paddingRight = w >= 1024 ? "400px" : w >= 768 ? "360px" : "";
+    };
+    apply();
+    window.addEventListener("resize", apply);
+    return () => { window.removeEventListener("resize", apply); document.body.style.paddingRight = ""; };
+  }, [open]);
+
   /* Escape se band */
   useEffect(() => {
     if (!open) return;
@@ -689,9 +715,10 @@ export function WhatsAppFloat() {
     try { localStorage.removeItem(KAVYA_STORAGE_KEY); } catch { /* ignore */ }
   }
 
-  async function send() {
-    const text = input.trim();
+  async function send(preset?: string) {
+    const text = (preset ?? input).trim();
     if (!text || busy) return;
+    setShowQuick(false);
     const history = msgs.slice(1).slice(-20);
     setMsgs((m) => [...m, { role: "user", text }]);
     setInput("");
@@ -713,70 +740,111 @@ export function WhatsAppFloat() {
 
   return (
     <>
-      {/* Kavya side panel (desktop) / full-screen chat (mobile) */}
+      {/* Kavya panel — desktop par layout ka apna hissa (divider ke saath), mobile par full-screen.
+          Chat UI iPhone/iMessage style: safed, frosted header, neele bubbles — lime theme nahi */}
       <aside aria-label="Chat with Kavya" aria-hidden={!open}
-        className={`fixed inset-0 z-[60] flex flex-col bg-white shadow-2xl transition-transform duration-300 ease-out sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[400px] sm:max-w-[92vw] sm:border-l sm:border-black/10 ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}>
-        <div className="flex items-center gap-3 px-4 py-3.5 text-white" style={{ background: INK }}>
+        className={`fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] md:inset-y-0 md:left-auto md:right-0 md:w-[360px] md:border-l md:border-neutral-200 lg:w-[400px] ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
+        style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif", boxShadow: "-16px 0 40px rgba(15,23,42,.07)" }}>
+        {/* iMessage-style frosted header */}
+        <div className="relative border-b border-neutral-200/80 bg-white/80 px-3 pb-2.5 pt-3 backdrop-blur-xl">
           <button onClick={() => setOpen(false)} aria-label="Back"
-            className="rounded-full p-1.5 transition hover:bg-white/10 sm:hidden">
-            <ArrowLeft size={20} />
+            className="absolute left-2 top-3 flex items-center gap-0.5 rounded-full py-1 pl-1 pr-2 text-[15px] text-[#007aff] transition active:opacity-50 md:hidden">
+            <ArrowLeft size={22} strokeWidth={2.4} />
           </button>
-          <KavyaAvatar size={42} />
-          <div className="min-w-0 flex-1">
-            <p className="text-[15px] font-bold leading-tight">Kavya</p>
-            <p className="flex items-center gap-1.5 text-[12px] opacity-80">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
-              YS Labs AI Assistant · Online
-            </p>
+          <button onClick={clearChat} aria-label="Clear chat history" title="Clear chat"
+            className="absolute left-3 top-3.5 hidden h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-800 md:flex">
+            <Trash2 size={15} />
+          </button>
+          <div className="flex flex-col items-center">
+            <KavyaAvatar size={48} />
+            <p className="mt-1 text-[13px] font-semibold leading-tight text-neutral-900">Kavya</p>
+            <p className="text-[11px] leading-tight text-neutral-400">YS Labs AI Assistant · <span className="text-[#30d158]">Online</span></p>
           </div>
           <button onClick={clearChat} aria-label="Clear chat history" title="Clear chat"
-            className="rounded-full p-2 transition hover:bg-white/10"><Trash2 size={17} /></button>
+            className="absolute right-12 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition active:opacity-60 md:hidden">
+            <Trash2 size={15} />
+          </button>
           <button onClick={() => setOpen(false)} aria-label="Close chat"
-            className="hidden rounded-full p-1.5 transition hover:bg-white/10 sm:block"><X size={19} /></button>
+            className="absolute right-3 top-3.5 hidden h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-900 md:flex">
+            <X size={16} strokeWidth={2.6} />
+          </button>
         </div>
 
-        <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#f6f7f2] p-4">
-          {msgs.map((m, i) => (
-            <div key={i} className={m.role === "user" ? "flex justify-end" : "flex items-end gap-2"}>
-              {m.role === "assistant" && <KavyaAvatar size={26} />}
-              <p className={`max-w-[82%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[14px] leading-relaxed ${m.role === "user" ? "rounded-br-md text-black" : "rounded-bl-md bg-white text-neutral-800 shadow-sm ring-1 ring-black/5"}`}
-                style={m.role === "user" ? { background: LIME } : undefined}>{m.text}</p>
-            </div>
-          ))}
-          {busy && (
-            <div className="flex items-end gap-2">
-              <KavyaAvatar size={26} />
-              <p className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-black/5" aria-label="Kavya is typing">
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:0ms]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:150ms]" />
-                <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:300ms]" />
-              </p>
-            </div>
-          )}
-        </div>
-
-        <div className="border-t border-black/5 bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <div className="flex items-center gap-2">
-            <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Enter") send(); }}
-              placeholder="Message Kavya…" aria-label="Message Kavya"
-              className="min-w-0 flex-1 rounded-full bg-neutral-100 px-4 py-3 text-[14px] text-neutral-900 outline-none focus:ring-2 focus:ring-[#8fce00]" />
-            <button onClick={send} disabled={busy || !input.trim()} aria-label="Send message"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-black shadow transition hover:brightness-105 disabled:opacity-40" style={{ background: LIME }}>
-              <SendHorizonal size={19} />
-            </button>
+        {/* Messages — iMessage bubbles */}
+        <div ref={scrollRef} className="flex-1 overflow-y-auto bg-white px-4 py-4">
+          <p className="mb-4 text-center text-[11px] font-medium text-neutral-400">Today</p>
+          <div className="flex flex-col">
+            {msgs.map((m, i) => {
+              const prev = msgs[i - 1];
+              const next = msgs[i + 1];
+              const groupStart = !prev || prev.role !== m.role;
+              const groupEnd = !next || next.role !== m.role;
+              const user = m.role === "user";
+              return (
+                <div key={i} className={`flex ${user ? "justify-end" : "justify-start"} ${groupStart ? "mt-3 first:mt-0" : "mt-[3px]"}`}>
+                  <p className={`max-w-[78%] whitespace-pre-wrap px-3.5 py-2 text-[15px] leading-snug ${
+                    user
+                      ? `bg-[#007aff] text-white ${groupEnd ? "rounded-[20px] rounded-br-[5px]" : "rounded-[20px]"}`
+                      : `bg-[#e9e9eb] text-neutral-900 ${groupEnd ? "rounded-[20px] rounded-bl-[5px]" : "rounded-[20px]"}`
+                  }`}>{m.text}</p>
+                </div>
+              );
+            })}
+            {busy && (
+              <div className="mt-3 flex justify-start">
+                <p className="flex items-center gap-1 rounded-[20px] rounded-bl-[5px] bg-[#e9e9eb] px-3.5 py-3" aria-label="Kavya is typing">
+                  <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-neutral-500 [animation-delay:0ms]" />
+                  <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-neutral-500 [animation-delay:150ms]" />
+                  <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-neutral-500 [animation-delay:300ms]" />
+                </p>
+              </div>
+            )}
           </div>
-          <p className="mt-2 text-center text-[11px] text-neutral-400">Kavya · AI assistant by YS Labs</p>
+        </div>
+
+        {/* Quick questions */}
+        {showQuick && (
+          <div className="flex flex-wrap gap-2 border-t border-neutral-100 bg-white px-3 pt-3">
+            {["What services do you offer?", "I want a website for my business", "How can I start a project?"].map((q) => (
+              <button key={q} onClick={() => send(q)}
+                className="rounded-full border border-[#007aff]/40 px-3 py-1.5 text-[13px] font-medium text-[#007aff] transition hover:bg-[#007aff] hover:text-white active:scale-95">
+                {q}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* iMessage-style input bar */}
+        <div className="bg-white/85 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl">
+          <div className="flex items-end gap-2">
+            <button onClick={() => setShowQuick((v) => !v)} aria-label="Quick questions" title="Quick questions"
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-800 ${showQuick ? "rotate-45" : ""}`}>
+              <Plus size={19} strokeWidth={2.4} />
+            </button>
+            <div className="relative min-w-0 flex-1">
+              <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") send(); }}
+                placeholder="Message Kavya" aria-label="Message Kavya"
+                className="w-full rounded-full border border-neutral-300 bg-white py-[9px] pl-4 pr-11 text-[15px] text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-[#007aff]/60" />
+              <button onClick={() => send()} disabled={busy || !input.trim()} aria-label="Send message"
+                className={`absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#007aff] text-white transition-all duration-200 ${input.trim() && !busy ? "scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0"}`}>
+                <ArrowUp size={17} strokeWidth={3} />
+              </button>
+            </div>
+          </div>
         </div>
       </aside>
 
-      {/* Floating buttons */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
-        {/* Kavya — alag button, website par hi side panel chat */}
+      {/* Floating buttons — panel khulne par divider ke left shift ho jate hain */}
+      <div className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:bottom-6 sm:right-6 ${open ? "max-md:hidden md:right-[380px] lg:right-[420px]" : ""}`}>
+        {/* Kavya — shining white professional button, hover par shine sweep + naam */}
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
-          className="group flex items-center gap-0 rounded-full bg-white p-1.5 shadow-xl ring-1 ring-black/10 transition-all duration-300 hover:gap-2.5 hover:pr-5">
-          <KavyaAvatar size={44} />
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-[14px] font-bold text-neutral-900 opacity-0 transition-all duration-300 group-hover:max-w-[160px] group-hover:opacity-100">
+          onMouseEnter={() => setFabHover(true)} onMouseLeave={() => setFabHover(false)}
+          className={`relative flex items-center overflow-hidden rounded-full border border-neutral-200/80 bg-white p-1.5 transition-all duration-300 ${fabHover ? "-translate-y-0.5 gap-2.5 pr-5" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
+          style={{ boxShadow: fabHover ? "0 16px 40px rgba(37,99,235,.38), inset 0 1px 0 rgba(255,255,255,1)" : "0 12px 32px rgba(37,99,235,.28), inset 0 1px 0 rgba(255,255,255,.9)" }}>
+          <span aria-hidden className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-[24deg] bg-gradient-to-r from-transparent via-white to-transparent transition-transform duration-700 ease-out ${fabHover ? "translate-x-[320%]" : "-translate-x-[220%]"}`} />
+          <KavyaAvatar size={48} />
+          <span className={`overflow-hidden whitespace-nowrap text-[14px] font-semibold text-neutral-900 transition-all duration-300 ${fabHover ? "max-w-[160px] opacity-100" : "max-w-0 opacity-0"}`}>
             Chat with Kavya
           </span>
         </button>
