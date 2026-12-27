@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell, Services } from "@/components/StudioHome";
+import { PageShell, ServicesPage } from "@/components/StudioHome";
 
 export const metadata: Metadata = {
   title: "Services — YS Labs",
@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <main className="relative">
       <PageShell>
-        <Services />
+        <ServicesPage />
       </PageShell>
     </main>
   );

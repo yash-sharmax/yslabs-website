@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 import {
   ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check,
   Database, Globe, Layers, Mail, Menu, Plus, SendHorizonal,
-  Play, ShieldCheck, Smartphone, Sparkles, Trash2, Users, X, Zap,
+  ChevronDown, Clock3, GraduationCap, MapPin, MessageCircle, Phone,
+  Play, Rocket, ShieldCheck, Smartphone, Sparkles, Store, Trash2, Users, X, Zap,
 } from "lucide-react";
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL, PROCESS, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
 import YsLogo from "@/components/YsLogo";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -393,8 +394,21 @@ const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "c92d43c6-
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [org, setOrg] = useState("");
+  const [service, setService] = useState("");
+  const [budget, setBudget] = useState("");
+  const [timeline, setTimeline] = useState("");
+  const [preferred, setPreferred] = useState("Email");
   const [idea, setIdea] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  /* Services page se aaye to service pehle se chuna hua mile */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("service");
+    if (q && ALL_SERVICES.some((sv) => sv.title === q)) setService(q);
+  }, []);
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -405,9 +419,17 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: "New enquiry — YS Labs website",
+          subject: `New enquiry — YS Labs website${service ? ` (${service})` : ""}`,
           from_name: "YS Labs Website",
-          name, email, message: idea,
+          name,
+          email,
+          ...(phone.trim() ? { phone: phone.trim() } : {}),
+          ...(org.trim() ? { organisation: org.trim() } : {}),
+          ...(service ? { service } : {}),
+          ...(budget ? { budget } : {}),
+          ...(timeline ? { timeline } : {}),
+          preferred_contact: preferred,
+          message: idea,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -415,7 +437,8 @@ export function ContactForm() {
     } catch { setStatus("error"); }
   };
   const input = "w-full rounded-xl border border-black/15 bg-transparent px-4 py-3 text-[15px] outline-none transition placeholder:text-black/40 focus:border-[#8fce00] focus:ring-2 focus:ring-[#8fce00]/25";
-  const label = "mb-1.5 block text-[13px] font-semibold";
+  const label = "mb-1.5 flex items-center gap-2 text-[13px] font-semibold";
+  const optional = <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black/45">Optional</span>;
   return (
     <div className="studio-card rounded-[26px] border border-black/10 p-8 shadow-sm sm:p-10">
       <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
@@ -425,31 +448,95 @@ export function ContactForm() {
         Let&rsquo;s turn your idea into a product.
       </h2>
       <p className="mt-3 text-[15px] leading-relaxed text-black/60">
-        Tell us what you want to build. Your message comes straight to our email.
+        Tell us what you want to build. Your message comes straight to our email —
+        the optional fields just help us reply with a better plan.
       </p>
       {status === "success" ? (
-        <p className="mt-7 flex items-center gap-2 rounded-xl border border-black/10 px-5 py-4 text-[15px] font-semibold">
-          <Check size={18} style={{ color: LIME }} /> Message sent. We will reply on your email.
-        </p>
+        <div className="mt-7 rounded-2xl border border-black/10 px-6 py-8 text-center">
+          <span className="keep-dark-text mx-auto flex h-14 w-14 items-center justify-center rounded-full" style={{ background: LIME }}>
+            <Check size={26} strokeWidth={3} />
+          </span>
+          <p className="mt-4 text-[18px] font-extrabold">Message sent</p>
+          <p className="mt-1 text-[14px] text-black/60">Thank you{name ? `, ${name.split(" ")[0]}` : ""}. We will reply on your {preferred.toLowerCase()}.</p>
+          <button onClick={() => { setStatus("idle"); setIdea(""); }}
+            className="mt-5 rounded-full border border-black/20 px-5 py-2.5 text-[14px] font-bold transition hover:bg-black/5">
+            Send another message
+          </button>
+        </div>
       ) : (
         <form onSubmit={submit} className="mt-7 flex flex-col gap-4">
-          <div>
-            <label htmlFor="cf-name" className={label}>Your name</label>
-            <input id="cf-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" className={input} />
-          </div>
-          <div>
-            <label htmlFor="cf-email" className={label}>Your email</label>
-            <input id="cf-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="cf-name" className={label}>Your name</label>
+              <input id="cf-name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" className={input} />
+            </div>
+            <div>
+              <label htmlFor="cf-email" className={label}>Your email</label>
+              <input id="cf-email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
+            </div>
+            <div>
+              <label htmlFor="cf-phone" className={label}>Phone / WhatsApp {optional}</label>
+              <input id="cf-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." className={input} />
+            </div>
+            <div>
+              <label htmlFor="cf-org" className={label}>Business / school name {optional}</label>
+              <input id="cf-org" autoComplete="organization" value={org} onChange={(e) => setOrg(e.target.value)} placeholder="e.g. ABC School, Indore" className={input} />
+            </div>
+            <div>
+              <label htmlFor="cf-service" className={label}>What do you need? {optional}</label>
+              <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={input}>
+                <option value="">Not sure yet</option>
+                {ALL_SERVICES.map((sv) => <option key={sv.title} value={sv.title}>{sv.title}</option>)}
+                <option value="Something else">Something else</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="cf-budget" className={label}>Budget range {optional}</label>
+              <select id="cf-budget" value={budget} onChange={(e) => setBudget(e.target.value)} className={input}>
+                <option value="">Prefer not to say</option>
+                <option>Under ₹10,000</option>
+                <option>₹10,000 – ₹25,000</option>
+                <option>₹25,000 – ₹50,000</option>
+                <option>₹50,000+</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="cf-timeline" className={label}>When do you need it? {optional}</label>
+              <select id="cf-timeline" value={timeline} onChange={(e) => setTimeline(e.target.value)} className={input}>
+                <option value="">No fixed date</option>
+                <option>As soon as possible</option>
+                <option>Within a month</option>
+                <option>1–3 months</option>
+                <option>Just exploring</option>
+              </select>
+            </div>
+            <div>
+              <span className={label}>Reply on {optional}</span>
+              <div className="flex rounded-xl border border-black/15 p-1" role="radiogroup" aria-label="Preferred contact">
+                {["Email", "WhatsApp", "Call"].map((x) => (
+                  <button key={x} type="button" role="radio" aria-checked={preferred === x} onClick={() => setPreferred(x)}
+                    className="flex-1 rounded-lg py-2 text-[13px] font-bold transition"
+                    style={preferred === x ? { background: INK, color: "#fff" } : undefined}>
+                    {x}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           <div>
             <label htmlFor="cf-msg" className={label}>What do you want to build?</label>
-            <textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system..." rows={4} className={input} />
+            <textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system — tell us in a few lines..." rows={4} className={input} />
           </div>
           <button type="submit" disabled={status === "sending"}
-            className="keep-dark-text flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold disabled:opacity-60" style={{ background: LIME }}>
+            className="keep-dark-text flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-105 disabled:opacity-60" style={{ background: LIME }}>
             {status === "sending" ? "Sending..." : "Send Message"} <ArrowRight size={17} />
           </button>
-          {status === "error" && <p className="text-[14px] text-red-600">Could not send. Please email us at {EMAIL}</p>}
+          {status === "error" && (
+            <p className="text-[14px] text-red-600">
+              Could not send. Please email us at <a className="font-bold underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+          )}
+          <p className="text-center text-[12px] text-black/45">Your details go only to our email. No spam, no sharing.</p>
         </form>
       )}
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-black/60">
@@ -515,6 +602,281 @@ export function Insights({ preview = false }: { preview?: boolean }) {
     </section>
   );
 }
+
+/* ---------- Har tab ka proper page (yslabsglobal jaisa structure, apni theme) ---------- */
+function PageHero({ eyebrow, title, desc }: { eyebrow: string; title: React.ReactNode; desc: string }) {
+  return (
+    <section className="relative overflow-hidden">
+      <div className="studio-glow pointer-events-none absolute -right-40 -top-24 hidden h-[480px] w-[480px] rounded-full sm:block" />
+      <div className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-12 lg:px-10 lg:pt-16">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-black/50">
+          <a href="/" className="transition hover:text-black">Home</a>
+          <span aria-hidden>/</span>
+          <span className="font-bold text-black/80">{eyebrow}</span>
+        </nav>
+        <p className="mt-8 flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+          <span className="h-px w-5" style={{ background: LIME }} /> {eyebrow.toUpperCase()}
+        </p>
+        <h1 className="mt-4 max-w-[820px] text-[clamp(34px,6vw,58px)] font-extrabold leading-[1.04] tracking-[-0.03em]">{title}</h1>
+        <p className="mt-5 max-w-[640px] text-[16px] leading-relaxed text-black/65">{desc}</p>
+      </div>
+    </section>
+  );
+}
+
+const SERVICE_INCLUDES: Record<string, string[]> = {
+  "Website Development": ["Mobile-friendly, fast-loading pages", "Contact form straight to your email", "Google-ready SEO basics", "Easy updates after launch"],
+  "ERP Systems": ["Records, billing and reports in one place", "Roles for owner, manager and staff", "Excel export for your accountant", "Works on phone and computer"],
+  "CRM": ["Every lead and customer in one list", "Follow-up reminders", "WhatsApp enquiry capture", "Simple reports you can actually read"],
+  "Custom Web Applications": ["Built around your exact workflow", "Attendance, fees, stock — your format", "PIN / login protection", "Training for your team"],
+  "AI Chatbots & WhatsApp Automation": ["Answers customers 24×7 on WhatsApp", "Captures name, number and requirement", "Hands over to you for price and deals", "Also works as a chat on your website"],
+  "Software Development": ["From idea to launch, one team", "Setup on your own accounts", "Training and handover", "Ongoing support on WhatsApp"],
+};
+
+export function ServicesPage() {
+  const audiences = [
+    { icon: GraduationCap, title: "Schools & institutes", desc: "Websites, fee and attendance systems, and enquiry handling for schools and coaching institutes." },
+    { icon: Store, title: "Local businesses", desc: "Websites, billing, staff and customer systems for shops, clinics, agencies and service businesses." },
+    { icon: Rocket, title: "Startups & creators", desc: "MVPs and tools built fast — the smallest useful version first, then improved with real users." },
+  ];
+  const faqs = [
+    ["How much does it cost?", "It depends on what you need. Tell us on the contact form or WhatsApp — the first consultation is free, and we quote before any work starts. No hidden charges."],
+    ["How long does it take?", "We build the smallest useful version first, so you start using it early, then we improve it with you step by step."],
+    ["I already have a website / system. Can you improve it?", "Yes. We can look at what you have, fix what is slow or broken, and add what is missing — you do not always need to start from zero."],
+    ["What support do I get after launch?", "Setup and training are included. After that, you talk directly to the person who built it on WhatsApp — not a sales desk."],
+  ];
+  return (
+    <>
+      <PageHero eyebrow="Services"
+        title={<>End-to-end technology, built around how you work.</>}
+        desc="From websites and ERP/CRM systems to AI WhatsApp automation — one team across the technology your business or school depends on." />
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+        <div className="flex flex-wrap gap-2">
+          {ALL_SERVICES.map((sv) => (
+            <a key={sv.title} href={`#service-${sv.index}`}
+              className="rounded-full border border-black/15 px-4 py-2 text-[13px] font-semibold transition hover:border-black/40">
+              {sv.title}
+            </a>
+          ))}
+        </div>
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {ALL_SERVICES.map((sv) => (
+            <article key={sv.title} id={`service-${sv.index}`}
+              className="studio-card group scroll-mt-28 rounded-[24px] border border-black/10 p-7 transition hover:-translate-y-1 hover:shadow-xl sm:p-8">
+              <div className="flex items-start justify-between">
+                <span className="studio-soft flex h-13 w-13 items-center justify-center rounded-2xl p-3"><sv.icon size={24} /></span>
+                <span className="text-[13px] font-extrabold tracking-[0.18em] text-black/35">{sv.index}</span>
+              </div>
+              <h2 className="mt-5 text-[22px] font-extrabold tracking-tight">{sv.title}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-black/65">{sv.desc}</p>
+              <ul className="mt-5 space-y-2">
+                {(SERVICE_INCLUDES[sv.title] ?? []).map((x) => (
+                  <li key={x} className="flex items-start gap-2 text-[14px] text-black/75">
+                    <Check size={16} className="mt-0.5 shrink-0" style={{ color: LIME }} />{x}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {sv.tags.map((t) => <span key={t} className="rounded-full border border-black/15 px-2.5 py-1 text-[11px] font-medium">{t}</span>)}
+                </div>
+                <a href={`/contact?service=${encodeURIComponent(sv.title)}`}
+                  className="flex items-center gap-1.5 text-[14px] font-bold transition hover:gap-2.5">
+                  Start with this <ArrowRight size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="text-white" style={{ background: INK }}>
+        <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
+          <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-white/50">
+            <span className="h-px w-5" style={{ background: LIME }} /> HOW IT WORKS
+          </p>
+          <h2 className="mt-4 max-w-[640px] text-[36px] font-extrabold leading-tight tracking-[-0.02em]">
+            One process, in four simple stages.
+          </h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {PROCESS.map((st) => (
+              <div key={st.index} className="rounded-[22px] border border-white/10 bg-white/5 p-6">
+                <p className="text-[28px] font-extrabold" style={{ color: LIME }}>{st.index}</p>
+                <h3 className="mt-3 text-[17px] font-extrabold">{st.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/65">{st.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
+        <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+          <span className="h-px w-5" style={{ background: LIME }} /> WHO WE BUILD FOR
+        </p>
+        <h2 className="mt-4 text-[36px] font-extrabold tracking-[-0.02em]">Shaped around your kind of work.</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {audiences.map((a) => (
+            <div key={a.title} className="studio-card rounded-[22px] border border-black/10 p-7">
+              <span className="keep-dark-text flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: LIME }}><a.icon size={22} /></span>
+              <h3 className="mt-4 text-[18px] font-extrabold">{a.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed text-black/65">{a.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid gap-10 lg:grid-cols-[320px_1fr]">
+          <div>
+            <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+              <span className="h-px w-5" style={{ background: LIME }} /> FAQ
+            </p>
+            <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">Questions, answered.</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-black/60">
+              Something else on your mind? Ask Kavya on WhatsApp or send the contact form.
+            </p>
+          </div>
+          <div className="divide-y divide-black/10 border-y border-black/10">
+            {faqs.map(([q, a]) => (
+              <details key={q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-extrabold [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <ChevronDown size={19} className="shrink-0 transition group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-black/65">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+const WORK_DETAIL: Record<string, string> = {
+  "Staff Manager — Attendance & Salary": "Daily and monthly pay for staff, with PIN lock and Excel export — built for a real business workflow and live today.",
+  "MathMitra — Formula Library": "Every first-year engineering maths formula in one free app, with an AI Tutor for students.",
+  "YS Store — Every App, One Place": "Browse and install all YS Labs apps from one store page.",
+  "Life Game — Habit Game": "Turn everyday habits into a game — XP, streaks and levels that keep you going.",
+};
+
+export function WorkPage() {
+  return (
+    <>
+      <PageHero eyebrow="Work"
+        title={<>Live products, real impact.</>}
+        desc="Everything below is built by YS Labs and live right now — open any of them and try it yourself. This is the same care we bring to client work." />
+      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
+        <div className="grid gap-6 lg:grid-cols-2">
+          {WORK_CARDS.map((w) => (
+            <article key={w.name} className="group overflow-hidden rounded-[24px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
+              <div className="h-[260px] overflow-hidden"><WorkVisual kind={w.visual} /></div>
+              <div className="p-7">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide" style={{ background: LIME }}>{w.metric}</span>
+                  <span className="text-[12px] font-semibold text-black/50">{w.metricLabel}</span>
+                  <span className="ml-auto text-[12px] font-semibold text-black/50">{w.cat}</span>
+                </div>
+                <h2 className="mt-4 text-[22px] font-extrabold tracking-tight">{w.name}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-black/65">{WORK_DETAIL[w.name]}</p>
+                <a href={w.href} className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white transition hover:gap-3" style={{ background: INK }}>
+                  Open live product <ArrowUpRight size={16} />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="studio-card mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[24px] border border-black/10 p-8 sm:p-10">
+          <div className="max-w-[560px]">
+            <h2 className="text-[26px] font-extrabold tracking-tight">Want something like this for your business?</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-black/65">
+              A website, an app, or an AI assistant on your WhatsApp number — tell us what you are building toward.
+            </p>
+          </div>
+          <a href="/contact" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-105" style={{ background: LIME }}>
+            Start a Project <ArrowRight size={17} />
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function InsightsPage() {
+  return (
+    <>
+      <PageHero eyebrow="Insights"
+        title={<>Insights</>}
+        desc="Articles and updates from YS Labs will be published here." />
+      <section className="mx-auto max-w-[1440px] px-5 pb-20 lg:px-10">
+        <div className="studio-card rounded-[24px] border border-dashed border-black/20 px-8 py-16 text-center">
+          <span className="studio-soft mx-auto flex h-14 w-14 items-center justify-center rounded-full"><Sparkles size={24} /></span>
+          <p className="mt-5 text-[22px] font-extrabold tracking-tight">Coming soon</p>
+          <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed text-black/60">
+            We are working on our first articles. Until then, see what we build
+            on the Work page, or talk to Kavya.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="/work" className="flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
+              See our work <ArrowRight size={16} />
+            </a>
+            <a href="/contact" className="flex items-center gap-2 rounded-full border border-black/20 px-5 py-3 text-[14px] font-bold">
+              Contact us
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ContactPage() {
+  const cards = [
+    { icon: Mail, title: "Email us", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
+    { icon: Phone, title: "Call us", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh, India" },
+    { icon: MessageCircle, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
+    { icon: MapPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
+  ];
+  return (
+    <>
+      <PageHero eyebrow="Contact"
+        title={<>Tell us what you&rsquo;re building toward.</>}
+        desc="Book a free consultation. We start by understanding how your work runs, then design the technology that moves it forward." />
+      <section className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-16 [&>*]:min-w-0 lg:grid-cols-[1.25fr_1fr] lg:px-10">
+        <ContactForm />
+        <div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {cards.map((c) => {
+              const inner = (
+                <>
+                  <span className="keep-dark-text flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: LIME }}><c.icon size={20} /></span>
+                  <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.12em] text-black/50">{c.title}</p>
+                  <p className="mt-1 break-words text-[16px] font-extrabold">{c.line}</p>
+                  <p className="mt-1 text-[13px] text-black/55">{c.note}</p>
+                </>
+              );
+              const cls = "studio-card block rounded-[20px] border border-black/10 p-6 transition hover:-translate-y-0.5 hover:shadow-lg";
+              return c.href
+                ? <a key={c.title} href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={cls}>{inner}</a>
+                : <div key={c.title} className={cls}>{inner}</div>;
+            })}
+          </div>
+          <div className="mt-4 flex items-start gap-3 rounded-[20px] border border-black/10 p-6">
+            <Clock3 size={20} className="mt-0.5 shrink-0" style={{ color: LIME }} />
+            <p className="text-[14px] leading-relaxed text-black/65">
+              <b className="text-black/85">What happens next?</b> We read your message,
+              reply on your preferred contact, and suggest the smallest useful
+              first step — with a clear quote before any work starts.
+            </p>
+          </div>
+          <div className="mt-10">
+            <Why />
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
 
 export function Footer() {
   const col = "text-[13px] font-bold uppercase tracking-[0.14em] text-white/45";

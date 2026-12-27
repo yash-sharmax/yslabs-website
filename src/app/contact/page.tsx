@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactForm, PageShell, Why } from "@/components/StudioHome";
+import { ContactPage, PageShell } from "@/components/StudioHome";
 
 export const metadata: Metadata = {
   title: "Contact — YS Labs",
@@ -17,10 +17,7 @@ export default function Page() {
   return (
     <main className="relative">
       <PageShell>
-        <section className="mx-auto grid max-w-[1440px] gap-12 px-5 py-16 [&>*]:min-w-0 lg:grid-cols-2 lg:px-10">
-          <ContactForm />
-          <Why />
-        </section>
+        <ContactPage />
       </PageShell>
     </main>
   );
