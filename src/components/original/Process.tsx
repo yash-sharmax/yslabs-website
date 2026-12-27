@@ -24,10 +24,10 @@ export default function Process() {
         {PROCESS.map((p, i) => (
           <motion.div
             key={p.index}
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="group bg-ink p-7 transition-colors duration-300 hover:bg-panel"
           >
             <div className="text-outline py-1 font-display text-5xl font-extrabold leading-none tracking-[0.04em] transition-all duration-300 group-hover:text-lime group-hover:[text-shadow:none]">

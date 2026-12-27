@@ -31,10 +31,10 @@ export default function Services() {
         {SERVICES.map((s, i) => (
           <motion.article
             key={s.title}
-            initial={{ opacity: 0, y: 32 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -6 }}
             className="orig-svc-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-7"
           >

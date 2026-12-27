@@ -1,17 +1,11 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const variants: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (delay: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
+/* Reveal with a safety fallback: content must never stay invisible
+   (direct anchor load, fast scroll, IO quirks). If the element is
+   in/near the viewport on mount or after a short wait, show it. */
 export function Reveal({
   children,
   delay = 0,
@@ -21,14 +15,40 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 1.15 && r.bottom > -80) setShow(true);
+    };
+    check();
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setShow(true)),
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" },
+    );
+    io.observe(el);
+    const t1 = setTimeout(check, 350);
+    const t2 = setTimeout(check, 1200);
+    window.addEventListener("scroll", check, { passive: true });
+    return () => {
+      io.disconnect();
+      clearTimeout(t1);
+      clearTimeout(t2);
+      window.removeEventListener("scroll", check);
+    };
+  }, []);
+
   return (
     <motion.div
+      ref={ref}
       className={className}
-      variants={variants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
-      custom={delay}
+      initial={{ opacity: 0, y: 18 }}
+      animate={show ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

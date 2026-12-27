@@ -519,3 +519,96 @@ html[data-theme="light"] .theme-original .orig-form-card { background:#ffffff; c
 html[data-theme="light"] .theme-original .orig-svc-card:hover h3,
 html[data-theme="light"] .theme-original .orig-svc-card:hover p { color:#0b0c0a; }
 html[data-theme="light"] body:has(.theme-original) { background:#f5f3ea; }
+
+/* ---- Mode test fixes 27 Dec: dark invisible text, smoothness ---- */
+html { scroll-padding-top: 96px; }
+/* Grain: fixed -50% inset = 4x viewport repaint on scroll. Keep it
+   viewport-sized and composited so backup scroll stays smooth. */
+.grain::after { inset: 0; transform: translateZ(0); }
+.animate-marquee, .animate-marquee-rev { will-change: transform; }
+.theme-original section { contain: layout style; }
+
+html[data-theme="dark"] .theme-studio .text-black\/35 { color: rgba(242,245,233,.4); }
+html[data-theme="dark"] .theme-studio .text-black\/75 { color: rgba(242,245,233,.78); }
+html[data-theme="dark"] .theme-studio .text-black\/80 { color: rgba(242,245,233,.85); }
+html[data-theme="dark"] .theme-studio .text-black\/85 { color: rgba(242,245,233,.9); }
+html[data-theme="dark"] .theme-studio .placeholder\:text-black\/40::placeholder { color: rgba(242,245,233,.42); }
+html[data-theme="dark"] .theme-studio textarea,
+html[data-theme="dark"] .theme-studio select {
+  background-color: transparent; color: #f2f5e9;
+}
+html[data-theme="dark"] .theme-studio select option { color: #0b0c0a; }
+html[data-theme="dark"] .theme-studio textarea::placeholder { color: rgba(242,245,233,.42); }
+html[data-theme="dark"] .theme-studio .border-black\/40 { border-color: rgba(242,245,233,.4); }
+html[data-theme="dark"] .theme-studio .hover\:border-black\/40:hover { border-color: rgba(242,245,233,.45); }
+/* Service icon sits on pale lime tile: glyph must stay dark in dark mode */
+.svc-card .svc-icon { color: #0b0c0a; }
+/* Ink buttons disappear on dark background: flip to paper */
+html[data-theme="dark"] .theme-studio a.rounded-full.text-white {
+  background: #f2f5e9 !important; color: #0b0c0a !important;
+}
+html[data-theme="dark"] .theme-studio footer a.rounded-full.text-white,
+html[data-theme="dark"] .theme-studio section[style] a.rounded-full.text-white {
+  background: #8fce00 !important; color: #0b0c0a !important;
+}
+/* Focus visibility both modes (UX) */
+.theme-studio a:focus-visible, .theme-studio button:focus-visible,
+.theme-original a:focus-visible, .theme-original button:focus-visible {
+  outline: 2px solid #8fce00; outline-offset: 3px; border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-marquee-rev { animation: none; }
+}
+.theme-original section[id], .theme-studio section[id] { scroll-margin-top: 84px; }
+html[data-theme="dark"] .theme-studio a[href*="wa.me"].rounded-full.text-white,
+html[data-theme="dark"] .theme-original a[href*="wa.me"].rounded-full.text-white {
+  background: #25d366 !important; color: #ffffff !important;
+}
+
+/* ---- Audit fixes 27 Dec (both UI, dark+light) ---- */
+/* Breadcrumb + contact heading: readable in dark, not black/dim */
+html[data-theme="dark"] .theme-studio .breadcrumb { color: rgba(242,245,233,.72); }
+html[data-theme="dark"] .theme-studio .breadcrumb a:hover { color:#fff; }
+html[data-theme="dark"] .theme-studio .breadcrumb span:last-child { color:#a6e813; }
+.theme-studio .breadcrumb span:last-child { color:#4c7f00; }
+/* Main dark services: hover green par saara text dark, tags/arrow included */
+.svc-card:hover h3, .svc-card:hover p { color:#0b0c0a !important; }
+.svc-card:hover span { border-color: rgba(11,12,10,.35); }
+html[data-theme="dark"] .theme-studio .svc-card { color:#f2f5e9; border-color: rgba(242,245,233,.14); }
+html[data-theme="dark"] .theme-studio .svc-card .svc-icon { background:#dff0ae; color:#0b0c0a; }
+/* Backup dark form white-on-white: inner studio-card dark, text light */
+html[data-theme="dark"] .theme-original .studio-card { background:#14160f !important; color:#f4f1ea; }
+html[data-theme="light"] .theme-original .studio-card { background:#ffffff !important; color:#101208; }
+.theme-original .studio-card .text-black\/60, .theme-original .studio-card .text-black\/65 { color: inherit; opacity:.72; }
+html[data-theme="dark"] .theme-original .studio-card input,
+html[data-theme="dark"] .theme-original .studio-card select,
+html[data-theme="dark"] .theme-original .studio-card textarea {
+  background: rgba(244,241,234,.06); color:#f4f1ea; border-color: rgba(244,241,234,.25); }
+html[data-theme="dark"] .theme-original .studio-card ::placeholder { color: rgba(244,241,234,.45); }
+html[data-theme="dark"] .theme-original .studio-card .bg-black\/5 { background: rgba(244,241,234,.12); }
+html[data-theme="dark"] .theme-original .studio-card .text-black\/45 { color: rgba(244,241,234,.6); }
+html[data-theme="dark"] .theme-original .orig-form-card { background:#101208; }
+/* Kavya panel dark mode: iMessage dark, not white slab */
+html[data-theme="dark"] .kavya-panel { background:#000 !important; border-color:#26262b !important; color:#f5f5f7; }
+html[data-theme="dark"] .kavya-panel .bg-white,
+html[data-theme="dark"] .kavya-panel .bg-white\/80,
+html[data-theme="dark"] .kavya-panel .bg-white\/85 { background: rgba(18,18,20,.92) !important; }
+html[data-theme="dark"] .kavya-panel .text-neutral-900 { color:#f5f5f7 !important; }
+html[data-theme="dark"] .kavya-panel .text-neutral-400,
+html[data-theme="dark"] .kavya-panel .text-neutral-500 { color:#98989f !important; }
+html[data-theme="dark"] .kavya-panel .bg-\[\#e9e9eb\] { background:#26262b !important; color:#f5f5f7; }
+html[data-theme="dark"] .kavya-panel .border-neutral-200,
+html[data-theme="dark"] .kavya-panel .border-neutral-200\/80,
+html[data-theme="dark"] .kavya-panel .border-neutral-100 { border-color:#26262b !important; }
+html[data-theme="dark"] .kavya-panel input { background:#1c1c1e !important; border-color:#38383e !important; color:#f5f5f7 !important; }
+html[data-theme="dark"] .kavya-panel input::placeholder { color:#98989f !important; }
+/* Floating WhatsApp always green (dark flip rule se bacha ke), dono UI */
+a[href*="wa.me"].rounded-full { background:#25d366 !important; color:#fff !important; }
+/* Footer wordmark crop fix backup + main */
+.theme-original footer, .theme-studio footer { overflow-x: clip; }
+/* Backup very smooth: composited marquee/reveal, no heavy blur repaint */
+.theme-original header { will-change: auto; }
+.theme-original .animate-marquee, .theme-original .animate-marquee-rev { transform: translateZ(0); backface-visibility:hidden; }
+.theme-original img { transform: translateZ(0); }
+@media (max-width: 768px){ .grain::after{ opacity:.025; } }

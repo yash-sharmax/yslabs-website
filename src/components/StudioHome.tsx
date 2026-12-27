@@ -85,7 +85,7 @@ function DashboardMock() {
             <div className="text-[15px] font-bold text-white">Attendance Overview</div>
             <div className="text-[11px] text-white/50">Daily &amp; monthly pay, in one place</div>
           </div>
-          <span className="rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: LIME }}>LIVE</span>
+          <span className="rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: LIME, color: INK, boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>● LIVE</span>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2.5">
           {[["Present today", "—"], ["Payroll", "Excel export"], ["PIN lock", "On"]].map(([a, b]) => (
@@ -151,7 +151,7 @@ function Hero() {
           </div>
           <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex -space-x-2.5">
+              <div className="flex -space-x-1.5">
                 {["SM", "MM", "LG"].map((x, i) => (
                   <span key={x} className="flex h-10 w-10 items-center justify-center rounded-full border-2 text-[11px] font-extrabold"
                     style={{ borderColor: "var(--studio-bg)", background: i % 2 ? INK : LIME, color: i % 2 ? LIME : INK }}>{x}</span>
@@ -170,7 +170,7 @@ function Hero() {
         </div>
 
         <div className="relative mx-auto min-h-[400px] w-full max-w-[640px] min-w-0 sm:min-h-[480px] xl:max-w-none lg:min-h-[540px]">
-          <div className="absolute inset-x-0 top-10 bottom-10 overflow-hidden rounded-[28px] shadow-2xl sm:left-14">
+          <div className="absolute inset-x-0 top-16 bottom-10 overflow-hidden rounded-[28px] shadow-2xl sm:left-28">
             <DashboardMock />
           </div>
           <div className="absolute left-0 top-0 w-[min(210px,52vw)] rounded-2xl bg-white p-4 shadow-xl">
@@ -298,7 +298,7 @@ function WorkVisual({ card }: { card: WorkCard }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={card.img} alt={`${card.name} screenshot`} loading="lazy"
         className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
-      <span className="absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide" style={{ background: LIME }}>LIVE</span>
+      <span className="absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide" style={{ background: LIME, color: INK, boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>● LIVE</span>
     </div>
   );
 }
@@ -581,7 +581,7 @@ function PageHero({ eyebrow, title, desc }: { eyebrow: string; title: React.Reac
     <section className="relative overflow-hidden">
       <div className="studio-glow pointer-events-none absolute -right-40 -top-24 hidden h-[480px] w-[480px] rounded-full sm:block" />
       <div className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-12 lg:px-10 lg:pt-16">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-medium text-black/50">
+        <nav aria-label="Breadcrumb" className="breadcrumb flex items-center gap-2 text-[13px] font-medium text-black/60">
           <a href="/" className="transition hover:text-black">Home</a>
           <span aria-hidden>/</span>
           <span className="font-bold text-black/80">{eyebrow}</span>
@@ -933,11 +933,11 @@ export function Footer() {
       {/* Giant wordmark, merged into the footer */}
       <div aria-hidden className="relative select-none px-2">
         <p
-          className="bg-clip-text text-center font-extrabold leading-[0.82] tracking-[-0.04em] text-transparent"
+          className="bg-clip-text pb-3 text-center font-extrabold leading-[0.95] tracking-[-0.04em] text-transparent"
           style={{
             fontSize: "clamp(72px, 15.5vw, 230px)",
-            backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.32) 0%, ${LIME}88 55%, rgba(11,12,10,0) 98%)`,
-            marginBottom: "-0.10em",
+            backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.32) 0%, ${LIME}88 55%, rgba(143,206,0,0.35) 98%)`,
+            marginBottom: "0",
           }}
         >
           YS LABS
@@ -1132,7 +1132,7 @@ export function WhatsAppFloat() {
       {/* Kavya panel — desktop par layout ka apna hissa (divider ke saath), mobile par full-screen.
           Chat UI iPhone/iMessage style: safed, frosted header, neele bubbles — lime theme nahi */}
       <aside aria-label="Chat with Kavya" aria-hidden={!open}
-        className={`fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[min(400px,100vw)] sm:border-l sm:border-neutral-200 ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
+        className={`kavya-panel fixed inset-0 z-[60] flex flex-col bg-white transition-transform duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:inset-y-0 sm:left-auto sm:right-0 sm:w-[min(400px,100vw)] sm:border-l sm:border-neutral-200 ${open ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
         style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif", boxShadow: "-16px 0 40px rgba(15,23,42,.07)" }}>
         {/* iMessage-style frosted header */}
         <div className="relative border-b border-neutral-200/80 bg-white/80 px-3 pb-2.5 pt-3 backdrop-blur-xl">
@@ -1227,7 +1227,7 @@ export function WhatsAppFloat() {
       </aside>
 
       {/* Floating buttons — panel khulne par divider ke left shift ho jate hain */}
-      <div className={`fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 transition-all duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:bottom-6 sm:right-6 ${open ? "max-md:hidden md:right-[380px] lg:right-[420px]" : ""}`}>
+      <div className={`fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5 transition-all duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:bottom-6 sm:right-6 ${open ? "max-md:hidden md:right-[380px] lg:right-[420px]" : ""}`}>
         {/* Kavya — animated hovering robot button, hover par wave + naam */}
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
           onMouseEnter={() => setFabHover(true)} onMouseLeave={() => setFabHover(false)}
@@ -1235,7 +1235,7 @@ export function WhatsAppFloat() {
           <span className={`overflow-hidden whitespace-nowrap rounded-full bg-white text-[14px] font-semibold text-neutral-900 shadow-lg ring-1 ring-black/5 transition-all duration-300 ${fabHover ? "max-w-[170px] px-4 py-2 opacity-100" : "max-w-0 px-0 py-2 opacity-0"}`}>
             Chat with Kavya
           </span>
-          <KavyaAvatar size={72} excited={fabHover} />
+          <KavyaAvatar size={60} excited={fabHover} />
         </button>
         {/* WhatsApp — alag button, seedha WhatsApp bot par redirect */}
         <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`}

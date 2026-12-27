@@ -32,10 +32,10 @@ export default function Work() {
             <motion.a
               key={w.name}
               href={w.href}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.5, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -6 }}
               className="group relative overflow-hidden rounded-2xl border border-line bg-panel transition-all duration-300 hover:-translate-y-1 hover:border-lime/60 hover:shadow-[0_24px_44px_-20px_rgba(116,173,0,0.45)]"
             >
