@@ -138,8 +138,8 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: #f6f6f0;
+  color: #0b0c0a;
   overflow-x: hidden;
 }
 

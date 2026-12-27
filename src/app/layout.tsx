@@ -20,7 +20,7 @@ const fraunces = Fraunces({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -147,7 +147,7 @@ export default function RootLayout({
       lang="en"
       className={`${bricolage.variable} ${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-[#d4ff3f] font-sans text-[#0a0a0b] antialiased">
+      <body className="min-h-screen bg-[#f6f6f0] font-sans text-[#0a0a0b] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
