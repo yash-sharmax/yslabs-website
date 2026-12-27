@@ -42,6 +42,31 @@ function Insights() {
   );
 }
 
+export function OriginalShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="theme-original grain min-h-screen bg-ink text-paper">
+      <Nav />
+      <div className="pt-16 sm:pt-[72px]">{children}</div>
+      <WhatsAppFloat />
+    </div>
+  );
+}
+
+/* Backup tabs = main site functionality: har tab ka apna page,
+   backup UI ke hi sections ke saath. */
+export function OriginalServicesPage() {
+  return (<><Services /><Process /><Contact /></>);
+}
+export function OriginalWorkPage() {
+  return (<><Work /><About /><Contact /></>);
+}
+export function OriginalInsightsPage() {
+  return (<><Insights /><Contact /></>);
+}
+export function OriginalContactPage() {
+  return <Contact />;
+}
+
 export default function OriginalHome() {
   return (
     <div className="theme-original grain min-h-screen bg-ink text-paper">

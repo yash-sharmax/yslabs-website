@@ -31,7 +31,7 @@ return(<>
 <div className="border-b border-line"><div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between">
 <p className="font-display text-3xl font-extrabold leading-tight tracking-tight text-paper sm:text-4xl">Tell us what you&apos;re <em className="font-serif font-semibold italic text-lime">building toward.</em></p>
 <div className="flex flex-wrap gap-3">
-<a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04]">Start a Project<ArrowUpRight className="size-4"/></a>
+<a href="/contact" className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.15em] text-ink transition-transform duration-300 hover:scale-[1.04]">Start a Project<ArrowUpRight className="size-4"/></a>
 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors hover:border-lime hover:text-lime">Chat with Kavya</a>
 </div></div></div>
 <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8">
@@ -42,7 +42,7 @@ return(<>
 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mute">© 2026 YS Labs. All rights reserved. | Indore, India</p></div>
 <nav aria-label="Explore"><p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-mute">Explore</p>
 <div className="mt-4 grid gap-2.5 text-sm text-paper/80">
-<a href="#services" className="hover:text-lime">Services</a><a href="#work" className="hover:text-lime">Our work</a><a href="#process" className="hover:text-lime">Process</a><a href="#about" className="hover:text-lime">About</a><a href="#insights" className="hover:text-lime">Insights</a><a href="#contact" className="hover:text-lime">Contact</a></div></nav>
+<a href="/" className="hover:text-lime">Home</a><a href="/services" className="hover:text-lime">Services</a><a href="/work" className="hover:text-lime">Work</a><a href="/insights" className="hover:text-lime">Insights</a><a href="/contact" className="hover:text-lime">Contact</a></div></nav>
 <nav aria-label="Live products"><p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-mute">Live Products</p>
 <div className="mt-4 grid gap-2.5 text-sm text-paper/80">
 <a href="/staffmanager/" className="hover:text-lime">Staff Manager</a><a href="/MathMitra" className="hover:text-lime">MathMitra</a><a href="/lifegame" className="hover:text-lime">Life Game</a></div></nav>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageShell, InsightsPage } from "@/components/StudioHome";
+import { OriginalShell, OriginalInsightsPage } from "@/components/OriginalHome";
 
 export const metadata: Metadata = {
   title: "Insights — YS Labs",
@@ -14,11 +15,10 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
+  const backup = process.env.NEXT_PUBLIC_UI_VARIANT === "backup";
   return (
     <main className="relative">
-      <PageShell>
-        <InsightsPage />
-      </PageShell>
+      {backup ? (<OriginalShell><OriginalInsightsPage /></OriginalShell>) : (<PageShell><InsightsPage /></PageShell>)}
     </main>
   );
 }

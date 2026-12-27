@@ -158,9 +158,12 @@ body {
   background: #2a2a2e;
   border-radius: 8px;
 }
+@media (hover: hover) and (pointer: fine) {
 ::-webkit-scrollbar-thumb:hover {
   background: #3a3a3e;
 }
+}
+
 
 /* Film grain overlay */
 .grain::after {
@@ -250,25 +253,43 @@ img, video, svg { max-width: 100%; }
   transform: translateY(101%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+@media (hover: hover) and (pointer: fine) {
 .svc-card:hover {
   transform: translateY(-6px);
   box-shadow: 0 24px 44px -18px rgba(116, 173, 0, 0.55);
   border-color: rgba(116, 173, 0, 0.5);
 }
+}
+
+@media (hover: hover) and (pointer: fine) {
 .svc-card:hover::before { transform: translateY(0); }
+}
+
 .svc-card .svc-icon {
   background: #dff0ae;
   transition: background 0.35s ease, transform 0.35s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .svc-card:hover .svc-icon {
   background: rgba(255, 255, 255, 0.55);
   transform: scale(1.08) rotate(-4deg);
 }
+}
+
 .svc-card p, .svc-card h3 { transition: color 0.35s ease; }
+@media (hover: hover) and (pointer: fine) {
 .svc-card:hover p { color: rgba(11, 12, 10, 0.72); }
+}
+
 html[data-theme="dark"] .theme-studio .svc-card { background: #151810; }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .svc-card:hover { color: #0b0c0a; }
+}
+
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .svc-card:hover p { color: rgba(11, 12, 10, 0.72); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .svc-card, .svc-card::before, .svc-card .svc-icon { transition: none; }
 }
@@ -309,15 +330,24 @@ html[data-theme="dark"] .theme-studio .text-black\/55 { color: rgba(242, 245, 23
 html[data-theme="dark"] .theme-studio .text-black\/60 { color: rgba(242, 245, 233, 0.6); }
 html[data-theme="dark"] .theme-studio .text-black\/65 { color: rgba(242, 245, 233, 0.65); }
 html[data-theme="dark"] .theme-studio .text-black\/70 { color: rgba(242, 245, 233, 0.7); }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .hover\:text-black:hover { color: #f2f5e9; }
+}
+
 html[data-theme="dark"] .theme-studio .border-black\/10 { border-color: rgba(242, 245, 233, 0.12); }
 html[data-theme="dark"] .theme-studio .border-black\/15 { border-color: rgba(242, 245, 233, 0.16); }
 html[data-theme="dark"] .theme-studio .border-black\/20 { border-color: rgba(242, 245, 233, 0.2); }
 html[data-theme="dark"] .theme-studio .border-black\/30 { border-color: rgba(242, 245, 233, 0.3); }
 html[data-theme="dark"] .theme-studio .bg-black\/5 { background-color: rgba(242, 245, 233, 0.07); }
 html[data-theme="dark"] .theme-studio .bg-black\/15 { background-color: rgba(242, 245, 233, 0.15); }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .hover\:bg-black\/5:hover { background-color: rgba(242, 245, 233, 0.08); }
+}
+
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .hover\:bg-black:hover { background-color: #8fce00; color: #0b0c0a; }
+}
+
 html[data-theme="dark"] .theme-studio input {
   background-color: transparent;
   color: #f2f5e9;
@@ -420,11 +450,23 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
 .orig-svc-card::before { content:""; position:absolute; inset:0; z-index:-1;
   background: linear-gradient(165deg,#a5e635,#8fce00 55%,#74ad00);
   transform: translateY(101%); transition: transform .45s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) and (pointer: fine) {
 .orig-svc-card:hover { transform: translateY(-6px); border-color: rgba(116,173,0,.55);
   box-shadow: 0 24px 44px -18px rgba(116,173,0,.5); }
+}
+
+@media (hover: hover) and (pointer: fine) {
 .orig-svc-card:hover::before { transform: translateY(0); }
-.orig-svc-card:hover h3, .orig-svc-card:hover p { color:#0b0c0a; }
-.orig-svc-card:hover .text-mute, .orig-svc-card:hover .font-mono { color: rgba(11,12,10,.72); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+.orig-svc-card:hover h3,.orig-svc-card:hover p { color:#0b0c0a; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+.orig-svc-card:hover .text-mute,.orig-svc-card:hover .font-mono { color: rgba(11,12,10,.72); }
+}
+
 .orig-svc-card h3, .orig-svc-card p { transition: color .35s ease; }
 @media (prefers-reduced-motion: reduce){ .orig-svc-card,.orig-svc-card::before{transition:none} }
 /* Contact form inside original theme: dark mode inputs readable */
@@ -460,10 +502,15 @@ html[data-theme="light"] .theme-original .rounded-2xl {
     0 1px 2px rgb(16 18 8 / 0.05),
     0 16px 36px -20px rgb(16 18 8 / 0.22);
 }
-html[data-theme="light"] .theme-original .text-ink,
+html[data-theme="light"] .theme-original .text-ink {
+  color: #0b0c0a;
+}
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
   color: #0b0c0a;
 }
+}
+
 html[data-theme="light"] .theme-original .text-ink\/60 {
   color: rgba(11, 12, 10, 0.6);
 }
@@ -516,8 +563,10 @@ html[data-theme="light"] .theme-original header { }
 html[data-theme="light"] .theme-original .bg-ink\/85,
 html[data-theme="light"] .theme-original .bg-ink\/95 { background-color: rgba(245,243,234,.9); }
 html[data-theme="light"] .theme-original .orig-form-card { background:#ffffff; color:#101208; }
-html[data-theme="light"] .theme-original .orig-svc-card:hover h3,
-html[data-theme="light"] .theme-original .orig-svc-card:hover p { color:#0b0c0a; }
+@media (hover: hover) and (pointer: fine) {
+html[data-theme="light"] .theme-original .orig-svc-card:hover h3,html[data-theme="light"] .theme-original .orig-svc-card:hover p { color:#0b0c0a; }
+}
+
 html[data-theme="light"] body:has(.theme-original) { background:#f5f3ea; }
 
 /* ---- Mode test fixes 27 Dec: dark invisible text, smoothness ---- */
@@ -540,7 +589,10 @@ html[data-theme="dark"] .theme-studio select {
 html[data-theme="dark"] .theme-studio select option { color: #0b0c0a; }
 html[data-theme="dark"] .theme-studio textarea::placeholder { color: rgba(242,245,233,.42); }
 html[data-theme="dark"] .theme-studio .border-black\/40 { border-color: rgba(242,245,233,.4); }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .hover\:border-black\/40:hover { border-color: rgba(242,245,233,.45); }
+}
+
 /* Service icon sits on pale lime tile: glyph must stay dark in dark mode */
 .svc-card .svc-icon { color: #0b0c0a; }
 /* Ink buttons disappear on dark background: flip to paper */
@@ -569,12 +621,21 @@ html[data-theme="dark"] .theme-original a[href*="wa.me"].rounded-full.text-white
 /* ---- Audit fixes 27 Dec (both UI, dark+light) ---- */
 /* Breadcrumb + contact heading: readable in dark, not black/dim */
 html[data-theme="dark"] .theme-studio .breadcrumb { color: rgba(242,245,233,.72); }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="dark"] .theme-studio .breadcrumb a:hover { color:#fff; }
+}
+
 html[data-theme="dark"] .theme-studio .breadcrumb span:last-child { color:#a6e813; }
 .theme-studio .breadcrumb span:last-child { color:#4c7f00; }
-/* Main dark services: hover green par saara text dark, tags/arrow included */
-.svc-card:hover h3, .svc-card:hover p { color:#0b0c0a !important; }
+/* Main dark services: hover green par saara text dark */
+@media (hover: hover) and (pointer: fine) {
+.svc-card:hover h3,.svc-card:hover p { color:#0b0c0a !important; }
+}
+
+@media (hover: hover) and (pointer: fine) {
 .svc-card:hover span { border-color: rgba(11,12,10,.35); }
+}
+
 html[data-theme="dark"] .theme-studio .svc-card { color:#f2f5e9; border-color: rgba(242,245,233,.14); }
 html[data-theme="dark"] .theme-studio .svc-card .svc-icon { background:#dff0ae; color:#0b0c0a; }
 /* Backup dark form white-on-white: inner studio-card dark, text light */
@@ -612,3 +673,12 @@ a[href*="wa.me"].rounded-full { background:#25d366 !important; color:#fff !impor
 .theme-original .animate-marquee, .theme-original .animate-marquee-rev { transform: translateZ(0); backface-visibility:hidden; }
 .theme-original img { transform: translateZ(0); }
 @media (max-width: 768px){ .grain::after{ opacity:.025; } }
+
+/* ---- Mobile tap UX 27 Dec: hover sirf hover-capable devices par ----
+   Custom :hover rules upar @media (hover:hover) me wrapped hain,
+   Tailwind v4 hover:/group-hover: pehle se gated hai. Mobile par
+   tap seedha function kare — pehle hover, phir click wala jhanjhat nahi. */
+html { -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], input, select, textarea, label {
+  touch-action: manipulation;
+}

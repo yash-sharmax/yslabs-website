@@ -36,7 +36,6 @@ export default function Work() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.08 }}
               transition={{ duration: 0.5, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -6 }}
               className="group relative overflow-hidden rounded-2xl border border-line bg-panel transition-all duration-300 hover:-translate-y-1 hover:border-lime/60 hover:shadow-[0_24px_44px_-20px_rgba(116,173,0,0.45)]"
             >
               <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-panel-2">

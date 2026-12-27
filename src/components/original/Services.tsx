@@ -35,7 +35,6 @@ export default function Services() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.08 }}
             transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            whileHover={{ y: -6 }}
             className="orig-svc-card group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-6 sm:p-7"
           >
             <div
@@ -64,7 +63,7 @@ export default function Services() {
                 </span>
               ))}
             </div>
-            <a href="#contact" className="mt-6 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-lime">
+            <a href="/contact" className="mt-6 flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mute transition-colors group-hover:text-lime">
               Enquire
               <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>

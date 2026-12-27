@@ -4,19 +4,20 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
+import { usePathname } from "next/navigation";
 
+/* Main site se match: wahi 5 tabs, wahi pages, active highlight */
 const LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
-  { label: "About", href: "#about" },
-  { label: "Insights", href: "#insights" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Logo() {
   return (
-    <a href="#top" className="group flex items-center gap-2.5">
+    <a href="/" aria-label="YS Labs — Home" className="group flex items-center gap-2.5">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/ys-logo-mark.png" alt="YS Labs" className="size-9 object-contain" />
       <span className="font-display text-xl font-extrabold tracking-tight text-paper">
@@ -29,6 +30,7 @@ export function Logo() {
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -53,10 +55,11 @@ export default function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="group relative font-mono text-[11px] uppercase tracking-[0.22em] text-mute transition-colors hover:text-paper"
+              aria-current={pathname === l.href ? "page" : undefined}
+              className={`group relative font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:text-paper ${pathname === l.href ? "text-lime" : "text-mute"}`}
             >
               {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-lime transition-all duration-300 group-hover:w-full" />
+              <span className={`absolute -bottom-1 left-0 h-px bg-lime transition-all duration-300 group-hover:w-full ${pathname === l.href ? "w-full" : "w-0"}`} />
             </a>
           ))}
         </nav>
@@ -64,7 +67,7 @@ export default function Nav() {
         <div className="flex items-center gap-3">
           <ThemeToggle className="border-line text-paper hover:border-lime hover:text-lime" />
           <a
-            href="#contact"
+            href="/contact"
             className="hidden items-center gap-1.5 rounded-full bg-lime px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink transition-transform duration-300 hover:scale-[1.04] sm:flex"
           >
             Start a Project
@@ -96,13 +99,14 @@ export default function Nav() {
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block py-2.5 font-display text-2xl font-bold text-paper"
+                  aria-current={pathname === l.href ? "page" : undefined}
+                  className={`block py-2.5 font-display text-2xl font-bold ${pathname === l.href ? "text-lime" : "text-paper"}`}
                 >
                   {l.label}
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/contact"
                 onClick={() => setOpen(false)}
                 className="mt-3 flex items-center justify-center gap-2 rounded-full bg-lime py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-ink"
               >

@@ -371,7 +371,8 @@ export function ContactForm() {
   const [service, setService] = useState("");
   const [budget, setBudget] = useState("");
   const [timeline, setTimeline] = useState("");
-  const [preferred, setPreferred] = useState("Email");
+  const [preferred, setPreferred] = useState("");
+  const [replyError, setReplyError] = useState(false);
   const [idea, setIdea] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -383,6 +384,7 @@ export function ContactForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!preferred) { setReplyError(true); document.getElementById("cf-reply")?.focus(); return; }
     if (status === "sending") return;
     setStatus("sending");
     try {
@@ -395,7 +397,7 @@ export function ContactForm() {
           from_name: "YS Labs Website",
           name,
           email,
-          ...(phone.trim() ? { phone: phone.trim() } : {}),
+          phone: phone.trim(),
           ...(org.trim() ? { organisation: org.trim() } : {}),
           ...(service ? { service } : {}),
           ...(budget ? { budget } : {}),
@@ -447,8 +449,8 @@ export function ContactForm() {
               <input id="cf-email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
             </div>
             <div>
-              <label htmlFor="cf-phone" className={label}>Phone / WhatsApp {optional}</label>
-              <input id="cf-phone" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." className={input} />
+              <label htmlFor="cf-phone" className={label}>Phone / WhatsApp <span aria-hidden className="text-[#74ad00]">*</span></label>
+              <input id="cf-phone" required pattern="[0-9+()\-\s]{10,16}" title="Enter a valid phone / WhatsApp number" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." className={input} />
             </div>
             <div>
               <label htmlFor="cf-org" className={label}>Business / school name {optional}</label>
@@ -483,16 +485,17 @@ export function ContactForm() {
               </select>
             </div>
             <div>
-              <span className={label}>Reply on {optional}</span>
-              <div className="flex rounded-xl border border-black/15 p-1" role="radiogroup" aria-label="Preferred contact">
+              <span className={label}>Reply on <span aria-hidden className="text-[#74ad00]">*</span></span>
+              <div id="cf-reply" tabIndex={-1} className={`flex rounded-xl border p-1 outline-none ${replyError ? "border-red-500 ring-2 ring-red-500/25" : "border-black/15"}`} role="radiogroup" aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}>
                 {["Email", "WhatsApp", "Call"].map((x) => (
-                  <button key={x} type="button" role="radio" aria-checked={preferred === x} onClick={() => setPreferred(x)}
+                  <button key={x} type="button" role="radio" aria-checked={preferred === x} onClick={() => { setPreferred(x); setReplyError(false); }}
                     className="flex-1 rounded-lg py-2 text-[13px] font-bold transition"
                     style={preferred === x ? { background: INK, color: "#fff" } : undefined}>
                     {x}
                   </button>
                 ))}
               </div>
+              {replyError && <p className="mt-1.5 text-[13px] font-semibold text-red-600">Please choose where we should reply.</p>}
             </div>
           </div>
           <div>
@@ -1230,7 +1233,7 @@ export function WhatsAppFloat() {
       <div className={`fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5 transition-all duration-[380ms] ease-[cubic-bezier(.32,.72,.24,1)] sm:bottom-6 sm:right-6 ${open ? "max-md:hidden md:right-[380px] lg:right-[420px]" : ""}`}>
         {/* Kavya — animated hovering robot button, hover par wave + naam */}
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
-          onMouseEnter={() => setFabHover(true)} onMouseLeave={() => setFabHover(false)}
+          onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setFabHover(true); }} onMouseLeave={() => setFabHover(false)}
           className={`relative flex items-center transition-all duration-300 ${fabHover ? "gap-2" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}>
           <span className={`overflow-hidden whitespace-nowrap rounded-full bg-white text-[14px] font-semibold text-neutral-900 shadow-lg ring-1 ring-black/5 transition-all duration-300 ${fabHover ? "max-w-[170px] px-4 py-2 opacity-100" : "max-w-0 px-0 py-2 opacity-0"}`}>
             Chat with Kavya
