@@ -191,7 +191,7 @@ function Hero() {
               <polyline points="0,48 30,40 55,44 85,28 115,34 145,16 175,20 200,4" fill="none" stroke={LIME} strokeWidth="2.5" />
             </svg>
             <div className="mt-2 flex items-center justify-between text-white">
-              <span className="text-[13px] font-semibold">5+ Live Products</span>
+              <span className="text-[13px] font-semibold">4 Live Products</span>
               <ArrowUpRight size={16} style={{ color: LIME }} />
             </div>
           </div>
@@ -200,7 +200,7 @@ function Hero() {
 
       <div style={{ background: INK }}>
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-10 gap-y-3 px-5 py-5 text-white lg:px-10">
-          <span className="text-[15px]"><b className="text-[20px]" style={{ color: LIME }}>5+</b> Live Products Shipped</span>
+          <span className="text-[15px]"><b className="text-[20px]" style={{ color: LIME }}>4</b> Live Products Shipped</span>
           <span className="hidden h-6 w-px bg-white/25 md:block" />
           <span className="text-[15px]"><b className="text-[20px]">ERP • CRM • AI</b> WhatsApp Tools</span>
           <span className="text-[15px]"><b className="text-[20px]">Web + Mobile</b> Apps</span>
@@ -278,7 +278,6 @@ const WORK_CARDS: WorkCard[] = [
   { name: "MathMitra — Formula Library", cat: "Education / Learning App", metric: "v1.2.4", metricLabel: "Free for students", href: "/MathMitra", kind: "mobile", visual: "lime" },
   { name: "YS Store — Every App, One Place", cat: "App Store / Web", metric: "Open", metricLabel: "All YS Labs apps", href: "/store", kind: "web", visual: "store" },
   { name: "Life Game — Habit Game", cat: "Mobile / Simulation", metric: "v2.11.7", metricLabel: "XP · Streaks · Levels", href: "/lifegame", kind: "mobile", visual: "dark" },
-  { name: "RescueSync AI — Disaster Response", cat: "AI / Hackathon Demo", metric: "Demo", metricLabel: "Nexathon PS-11", href: "https://rescuesync-ai-matrix.vercel.app", kind: "ai", visual: "lime" },
 ];
 
 function WorkVisual({ kind }: { kind: WorkCard["visual"] }) {
@@ -451,7 +450,7 @@ function Footer() {
   const cols: [string, [string, string][]][] = [
     ["Company", [["About Us", "#studio"], ["Work", "#work"], ["Services", "#services"], ["Contact", "#contact"]]],
     ["Services", [["Web Development", "#services"], ["ERP & CRM", "#services"], ["Custom Apps", "#services"], ["AI Solutions", "#services"], ["WhatsApp Bots", "#services"]]],
-    ["Live Products", [["YS Store", "/store"], ["Staff Manager", "/staffmanager/"], ["MathMitra", "/MathMitra"], ["Life Game", "/lifegame"], ["RescueSync AI", "https://rescuesync-ai-matrix.vercel.app"]]],
+    ["Live Products", [["YS Store", "/store"], ["Staff Manager", "/staffmanager/"], ["MathMitra", "/MathMitra"], ["Life Game", "/lifegame"]]],
   ];
   return (
     <footer className="border-t border-black/10">

@@ -56,7 +56,6 @@ function Orbit({ dark }: { dark: boolean }) {
 
 const PROJECTS = [
   { icon: Rocket, tag: "Robotics", name: "INDRA", desc: "Autonomous drone for disaster response — Team MATRIX, selected at SFIC 2026, DTU.", href: "#about", grad: "linear-gradient(150deg,#22351a,#0a1206 70%)" },
-  { icon: BrainCircuit, tag: "AI", name: "RescueSync AI", desc: "AI disaster-response coordination — duplicate reports merged, teams assigned smartly.", href: "https://rescuesync-ai-matrix.vercel.app", grad: "linear-gradient(150deg,#10233d,#050b16 70%)" },
   { icon: ShieldCheck, tag: "Business", name: "Staff Manager", desc: "Attendance, salary & payments for small businesses, with Excel export.", href: "https://www.yslabs.xyz/staffmanager/", grad: "linear-gradient(150deg,#17301c,#06120a 70%)" },
   { icon: GraduationCap, tag: "Education", name: "MathMitra", desc: "Every maths formula in one app, free for engineering students.", href: "https://www.yslabs.xyz/MathMitra", grad: "linear-gradient(150deg,#2c3410,#101406 70%)" },
   { icon: Gamepad2, tag: "Simulation", name: "Life Game", desc: "Turn everyday habits into a game — XP, streaks and levels.", href: "https://www.yslabs.xyz/lifegame", grad: "linear-gradient(150deg,#241a38,#0d0819 70%)" },
