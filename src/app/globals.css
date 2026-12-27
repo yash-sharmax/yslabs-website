@@ -268,14 +268,26 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
 }
 
 /* Backup original UI: dark by default; light mode swaps the tokens.
-   text-ink is only used on lime surfaces, so it stays dark. */
+   text-ink is only used on lime surfaces, so it stays dark.
+   Light palette tuned for contrast on cream: darker mute/line,
+   deeper lime token so lime borders/tints stay visible, white
+   cards lifted with a soft shadow. */
 html[data-theme="light"] .theme-original {
-  --color-ink: #f6f6f0;
-  --color-paper: #0b0c0a;
+  --color-ink: #f5f3ea;
+  --color-paper: #101208;
   --color-panel: #ffffff;
-  --color-panel-2: #eef0e4;
-  --color-mute: #5c6055;
-  --color-line: #d9dccf;
+  --color-panel-2: #e9ebd8;
+  --color-mute: #43483b;
+  --color-line: #c6cab2;
+  --color-lime: #a3d90b;
+}
+html[data-theme="light"] .theme-original.grain::after {
+  opacity: 0.03;
+}
+html[data-theme="light"] .theme-original .rounded-2xl {
+  box-shadow:
+    0 1px 2px rgb(16 18 8 / 0.05),
+    0 16px 36px -20px rgb(16 18 8 / 0.22);
 }
 html[data-theme="light"] .theme-original .text-ink,
 html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
@@ -284,21 +296,44 @@ html[data-theme="light"] .theme-original .group-hover\:text-ink:hover {
 html[data-theme="light"] .theme-original .text-ink\/60 {
   color: rgba(11, 12, 10, 0.6);
 }
-html[data-theme="light"] .theme-original .text-outline,
-html[data-theme="light"] .theme-original .text-outline-soft {
-  color: #f6f6f0;
+html[data-theme="light"] .theme-original .text-outline {
+  color: #f5f3ea;
   text-shadow:
-    1.25px 0 0 rgb(11 12 10 / 0.35),
-    -1.25px 0 0 rgb(11 12 10 / 0.35),
-    0 1.25px 0 rgb(11 12 10 / 0.35),
-    0 -1.25px 0 rgb(11 12 10 / 0.35),
-    0.9px 0.9px 0 rgb(11 12 10 / 0.35),
-    -0.9px 0.9px 0 rgb(11 12 10 / 0.35),
-    0.9px -0.9px 0 rgb(11 12 10 / 0.35),
-    -0.9px -0.9px 0 rgb(11 12 10 / 0.35);
+    1.5px 0 0 rgb(16 18 8 / 0.62),
+    -1.5px 0 0 rgb(16 18 8 / 0.62),
+    0 1.5px 0 rgb(16 18 8 / 0.62),
+    0 -1.5px 0 rgb(16 18 8 / 0.62),
+    1.06px 1.06px 0 rgb(16 18 8 / 0.62),
+    -1.06px 1.06px 0 rgb(16 18 8 / 0.62),
+    1.06px -1.06px 0 rgb(16 18 8 / 0.62),
+    -1.06px -1.06px 0 rgb(16 18 8 / 0.62);
+}
+html[data-theme="light"] .theme-original .text-outline-soft {
+  color: #f5f3ea;
+  text-shadow:
+    1.5px 0 0 rgb(16 18 8 / 0.48),
+    -1.5px 0 0 rgb(16 18 8 / 0.48),
+    0 1.5px 0 rgb(16 18 8 / 0.48),
+    0 -1.5px 0 rgb(16 18 8 / 0.48),
+    1.06px 1.06px 0 rgb(16 18 8 / 0.48),
+    -1.06px 1.06px 0 rgb(16 18 8 / 0.48),
+    1.06px -1.06px 0 rgb(16 18 8 / 0.48),
+    -1.06px -1.06px 0 rgb(16 18 8 / 0.48);
+}
+html[data-theme="light"] .theme-original .text-outline-lime {
+  color: #f5f3ea;
+  text-shadow:
+    1.25px 0 0 rgb(76 127 0 / 0.6),
+    -1.25px 0 0 rgb(76 127 0 / 0.6),
+    0 1.25px 0 rgb(76 127 0 / 0.6),
+    0 -1.25px 0 rgb(76 127 0 / 0.6),
+    0.9px 0.9px 0 rgb(76 127 0 / 0.6),
+    -0.9px 0.9px 0 rgb(76 127 0 / 0.6),
+    0.9px -0.9px 0 rgb(76 127 0 / 0.6),
+    -0.9px -0.9px 0 rgb(76 127 0 / 0.6);
 }
 html[data-theme="light"] .theme-original .text-lime {
-  color: #5c9400;
+  color: #4c7f00;
 }
 html[data-theme="light"] .theme-original .bg-lime .text-ink,
 html[data-theme="light"] .theme-original .bg-lime {
