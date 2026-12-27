@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/`,
   },
   icons: {
-    icon: "/yslabs-icon.png",
-    shortcut: "/yslabs-icon.png",
-    apple: "/yslabs-icon.png",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
   openGraph: {
     type: "website",
@@ -108,7 +108,7 @@ const jsonLd = {
       "@id": `${SITE_URL}/#organization`,
       name: "YS Labs",
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/ys-mark.png`,
+      logo: `${SITE_URL}/icon.svg`,
       description: SITE_DESCRIPTION,
       email: "team.yslabs@gmail.com",
       telephone: "+91-9201980161",

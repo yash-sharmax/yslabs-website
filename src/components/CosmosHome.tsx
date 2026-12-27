@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Asterisk, Move } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, PROCESS, SERVICES, WHATSAPP_URL, WORK } from "@/lib/data";
+import { YsMark } from "@/components/YsLogo";
 
 /* ------------------------------------------------------------------ */
 /*  YS LABS — "ACID ORBIT"                                            */
@@ -313,7 +314,7 @@ export default function CosmosHome() {
         <ParticleField />
         <nav className="relative z-30 flex items-center justify-between px-5 pt-5 md:px-10 md:pt-7">
           <a href="#" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-black font-display text-sm font-extrabold text-[#d4ff3f]">YS</span>
+            <YsMark className="h-10 w-auto" />
             <span className="font-display text-lg font-extrabold uppercase tracking-tight">YS Labs<sup className="text-[10px]">®</sup></span>
           </a>
           <div className="hidden items-center gap-7 font-mono text-xs font-bold uppercase tracking-widest md:flex">

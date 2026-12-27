@@ -7,6 +7,7 @@ import {
   Play, Search, ShieldCheck, Smartphone, Sparkles, Users, X, Zap,
 } from "lucide-react";
 import { EMAIL, WHATSAPP_URL } from "@/lib/data";
+import YsLogo from "@/components/YsLogo";
 
 const LIME = "#c8f31d";
 const INK = "#0b0c0a";
@@ -14,9 +15,8 @@ const CREAM = "#f6f6f0";
 
 function Logo() {
   return (
-    <a href="#top" className="shrink-0" aria-label="YSLABS — Website Solutions">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/yslabs-logo.png" alt="YSLABS — Website Solutions" className="h-16 w-auto" />
+    <a href="#top" aria-label="YS Labs — Learn, Build, Innovate">
+      <YsLogo tagline />
     </a>
   );
 }

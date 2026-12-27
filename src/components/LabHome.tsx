@@ -1,4 +1,5 @@
 "use client";
+import { YsMark } from "@/components/YsLogo";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -124,7 +125,7 @@ export default function LabHome() {
       <header className="fixed inset-x-0 top-0 z-50 flex items-center justify-between border-b-2 border-black bg-[#f2f0e6] px-4 py-3 lg:inset-y-0 lg:right-auto lg:w-[76px] lg:flex-col lg:border-b-0 lg:border-r-2 lg:px-0 lg:py-6">
         <a href="#top" className="flex items-center gap-2 lg:flex-col lg:gap-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/ys-mark.png" alt="YS Labs" className="h-9 w-9" />
+          <YsMark className="h-9 w-auto" />
           <span className="font-display text-lg font-extrabold tracking-tight lg:hidden">YS LABS</span>
           <span className="hidden font-mono text-[11px] font-bold tracking-[0.35em] [writing-mode:vertical-rl] lg:block">
             YS LABS — INDORE
