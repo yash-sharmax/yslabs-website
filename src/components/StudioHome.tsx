@@ -219,7 +219,7 @@ const SERVICE_CARDS = [
   { icon: Layers, title: "Web Development", desc: "High-speed, scalable websites & web apps built with modern stacks.", tags: ["React", "Next.js", "Node"], lime: true },
   { icon: Database, title: "ERP & CRM Systems", desc: "Records, billing, leads and follow-ups — one system instead of scattered sheets.", tags: ["Records", "Billing", "Reports"] },
   { icon: Smartphone, title: "Custom Apps", desc: "Tools built for your exact workflow — attendance, fees, stock and more.", tags: ["Flutter", "Web Apps", "PWA"] },
-  { icon: Bot, title: "AI & WhatsApp Solutions", desc: "AI chatbots on your WhatsApp number that answer customers and capture leads 24×7.", tags: ["AI Chatbots", "WhatsApp", "Automation"] },
+  { icon: Bot, robot: true, title: "AI & WhatsApp Solutions", desc: "AI chatbots on your WhatsApp number that answer customers and capture leads 24×7.", tags: ["AI Chatbots", "WhatsApp", "Automation"] },
 ];
 
 export function Services({ preview = false }: { preview?: boolean }) {
@@ -251,8 +251,8 @@ export function Services({ preview = false }: { preview?: boolean }) {
             <a key={s.title} href="/contact"
               className={`group relative flex min-h-[270px] flex-col rounded-[22px] border border-black/10 p-6 transition hover:-translate-y-1 hover:shadow-xl ${s.lime ? "keep-dark-text" : "studio-card"}`}
               style={s.lime ? { background: LIME } : undefined}>
-              <span className={`flex h-12 w-12 items-center justify-center rounded-full ${s.lime ? "" : "studio-soft"}`} style={s.lime ? { background: "rgba(0,0,0,.08)" } : undefined}>
-                <s.icon size={22} />
+              <span className={`flex h-12 w-12 items-center justify-center rounded-full ${s.lime ? "" : "studio-soft"}`} style={"robot" in s && s.robot ? { background: INK } : s.lime ? { background: "rgba(0,0,0,.08)" } : undefined}>
+                {"robot" in s && s.robot ? <KavyaAvatar size={44} plain /> : <s.icon size={22} />}
               </span>
               <h3 className="mt-5 text-[19px] font-extrabold tracking-tight">{s.title}</h3>
               <p className="mt-2 text-[14px] leading-relaxed text-black/65">{s.desc}</p>
@@ -664,7 +664,7 @@ export function ServicesPage() {
             <article key={sv.title} id={`service-${sv.index}`}
               className="studio-card group scroll-mt-28 rounded-[24px] border border-black/10 p-7 transition hover:-translate-y-1 hover:shadow-xl sm:p-8">
               <div className="flex items-start justify-between">
-                <span className="studio-soft flex h-13 w-13 items-center justify-center rounded-2xl p-3"><sv.icon size={24} /></span>
+                <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${sv.title.startsWith("AI Chatbots") ? "" : "studio-soft"}`} style={sv.title.startsWith("AI Chatbots") ? { background: INK } : undefined}>{sv.title.startsWith("AI Chatbots") ? <KavyaAvatar size={48} plain /> : <sv.icon size={24} />}</span>
                 <span className="text-[13px] font-extrabold tracking-[0.18em] text-black/35">{sv.index}</span>
               </div>
               <h2 className="mt-5 text-[22px] font-extrabold tracking-tight">{sv.title}</h2>
@@ -731,9 +731,12 @@ export function ServicesPage() {
               <span className="h-px w-5" style={{ background: LIME }} /> FAQ
             </p>
             <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">Questions, answered.</h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-black/60">
-              Something else on your mind? Ask Kavya on WhatsApp or send the contact form.
-            </p>
+            <div className="mt-3 flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={44} plain /></span>
+              <p className="text-[15px] leading-relaxed text-black/60">
+                Something else on your mind? Ask Kavya on WhatsApp or send the contact form.
+              </p>
+            </div>
           </div>
           <div className="divide-y divide-black/10 border-y border-black/10">
             {faqs.map(([q, a]) => (
@@ -809,7 +812,7 @@ export function InsightsPage() {
         desc="Articles and updates from YS Labs will be published here." />
       <section className="mx-auto max-w-[1440px] px-5 pb-20 lg:px-10">
         <div className="studio-card rounded-[24px] border border-dashed border-black/20 px-8 py-16 text-center">
-          <span className="studio-soft mx-auto flex h-14 w-14 items-center justify-center rounded-full"><Sparkles size={24} /></span>
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={58} plain /></span>
           <p className="mt-5 text-[22px] font-extrabold tracking-tight">Coming soon</p>
           <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed text-black/60">
             We are working on our first articles. Until then, see what we build
@@ -833,7 +836,7 @@ export function ContactPage() {
   const cards = [
     { icon: Mail, title: "Email us", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
     { icon: Phone, title: "Call us", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh, India" },
-    { icon: MessageCircle, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
+    { icon: MessageCircle, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
     { icon: MapPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
   ];
   return (
@@ -848,7 +851,7 @@ export function ContactPage() {
             {cards.map((c) => {
               const inner = (
                 <>
-                  <span className="keep-dark-text flex h-11 w-11 items-center justify-center rounded-xl" style={{ background: LIME }}><c.icon size={20} /></span>
+                  <span className="keep-dark-text flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "robot" in c && c.robot ? INK : LIME }}>{"robot" in c && c.robot ? <KavyaAvatar size={44} plain /> : <c.icon size={20} />}</span>
                   <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.12em] text-black/50">{c.title}</p>
                   <p className="mt-1 break-words text-[16px] font-extrabold">{c.line}</p>
                   <p className="mt-1 text-[13px] text-black/55">{c.note}</p>
@@ -983,23 +986,24 @@ const KAVYA_GREETING: ChatMsg = {
   text: "Hello! I'm Kavya, the AI assistant at YS Labs. How can I help you today?",
 };
 
-/* Kavya avatar — animated white robot, cyan glowing face (reference image jaisa):
-   float/hover bob, blink, brow bob, glow pulse, mic sway, wave rings.
-   Hover (excited) par tez float + head wave tilt. */
-function KavyaAvatar({ size = 40, excited = false }: { size?: number; excited?: boolean }) {
+/* Kavya avatar — animated white robot, cyan glowing face (reference image jaisa).
+   Head frame bharta hai, bow collar se juda hai — latka hua nahi lagta.
+   Halki natural float, blink, glow; hover (excited) par wave tilt.
+   plain = bina online dot (cards ke liye). Har jagah yahi icon use hota hai. */
+function KavyaAvatar({ size = 40, excited = false, plain = false }: { size?: number; excited?: boolean; plain?: boolean }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   return (
-    <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
+    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
       <svg viewBox="0 0 96 96" width={size} height={size} aria-hidden className="overflow-visible"
-        style={{ filter: "drop-shadow(0 6px 14px rgba(8,145,178,.30))" }}>
+        style={{ filter: "drop-shadow(0 4px 10px rgba(8,145,178,.28))" }}>
         <defs>
-          <radialGradient id={`kavya-shell-${uid}`} cx="0.34" cy="0.22" r="1">
+          <radialGradient id={`kavya-shell-${uid}`} cx="0.34" cy="0.2" r="1">
             <stop offset="0" stopColor="#ffffff" />
             <stop offset="0.55" stopColor="#f4f7fa" />
             <stop offset="0.85" stopColor="#dbe3ec" />
             <stop offset="1" stopColor="#b9c6d4" />
           </radialGradient>
-          <linearGradient id={`kavya-face-${uid}`} x1="24" y1="24" x2="72" y2="70" gradientUnits="userSpaceOnUse">
+          <linearGradient id={`kavya-face-${uid}`} x1="24" y1="20" x2="72" y2="66" gradientUnits="userSpaceOnUse">
             <stop offset="0" stopColor="#4b5563" />
             <stop offset="0.45" stopColor="#23272e" />
             <stop offset="1" stopColor="#101216" />
@@ -1011,62 +1015,62 @@ function KavyaAvatar({ size = 40, excited = false }: { size?: number; excited?: 
           </radialGradient>
         </defs>
 
-        {/* wave rings — bot ke peeche se nikalti hui */}
-        <circle cx="48" cy="47" r="34" fill="none" stroke="#22d3ee" strokeWidth="1.6" className="kavya-ring" />
-        <circle cx="48" cy="47" r="34" fill="none" stroke="#22d3ee" strokeWidth="1.6" className="kavya-ring kavya-ring-2" />
-
-        {/* ground shadow — float ke saath sikudti-badhti hai */}
-        <ellipse cx="48" cy="90" rx="24" ry="4" fill="#0e7490" opacity="0.22" className="kavya-shadow" />
-
         <g className={excited ? "kavya-bot kavya-bot-excited" : "kavya-bot"}>
-          {/* ear pods */}
-          <rect x="5" y="37" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
-          <rect x="80" y="37" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
-          <rect x="8.2" y="41" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
-          <rect x="85.2" y="41" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
+          {/* neck + collar — bow tie isi se juda hai, latka hua nahi lagta */}
+          <rect x="39" y="70" width="18" height="11" rx="3" fill="#64748b" />
+          <ellipse cx="48" cy="80" rx="17" ry="5.5" fill="#475569" />
+          <ellipse cx="48" cy="78.6" rx="17" ry="5" fill="#94a3b8" />
 
-          {/* white helmet head */}
-          <ellipse cx="48" cy="46" rx="38" ry="35" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" strokeWidth="1.2" />
-          <ellipse cx="33" cy="24" rx="17" ry="8" fill="#ffffff" opacity="0.85" transform="rotate(-18 33 24)" />
+          {/* ear pods */}
+          <rect x="4" y="33" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
+          <rect x="81" y="33" width="11" height="27" rx="5.5" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" />
+          <rect x="7.2" y="37" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
+          <rect x="86.2" y="37" width="2.6" height="19" rx="1.3" fill="#22d3ee" className="kavya-glow" />
+
+          {/* white helmet head — frame ko bharta hai, center me baitha hai */}
+          <ellipse cx="48" cy="43" rx="39" ry="35" fill={`url(#kavya-shell-${uid})`} stroke="#c3cedb" strokeWidth="1.2" />
+          <ellipse cx="33" cy="20" rx="17" ry="8" fill="#ffffff" opacity="0.85" transform="rotate(-18 33 20)" />
           {/* top cap */}
-          <rect x="37" y="7" width="22" height="13" rx="4" fill="#ffffff" stroke="#cbd5e1" />
-          <ellipse cx="48" cy="13.5" rx="4.2" ry="2.6" fill="#cbd5e1" className="kavya-glow" />
+          <rect x="37" y="4" width="22" height="13" rx="4" fill="#ffffff" stroke="#cbd5e1" />
+          <ellipse cx="48" cy="10.5" rx="4.2" ry="2.6" fill="#cbd5e1" className="kavya-glow" />
           {/* shell seam lines */}
-          <path d="M17 27 Q13 46 18 65" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
-          <path d="M79 27 Q83 46 78 65" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
+          <path d="M16 24 Q12 43 17 62" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
+          <path d="M80 24 Q84 43 79 62" fill="none" stroke="#c3cedb" strokeWidth="1.1" />
 
           {/* dark face screen, cyan rim */}
-          <rect x="19" y="25" width="58" height="44" rx="19" fill={`url(#kavya-face-${uid})`} stroke="#22d3ee" strokeWidth="1.8" className="kavya-face-rim" />
-          <ellipse cx="38" cy="33" rx="16" ry="5.5" fill="#ffffff" opacity="0.14" transform="rotate(-8 38 33)" />
+          <rect x="18" y="21" width="60" height="44" rx="19" fill={`url(#kavya-face-${uid})`} stroke="#22d3ee" strokeWidth="1.8" className="kavya-face-rim" />
+          <ellipse cx="37" cy="29" rx="16" ry="5.5" fill="#ffffff" opacity="0.14" transform="rotate(-8 37 29)" />
 
           {/* glowing face features */}
           <g className="kavya-glow" style={{ filter: "drop-shadow(0 0 4px rgba(34,211,238,.95))" }}>
             <g className="kavya-brows" stroke="#4de8f7" strokeWidth="3" strokeLinecap="round" fill="none">
-              <path d="M29 39.5 Q35.5 34.5 42 39" />
-              <path d="M54 39 Q60.5 34.5 67 39.5" />
+              <path d="M28.5 35.5 Q35 30.5 41.5 35" />
+              <path d="M54.5 35 Q61 30.5 67.5 35.5" />
             </g>
-            <circle cx="35.5" cy="48" r="5.6" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
-            <circle cx="60.5" cy="48" r="5.6" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
-            <path d="M36 58.5 Q48 69.5 60 58.5 Q48 64.5 36 58.5Z" fill="#4de8f7" className="kavya-smile" />
+            <circle cx="35" cy="44.5" r="5.8" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
+            <circle cx="61" cy="44.5" r="5.8" fill={`url(#kavya-eye-${uid})`} className="kavya-eye" />
+            <path d="M35.5 55 Q48 66 60.5 55 Q48 61 35.5 55Z" fill="#4de8f7" className="kavya-smile" />
           </g>
 
-          {/* headset mic — halka sway karta hai */}
+          {/* headset mic — chhota, chin ke paas */}
           <g className="kavya-mic">
-            <path d="M85 60 Q82 76 65 78.5" fill="none" stroke="#1f2937" strokeWidth="2.6" strokeLinecap="round" />
-            <ellipse cx="58" cy="78.5" rx="8.5" ry="5.2" fill="#111827" transform="rotate(-8 58 78.5)" />
-            <ellipse cx="55" cy="76.8" rx="3" ry="1.6" fill="#4b5563" opacity="0.8" transform="rotate(-8 55 76.8)" />
+            <path d="M86 55 Q84 69 69 71.5" fill="none" stroke="#1f2937" strokeWidth="2.4" strokeLinecap="round" />
+            <ellipse cx="63.5" cy="71.5" rx="6.8" ry="4.2" fill="#111827" transform="rotate(-8 63.5 71.5)" />
+            <ellipse cx="61" cy="70" rx="2.4" ry="1.3" fill="#4b5563" opacity="0.8" transform="rotate(-8 61 70)" />
           </g>
 
-          {/* bow tie */}
+          {/* bow tie — collar par baitha hai */}
           <g className="kavya-bow">
-            <path d="M48 86 L35.5 80.5 Q33 86 35.5 91.5 Z" fill="#3d4e6b" />
-            <path d="M48 86 L60.5 80.5 Q63 86 60.5 91.5 Z" fill="#46597a" />
-            <rect x="44.6" y="82.6" width="6.8" height="6.8" rx="1.8" fill="#2e3c55" />
+            <path d="M48 83 L36.5 77.8 Q34.2 83 36.5 88.2 Z" fill="#3d4e6b" />
+            <path d="M48 83 L59.5 77.8 Q61.8 83 59.5 88.2 Z" fill="#46597a" />
+            <rect x="44.8" y="79.8" width="6.4" height="6.4" rx="1.8" fill="#2e3c55" />
           </g>
         </g>
       </svg>
-      <span className="absolute bottom-0.5 right-0.5 block rounded-full bg-[#30d158] ring-2 ring-white"
-        style={{ width: Math.max(9, size * 0.22), height: Math.max(9, size * 0.22) }} aria-hidden />
+      {!plain && (
+        <span className="absolute block rounded-full bg-[#30d158] ring-2 ring-white"
+          style={{ width: Math.max(8, size * 0.18), height: Math.max(8, size * 0.18), right: size * 0.03, bottom: size * 0.15 }} aria-hidden />
+      )}
     </span>
   );
 }
@@ -1171,7 +1175,7 @@ export function WhatsAppFloat() {
             <Trash2 size={15} />
           </button>
           <div className="flex flex-col items-center">
-            <KavyaAvatar size={48} />
+            <span className="flex h-[60px] w-[60px] items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={56} /></span>
             <p className="mt-1 text-[13px] font-semibold leading-tight text-neutral-900">Kavya</p>
             <p className="text-[11px] leading-tight text-neutral-400">YS Labs AI Assistant · <span className="text-[#30d158]">Online</span></p>
           </div>
@@ -1196,7 +1200,8 @@ export function WhatsAppFloat() {
               const groupEnd = !next || next.role !== m.role;
               const user = m.role === "user";
               return (
-                <div key={i} className={`flex ${user ? "justify-end" : "justify-start"} ${groupStart ? "mt-3 first:mt-0" : "mt-[3px]"}`}>
+                <div key={i} className={`flex items-end gap-1.5 ${user ? "justify-end" : "justify-start"} ${groupStart ? "mt-3 first:mt-0" : "mt-[3px]"}`}>
+                  {!user && (groupEnd ? <KavyaAvatar size={26} plain /> : <span className="w-[26px] shrink-0" aria-hidden />)}
                   <p className={`max-w-[78%] whitespace-pre-wrap px-3.5 py-2 text-[15px] leading-snug ${
                     user
                       ? `bg-[#007aff] text-white ${groupEnd ? "rounded-[20px] rounded-br-[5px]" : "rounded-[20px]"}`
@@ -1206,7 +1211,8 @@ export function WhatsAppFloat() {
               );
             })}
             {busy && (
-              <div className="mt-3 flex justify-start">
+              <div className="mt-3 flex items-end gap-1.5 justify-start">
+                <KavyaAvatar size={26} plain />
                 <p className="flex items-center gap-1 rounded-[20px] rounded-bl-[5px] bg-[#e9e9eb] px-3.5 py-3" aria-label="Kavya is typing">
                   <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-neutral-500 [animation-delay:0ms]" />
                   <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-neutral-500 [animation-delay:150ms]" />
@@ -1255,12 +1261,11 @@ export function WhatsAppFloat() {
         {/* Kavya — animated hovering robot button, hover par wave + naam */}
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
           onMouseEnter={() => setFabHover(true)} onMouseLeave={() => setFabHover(false)}
-          className={`relative flex items-center rounded-full border border-cyan-100 bg-white/95 p-1 backdrop-blur transition-all duration-300 ${fabHover ? "-translate-y-1 gap-2 pr-5" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}
-          style={{ boxShadow: fabHover ? "0 18px 44px rgba(8,145,178,.42), inset 0 1px 0 rgba(255,255,255,1)" : "0 12px 32px rgba(8,145,178,.30), inset 0 1px 0 rgba(255,255,255,.9)" }}>
-          <KavyaAvatar size={58} excited={fabHover} />
-          <span className={`overflow-hidden whitespace-nowrap text-[14px] font-semibold text-neutral-900 transition-all duration-300 ${fabHover ? "max-w-[160px] opacity-100" : "max-w-0 opacity-0"}`}>
+          className={`relative flex items-center transition-all duration-300 ${fabHover ? "gap-2" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}>
+          <span className={`overflow-hidden whitespace-nowrap rounded-full bg-white text-[14px] font-semibold text-neutral-900 shadow-lg ring-1 ring-black/5 transition-all duration-300 ${fabHover ? "max-w-[170px] px-4 py-2 opacity-100" : "max-w-0 px-0 py-2 opacity-0"}`}>
             Chat with Kavya
           </span>
+          <KavyaAvatar size={72} excited={fabHover} />
         </button>
         {/* WhatsApp — alag button, seedha WhatsApp bot par redirect */}
         <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`}

@@ -288,33 +288,23 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
 }
 
 /* ---- Kavya robot icon: animated hovering bot ----
-   Float bob + tilt, blink, brow bob, cyan glow pulse,
-   mic sway, bow wiggle, wave rings, ground shadow sync.
-   Hover (excited) = tez float + head wave. */
+   Halki natural float, blink, brow bob, cyan glow pulse, mic sway.
+   Hover (excited) = head wave tilt. */
 .kavya-bot {
   transform-box: fill-box;
   transform-origin: 50% 58%;
-  animation: kavya-float 3.2s ease-in-out infinite;
+  animation: kavya-float 3.6s ease-in-out infinite;
 }
 .kavya-bot-excited {
   animation: kavya-wave 0.9s ease-in-out infinite;
 }
 @keyframes kavya-float {
-  0%, 100% { transform: translateY(0) rotate(-1.6deg); }
-  50% { transform: translateY(-5px) rotate(1.6deg); }
+  0%, 100% { transform: translateY(0) rotate(-0.7deg); }
+  50% { transform: translateY(-3px) rotate(0.7deg); }
 }
 @keyframes kavya-wave {
-  0%, 100% { transform: translateY(-2px) rotate(-5deg); }
-  50% { transform: translateY(-8px) rotate(5deg); }
-}
-.kavya-shadow {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: kavya-shadow 3.2s ease-in-out infinite;
-}
-@keyframes kavya-shadow {
-  0%, 100% { transform: scaleX(1); opacity: 0.22; }
-  50% { transform: scaleX(0.78); opacity: 0.13; }
+  0%, 100% { transform: translateY(-1px) rotate(-3deg); }
+  50% { transform: translateY(-5px) rotate(3deg); }
 }
 .kavya-eye {
   transform-box: fill-box;
@@ -367,22 +357,9 @@ html[data-theme="dark"] .theme-studio .keep-dark-text .border-black\/15 {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
 }
-.kavya-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: kavya-ring 3.2s ease-out infinite;
-}
-.kavya-ring-2 { animation-delay: 1.6s; }
-@keyframes kavya-ring {
-  0% { transform: scale(0.82); opacity: 0.55; }
-  70% { opacity: 0.12; }
-  100% { transform: scale(1.38); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .kavya-bot, .kavya-bot-excited, .kavya-shadow, .kavya-eye, .kavya-brows,
-  .kavya-glow, .kavya-face-rim, .kavya-smile, .kavya-mic, .kavya-bow, .kavya-ring {
+  .kavya-bot, .kavya-bot-excited, .kavya-eye, .kavya-brows,
+  .kavya-glow, .kavya-face-rim, .kavya-smile, .kavya-mic, .kavya-bow {
     animation: none;
   }
-  .kavya-ring { opacity: 0; }
 }
