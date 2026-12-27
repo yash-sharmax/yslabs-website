@@ -520,9 +520,11 @@ export function Footer() {
   const col = "text-[13px] font-bold uppercase tracking-[0.14em] text-white/45";
   const link = "text-[14px] text-white/70 transition hover:text-white";
   return (
-    <footer className="text-white" style={{ background: INK }}>
+    <footer className="relative overflow-hidden text-white" style={{ background: INK }}>
+      {/* Lime glow */}
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full opacity-[0.16] blur-[110px]" style={{ background: LIME }} />
       {/* CTA band */}
-      <div className="border-b border-white/10">
+      <div className="relative">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-5 py-12 lg:px-10">
           <div className="max-w-[560px]">
             <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[36px]">
@@ -544,7 +546,7 @@ export function Footer() {
         </div>
       </div>
       {/* Link columns */}
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
+      <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 pb-4 pt-6 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
           <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block rounded-2xl bg-white px-3 py-2 text-black">
             <YsLogo tagline />
@@ -554,6 +556,11 @@ export function Footer() {
           </p>
           <p className="mt-3 flex items-center gap-2 text-[13px] font-semibold" style={{ color: LIME }}>
             Learn <span className="text-white/40">•</span> Build <span className="text-white/40">•</span> Innovate
+          </p>
+          <p className="mt-6 text-[13px] text-white/45">
+            © 2026 YS Labs. All rights reserved.
+            <span className="mx-2 text-white/25">|</span>
+            Indore, India
           </p>
         </div>
         <nav aria-label="Services">
@@ -588,12 +595,18 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      {/* Bottom bar */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-[13px] text-white/50 lg:px-10">
-          <span>© 2026 YS Labs. All rights reserved.</span>
-          <span>Indore, India</span>
-        </div>
+      {/* Giant wordmark, merged into the footer */}
+      <div aria-hidden className="relative select-none px-2">
+        <p
+          className="bg-clip-text text-center font-extrabold leading-[0.82] tracking-[-0.04em] text-transparent"
+          style={{
+            fontSize: "clamp(72px, 15.5vw, 230px)",
+            backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.32) 0%, ${LIME}88 55%, rgba(11,12,10,0) 98%)`,
+            marginBottom: "-0.10em",
+          }}
+        >
+          YS LABS
+        </p>
       </div>
     </footer>
   );
