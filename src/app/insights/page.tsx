@@ -3,7 +3,7 @@ import { PageShell, Insights } from "@/components/StudioHome";
 
 export const metadata: Metadata = {
   title: "Insights — YS Labs",
-  description: "Seedhi bhasha me kaam ki baatein: ERP, WhatsApp AI aur fast websites.",
+  description: "Articles and updates from YS Labs. Coming soon.",
   alternates: { canonical: "https://www.yslabs.xyz/insights" },
   openGraph: {
     type: "website",

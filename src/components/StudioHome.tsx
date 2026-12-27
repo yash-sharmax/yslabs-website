@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight, ArrowUpRight, BarChart3, Bot, Check,
-  Database, Globe, Layers, Mail, Menu, MessageCircle,
+  Database, Globe, Layers, Mail, Menu,
   Play, ShieldCheck, Smartphone, Sparkles, Users, X, Zap,
 } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
@@ -414,34 +414,45 @@ export function ContactForm() {
       setStatus(res.ok && data.success ? "success" : "error");
     } catch { setStatus("error"); }
   };
-  const input = "w-full rounded-2xl border border-white/25 bg-transparent px-5 py-3.5 text-[15px] text-white placeholder:text-white/45 outline-none focus:border-white/60";
+  const input = "w-full rounded-xl border border-black/15 bg-transparent px-4 py-3 text-[15px] outline-none transition placeholder:text-black/40 focus:border-[#8fce00] focus:ring-2 focus:ring-[#8fce00]/25";
+  const label = "mb-1.5 block text-[13px] font-semibold";
   return (
-    <div className="relative overflow-hidden rounded-[26px] p-8 text-white sm:p-10" style={{ background: INK }}>
-      <span aria-hidden className="pointer-events-none absolute -right-4 bottom-0 select-none text-[190px] font-extrabold leading-none tracking-[-0.08em] text-transparent"
-        style={{ WebkitTextStroke: "1.5px rgba(143,206,0,.4)" }}>YL</span>
-      <h2 className="relative text-[34px] font-extrabold leading-tight tracking-[-0.02em]">
-        Let&rsquo;s turn your idea into a <span style={{ color: LIME }}>product.</span>
+    <div className="studio-card rounded-[26px] border border-black/10 p-8 shadow-sm sm:p-10">
+      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
+        <span className="h-px w-5" style={{ background: LIME }} /> CONTACT
+      </p>
+      <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">
+        Let&rsquo;s turn your idea into a product.
       </h2>
-      <p className="relative mt-3 text-[15px] leading-relaxed text-white/65">
+      <p className="mt-3 text-[15px] leading-relaxed text-black/60">
         Tell us what you want to build. Your message comes straight to our email.
       </p>
       {status === "success" ? (
-        <p className="relative mt-7 flex items-center gap-2 rounded-2xl border border-white/25 px-5 py-4 text-[15px] font-semibold">
+        <p className="mt-7 flex items-center gap-2 rounded-xl border border-black/10 px-5 py-4 text-[15px] font-semibold">
           <Check size={18} style={{ color: LIME }} /> Message sent. We will reply on your email.
         </p>
       ) : (
-        <form onSubmit={submit} className="relative mt-7 flex max-w-[520px] flex-col gap-2.5">
-          <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className={input} />
-          <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className={input} />
-          <textarea required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="What do you want to build?" rows={3} className={input} />
+        <form onSubmit={submit} className="mt-7 flex flex-col gap-4">
+          <div>
+            <label htmlFor="cf-name" className={label}>Your name</label>
+            <input id="cf-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" className={input} />
+          </div>
+          <div>
+            <label htmlFor="cf-email" className={label}>Your email</label>
+            <input id="cf-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
+          </div>
+          <div>
+            <label htmlFor="cf-msg" className={label}>What do you want to build?</label>
+            <textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system..." rows={4} className={input} />
+          </div>
           <button type="submit" disabled={status === "sending"}
             className="keep-dark-text flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold disabled:opacity-60" style={{ background: LIME }}>
             {status === "sending" ? "Sending..." : "Send Message"} <ArrowRight size={17} />
           </button>
-          {status === "error" && <p className="text-[14px] text-red-300">Message nahi gaya. Email kar dijiye: {EMAIL}</p>}
+          {status === "error" && <p className="text-[14px] text-red-600">Could not send. Please email us at {EMAIL}</p>}
         </form>
       )}
-      <div className="relative mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-white/70">
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-black/60">
         {["Free consultation", "Reply on email", "No commitment"].map((x) => (
           <span key={x} className="flex items-center gap-1.5"><Check size={15} style={{ color: LIME }} />{x}</span>
         ))}
@@ -475,9 +486,6 @@ export function Why() {
         ))}
       </div>
       <div className="mt-10 flex flex-wrap gap-3">
-        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="keep-dark-text flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold" style={{ background: LIME }}>
-          <MessageCircle size={17} /> Chat on WhatsApp
-        </a>
         <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-black/20 bg-white px-5 py-3 text-[14px] font-bold">
           <Mail size={17} /> {EMAIL}
         </a>
@@ -486,88 +494,127 @@ export function Why() {
   );
 }
 
-const INSIGHTS = [
-  { tag: "ERP", title: "Registers se system tak: school aur business ke records ek jagah",
-    short: "Attendance, fees aur reports alag-alag sheets me hon to galti pakki hai. Ek system sab jod deta hai.",
-    full: "Jab attendance ek register me, fees dusri sheet me aur reports teesri jagah hon, to har month end par milan karna padta hai aur galtiyan chhup jaati hain. ERP system me ek baar entry hoti hai aur wahi data report, receipt aur summary — teeno me dikhta hai. Staff Manager isi soch par bana hai: attendance mark karo, salary khud banti hai, Excel export ready milta hai." },
-  { tag: "AI / WhatsApp", title: "WhatsApp par AI assistant: customer ko jawab, aapko lead",
-    short: "Customer raat ko message kare to bhi jawab mile, aur har enquiry aapke paas save ho jaye.",
-    full: "Zyada tar customers WhatsApp par hi poochhte hain — price, timing, location. AI assistant in sawalon ke jawab turant deta hai, naam aur number save kar leta hai, aur jab baat deal par aaye to aapko handover kar deta hai. Isse koi enquiry miss nahi hoti aur aapko har message ka jawab khud nahi dena padta." },
-  { tag: "Websites", title: "Website slow hai to customer gaya: speed kyun sabse pehle",
-    short: "Phone par 3 second se zyada load hone wali site aadhe visitors kho deti hai. Halki, fast site hi kaam karti hai.",
-    full: "India me zyada tar log phone aur mobile data par site kholte hain. Bhari images aur faltu scripts site ko slow kar dete hain, aur visitor back dabaa deta hai. Hum sites halki rakhte hain — sahi size ki images, kam code, fast hosting — taaki page turant khule aur customer ruk kar padhe." },
-];
-
 export function Insights({ preview = false }: { preview?: boolean }) {
   return (
     <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
       <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
         <span className="h-px w-5" style={{ background: LIME }} /> INSIGHTS
       </p>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Kaam ki baatein,<br />seedhi bhasha me.</h2>
+      <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Insights</h2>
+      <div className="studio-card mt-10 rounded-[22px] border border-dashed border-black/20 p-10 text-center">
+        <p className="text-[20px] font-extrabold tracking-tight">Coming soon</p>
+        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed text-black/60">
+          Articles and updates from YS Labs will be published here.
+        </p>
         {preview && (
-          <a href="/insights" className="flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
-            Read more <ArrowRight size={16} />
+          <a href="/insights" className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
+            View Insights <ArrowRight size={16} />
           </a>
         )}
-      </div>
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
-        {INSIGHTS.map((a) => (
-          <article key={a.title} className="studio-card rounded-[22px] border border-black/10 p-6">
-            <span className="keep-dark-text rounded-full px-3 py-1 text-[11px] font-extrabold tracking-wide" style={{ background: LIME }}>{a.tag}</span>
-            <h3 className="mt-4 text-[18px] font-extrabold leading-snug tracking-tight">{a.title}</h3>
-            <p className="mt-2 text-[14px] leading-relaxed text-black/65">{preview ? a.short : a.full}</p>
-            {preview && <a href="/insights" className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-bold">Read more <ArrowRight size={15} /></a>}
-          </article>
-        ))}
       </div>
     </section>
   );
 }
 
 export function Footer() {
+  const col = "text-[13px] font-bold uppercase tracking-[0.14em] text-white/45";
+  const link = "text-[14px] text-white/70 transition hover:text-white";
   return (
-    <footer className="border-t border-black/10">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:px-10">
+    <footer className="text-white" style={{ background: INK }}>
+      {/* CTA band */}
+      <div className="border-b border-white/10">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-6 px-5 py-12 lg:px-10">
+          <div className="max-w-[560px]">
+            <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[36px]">
+              Tell us what you&rsquo;re building toward.
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-white/60">
+              We start by understanding how your work runs, then build the
+              technology that moves it forward.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="/contact" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-110" style={{ background: LIME }}>
+              Start a Project <ArrowUpRight size={17} />
+            </a>
+            <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[15px] font-semibold transition hover:bg-white/10">
+              <Mail size={16} /> {EMAIL}
+            </a>
+          </div>
+        </div>
+      </div>
+      {/* Link columns */}
+      <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-[260px] text-[14px] leading-relaxed text-black/60">
-            Websites, apps &amp; AI tools for real businesses. Indore, India.
+          <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block rounded-2xl bg-white px-3 py-2 text-black">
+            <YsLogo tagline />
+          </a>
+          <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">
+            Websites, apps &amp; AI tools for real businesses and schools.
+          </p>
+          <p className="mt-3 flex items-center gap-2 text-[13px] font-semibold" style={{ color: LIME }}>
+            Learn <span className="text-white/40">•</span> Build <span className="text-white/40">•</span> Innovate
           </p>
         </div>
-        <div>
-          <h3 className="text-[14px] font-extrabold">Explore</h3>
-          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
-            {NAV.map(([label, href]) => <li key={label}><a className="hover:text-black" href={href}>{label}</a></li>)}
+        <nav aria-label="Services">
+          <h3 className={col}>Services</h3>
+          <ul className="mt-4 space-y-2.5">
+            {ALL_SERVICES.map((sv) => (
+              <li key={sv.title}><a className={link} href="/services">{sv.title}</a></li>
+            ))}
           </ul>
-        </div>
-        <div>
-          <h3 className="text-[14px] font-extrabold">Live Products</h3>
-          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
-            <li><a className="hover:text-black" href="/store">YS Store</a></li>
-            <li><a className="hover:text-black" href="/staffmanager/">Staff Manager</a></li>
-            <li><a className="hover:text-black" href="/MathMitra">MathMitra</a></li>
-            <li><a className="hover:text-black" href="/lifegame">Life Game</a></li>
+        </nav>
+        <nav aria-label="Explore">
+          <h3 className={col}>Explore</h3>
+          <ul className="mt-4 space-y-2.5">
+            {NAV.map(([label, href]) => <li key={label}><a className={link} href={href}>{label}</a></li>)}
           </ul>
-        </div>
+        </nav>
+        <nav aria-label="Live products">
+          <h3 className={col}>Live Products</h3>
+          <ul className="mt-4 space-y-2.5">
+            <li><a className={link} href="/store">YS Store</a></li>
+            <li><a className={link} href="/staffmanager/">Staff Manager</a></li>
+            <li><a className={link} href="/MathMitra">MathMitra</a></li>
+            <li><a className={link} href="/lifegame">Life Game</a></li>
+          </ul>
+        </nav>
         <div>
-          <h3 className="text-[14px] font-extrabold">Contact</h3>
-          <ul className="mt-4 space-y-2.5 text-[14px] text-black/60">
-            <li><a className="hover:text-black" href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-            <li><a className="hover:text-black" href={WHATSAPP_URL} target="_blank" rel="noreferrer">WhatsApp</a></li>
-            <li><a className="hover:text-black" href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
-            <li>Indore, Madhya Pradesh, India</li>
+          <h3 className={col}>Contact</h3>
+          <ul className="mt-4 space-y-2.5">
+            <li><a className={link} href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+            <li><a className={link} href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
+            <li className="text-[14px] leading-relaxed text-white/70">Indore, Madhya Pradesh, India</li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-black/10">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-[13px] text-black/55 lg:px-10">
+      {/* Bottom bar */}
+      <div className="border-t border-white/10">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-5 text-[13px] text-white/50 lg:px-10">
           <span>© 2026 YS Labs. All rights reserved.</span>
-          <span>Learn • Build • Innovate</span>
+          <span>Indore, India</span>
         </div>
       </div>
     </footer>
+  );
+}
+
+/* Floating WhatsApp button — Kavya, our WhatsApp assistant (9826875811) */
+export function WhatsAppFloat() {
+  return (
+    <a
+      href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`}
+      target="_blank" rel="noreferrer" aria-label="Chat with Kavya on WhatsApp"
+      className="group fixed bottom-5 right-5 z-50 flex items-center gap-0 rounded-full p-3.5 text-white shadow-xl transition-all duration-300 hover:gap-2.5 hover:pr-5 sm:bottom-6 sm:right-6"
+      style={{ background: "#25d366" }}
+    >
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden>
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+      </svg>
+      <span className="max-w-0 overflow-hidden whitespace-nowrap text-[14px] font-bold opacity-0 transition-all duration-300 group-hover:max-w-[160px] group-hover:opacity-100">
+        Chat with Kavya
+      </span>
+    </a>
   );
 }
 
@@ -577,6 +624,7 @@ export function PageShell({ children }: { children: React.ReactNode }) {
       <Header />
       {children}
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
@@ -594,6 +642,7 @@ export default function StudioHome() {
         <Why />
       </section>
       <Footer />
+      <WhatsAppFloat />
     </div>
   );
 }
