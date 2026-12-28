@@ -711,3 +711,117 @@ html[data-theme="dark"] .theme-studio [data-slot="card"] { border-color: rgba(24
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
 }
+
+/* ---- Main UI v3 28 Dec: navy product console (not portfolio editorial) ----
+   Portfolio = cream/orange editorial. YS Labs main = blue-grey + navy,
+   rounded shadcn panels, floating pill nav, soft product depth. */
+.theme-studio {
+  --studio-bg: #edf1f7;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(103,232,249,.28), transparent 60%),
+    radial-gradient(820px 520px at 92% 4%, rgba(143,206,0,.20), transparent 60%),
+    #edf1f7;
+  color: #0a1633;
+}
+html[data-theme="dark"] .theme-studio {
+  --studio-bg: #070d1f;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(34,211,238,.14), transparent 60%),
+    radial-gradient(820px 520px at 92% 4%, rgba(143,206,0,.12), transparent 60%),
+    #070d1f;
+  color: #eef3ff;
+}
+.theme-studio .studio-header {
+  background: rgba(255,255,255,.82);
+  backdrop-filter: blur(18px) saturate(1.4);
+  color: #0a1633;
+}
+html[data-theme="dark"] .theme-studio .studio-header {
+  background: rgba(13,24,52,.82);
+  color: #eef3ff;
+  border-color: rgba(255,255,255,.12) !important;
+}
+.theme-studio .studio-header [data-active] { background: #0a1633; color: #fff; }
+html[data-theme="dark"] .theme-studio .studio-header [data-active] { background: #8fce00; color: #0a1633; }
+.theme-studio [data-slot="button"] {
+  border-radius: 999px;
+  box-shadow: 0 14px 30px -16px rgba(10,22,51,.55);
+}
+.theme-studio [data-slot="button"]:hover { transform: translateY(-1px); }
+.theme-studio [data-slot="badge"] {
+  border-radius: 999px;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: .01em; text-transform: none;
+  padding: .45rem .8rem;
+}
+.theme-studio .console-chip {
+  background: rgba(255,255,255,.72);
+  border-color: rgba(10,22,51,.12);
+  color: inherit;
+}
+html[data-theme="dark"] .theme-studio .console-chip {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.16);
+}
+.theme-studio .console-panel,
+.theme-studio [data-slot="card"].console-panel {
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(255,255,255,.75);
+  box-shadow: 0 28px 70px -38px rgba(10,22,51,.45);
+  color: #0a1633;
+}
+html[data-theme="dark"] .theme-studio .console-panel,
+html[data-theme="dark"] .theme-studio [data-slot="card"].console-panel {
+  background: rgba(16,29,61,.88);
+  border-color: rgba(255,255,255,.12);
+  color: #eef3ff;
+}
+.theme-studio .console-menu { background: rgba(255,255,255,.66); color: inherit; }
+html[data-theme="dark"] .theme-studio .console-menu { background: rgba(255,255,255,.06); }
+.theme-studio .console-float { background: rgba(255,255,255,.94); color: #0a1633; }
+html[data-theme="dark"] .theme-studio .console-float { background: rgba(16,29,61,.96); color: #eef3ff; }
+.theme-studio .console-soft { background: rgba(143,206,0,.16); }
+html[data-theme="dark"] .theme-studio .console-soft { background: rgba(143,206,0,.12); }
+.theme-studio .console-tabs {
+  border: 0; border-radius: 999px; padding: 5px;
+  background: rgba(10,22,51,.06);
+}
+html[data-theme="dark"] .theme-studio .console-tabs { background: rgba(255,255,255,.08); }
+.theme-studio .console-tab {
+  border-radius: 999px; font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none;
+}
+.theme-studio .console-tab[data-state="active"] { background: #0a1633; color: #fff; box-shadow: 0 8px 20px -10px rgba(10,22,51,.7); }
+html[data-theme="dark"] .theme-studio .console-tab[data-state="active"] { background: #8fce00; color: #0a1633; }
+.theme-studio .console-tabs-dark {
+  border: 0; border-radius: 999px; padding: 5px; background: rgba(255,255,255,.09);
+}
+.theme-studio .console-tab-dark {
+  border-radius: 999px; font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.65);
+}
+.theme-studio .console-tab-dark[data-state="active"] { background: #8fce00; color: #0a1633; }
+.theme-studio [data-slot="input"],
+.theme-studio [data-slot="textarea"],
+.theme-studio .console-select {
+  border-radius: 16px;
+  border: 1px solid rgba(10,22,51,.13);
+  background: rgba(237,241,247,.75);
+  color: inherit;
+}
+.theme-studio [data-slot="textarea"] { padding: 14px 16px; }
+html[data-theme="dark"] .theme-studio [data-slot="input"],
+html[data-theme="dark"] .theme-studio [data-slot="textarea"],
+html[data-theme="dark"] .theme-studio .console-select {
+  border-color: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: #eef3ff;
+}
+.theme-studio .console-segment { background: rgba(237,241,247,.9); }
+html[data-theme="dark"] .theme-studio .console-segment { background: rgba(255,255,255,.07); }
+.theme-studio [data-slot="label"] { font-size: 13px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-studio [data-slot="button"]:hover { transform: none; }
+}
+.theme-studio .studio-header a span span:last-child { white-space: nowrap; }
