@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { YsMoon, YsSun } from "@/components/icons";
 
 export const THEME_KEY = "yslabs-theme";
 const EVENT = "yslabs-theme-change";
@@ -41,8 +42,10 @@ export function useTheme() {
 
 export default function ThemeToggle({
   className = "",
+  variant = "default",
 }: {
   className?: string;
+  variant?: "default" | "orbit";
 }) {
   const { dark, mounted, toggle } = useTheme();
   return (
@@ -53,7 +56,7 @@ export default function ThemeToggle({
       title={dark ? "Light mode" : "Dark mode"}
       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition hover:scale-105 ${className}`}
     >
-      {mounted && dark ? <Sun size={18} /> : <Moon size={18} />}
+      {variant === "orbit" ? (mounted && dark ? <YsSun size={19} /> : <YsMoon size={19} />) : mounted && dark ? <Sun size={18} /> : <Moon size={18} />}
     </button>
   );
 }

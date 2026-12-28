@@ -3,10 +3,11 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BadgeCheck, Bot, Check, Clock3,
-  GraduationCap, Layers3, Mail, MapPin, Menu, MessageCircle, Phone, Plus,
-  Rocket, ShieldCheck, Sparkles, Store, Trash2, Workflow, X,
-} from "lucide-react";
+  OrbitArc, YsArrow, YsArrowOut, YsArrowUp, YsBack, YsCheck, YsChat, YsClock,
+  YsClose, YsConsole, YsFlow, YsFork, YsLaunch, YsMail, YsMenu, YsPhone, YsPin,
+  YsPlus, YsSchool, YsShield, YsStore, YsTrash, YsVerified, YsWeb, YsErp, YsCrm,
+  YsApp, YsCode,
+} from "@/components/icons";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, PROCESS, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
 import YsLogo from "@/components/YsLogo";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -35,7 +36,7 @@ function SectionHead({ label, title, desc, right }: { label: string; title: Reac
   return (
     <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
       <div className="max-w-[720px]">
-        <Badge variant="outline" className="console-chip"><Sparkles size={13} /> {label}</Badge>
+        <Badge variant="outline" className="console-chip"><YsFork size={14} /> {label}</Badge>
         <h2 className="mt-5 text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.04] tracking-[-0.035em]">{title}</h2>
         {desc && <p className="mt-4 max-w-[600px] text-[16px] leading-relaxed opacity-65">{desc}</p>}
       </div>
@@ -49,33 +50,33 @@ export function Header() {
   const pathname = usePathname();
   return (
     <header className="sticky top-3 z-50 px-3 sm:px-5">
-      <div className="studio-header mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 rounded-full border border-white/60 px-4 shadow-[0_18px_50px_-24px_rgba(10,22,51,0.45)] sm:px-5">
+      <div className="studio-header mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 ys-header-shape border border-white/60 px-4 shadow-[0_18px_50px_-24px_rgba(10,22,51,0.45)] sm:px-5">
         <Logo />
-        <nav className="hidden items-center gap-1 rounded-full bg-[#0a1633]/[0.055] p-1.5 lg:flex" aria-label="Main">
+        <nav className="ys-nav-track hidden items-center gap-1 bg-[#0a1633]/[0.055] p-1.5 lg:flex" aria-label="Main">
           {NAV.map(([label, href]) => (
             <a key={label} href={href} data-active={pathname === href || undefined}
-              className={`rounded-full px-4 py-2 text-[14px] font-semibold transition ${pathname === href ? "bg-[#0a1633] text-white shadow-md" : "opacity-65 hover:bg-white hover:opacity-100"}`}>
+              className={`ys-nav-item px-4 py-2 text-[14px] font-semibold transition ${pathname === href ? "bg-[#0a1633] text-white shadow-md" : "opacity-65 hover:bg-white hover:opacity-100"}`}>
               {label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle className="rounded-full" />
-          <Button asChild variant="lime" className="max-sm:!hidden sm:inline-flex"><a href="/contact">Start a Project <ArrowUpRight /></a></Button>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0a1633]/[0.06] lg:hidden">
-            {open ? <X size={20} /> : <Menu size={20} />}
+          <ThemeToggle variant="orbit" className="ys-cut-tile border-current/15" />
+          <Button asChild variant="lime" className="max-sm:!hidden sm:inline-flex"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
+          <button onClick={() => setOpen(!open)} aria-label="Menu" className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#0a1633]/[0.06] lg:hidden">
+            {open ? <YsClose size={20} /> : <YsMenu size={20} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="studio-header mx-auto mt-2 max-w-[1320px] rounded-[28px] border border-white/60 p-3 shadow-xl lg:hidden" aria-label="Mobile">
+        <nav className="studio-header ys-cut-panel mx-auto mt-2 max-w-[1320px] border border-white/60 p-3 shadow-xl lg:hidden" aria-label="Mobile">
           {NAV.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setOpen(false)}
-              className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-[16px] font-bold ${pathname === href ? "bg-[#0a1633] text-white" : ""}`}>
-              {label}{pathname === href && <span className="h-2 w-2 rounded-full bg-[#8fce00]" aria-hidden />}
+              className={`ys-cut-tile flex items-center justify-between px-4 py-3.5 text-[16px] font-bold ${pathname === href ? "bg-[#0a1633] text-white" : ""}`}>
+              {label}{pathname === href && <span className="h-2 w-2 rotate-45 bg-[#8fce00]" aria-hidden />}
             </a>
           ))}
-          <Button asChild variant="lime" size="lg" className="mt-2 w-full"><a href="/contact" onClick={() => setOpen(false)}>Start a Project <ArrowUpRight /></a></Button>
+          <Button asChild variant="lime" size="lg" className="mt-2 w-full"><a href="/contact" onClick={() => setOpen(false)}>Start a Project <YsArrowOut /></a></Button>
         </nav>
       )}
     </header>
@@ -92,17 +93,17 @@ const WORK_CARDS: WorkCard[] = [
 function ProductConsole() {
   return (
     <div className="relative">
-      <div aria-hidden className="absolute -inset-8 rounded-[48px] bg-gradient-to-tr from-[#8fce00]/35 via-cyan-300/25 to-indigo-400/30 blur-2xl" />
-      <Card className="console-panel relative overflow-hidden !rounded-[32px] py-0 shadow-[0_35px_90px_-35px_rgba(10,22,51,0.55)] backdrop-blur">
+      <OrbitArc className="pointer-events-none absolute -inset-x-10 -top-16 w-[115%] max-w-none text-[#74ad00]/45" />
+      <Card className="console-panel ys-cut-panel relative overflow-hidden py-0 shadow-[0_35px_90px_-35px_rgba(10,22,51,0.55)] backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-2xl bg-[#0a1633] text-[#8fce00]"><Layers3 size={18} /></span>
+            <span className="ys-cut-tile flex h-9 w-9 items-center justify-center bg-[#0a1633] text-[#8fce00]"><YsConsole size={19} /></span>
             <div className="leading-tight">
               <p className="text-[14px] font-extrabold">YS Labs Console</p>
               <p className="text-[12px] opacity-55">Live products, one workspace</p>
             </div>
           </div>
-          <Badge className="!rounded-full"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0a1633]" /> Live</Badge>
+          <Badge><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</Badge>
         </div>
         <Tabs defaultValue="Staff Manager" className="gap-0 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
           <TabsList aria-label="Live products" className="console-tabs w-full justify-start overflow-x-auto">
@@ -110,7 +111,7 @@ function ProductConsole() {
           </TabsList>
           {WORK_CARDS.map((w) => (
             <TabsContent key={w.short} value={w.short} className="pt-4">
-              <a href={w.href} className="group block overflow-hidden rounded-[24px] bg-[#0a1633]">
+              <a href={w.href} className="ys-cut-panel group block overflow-hidden bg-[#0a1633]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
               </a>
@@ -119,14 +120,14 @@ function ProductConsole() {
                   <p className="text-[16px] font-extrabold">{w.short} <span className="ml-1 text-[12px] font-bold text-[#5f9400]">{w.metric}</span></p>
                   <p className="mt-0.5 text-[13px] opacity-60">{w.note}</p>
                 </div>
-                <Button asChild size="sm"><a href={w.href}>Open <ArrowUpRight /></a></Button>
+                <Button asChild size="sm"><a href={w.href}>Open <YsArrowOut /></a></Button>
               </div>
             </TabsContent>
           ))}
         </Tabs>
       </Card>
-      <div className="console-float absolute -bottom-9 left-5 flex items-center gap-3 rounded-3xl px-4 py-3 shadow-xl sm:-left-5">
-        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#8fce00] text-[#0a1633]"><Bot size={20} /></span>
+      <div className="console-float ys-cut-panel absolute -bottom-9 left-5 flex items-center gap-3 px-4 py-3 shadow-xl sm:-left-5">
+        <span className="ys-cut-tile flex h-11 w-11 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={38} plain /></span>
         <div className="leading-tight"><p className="text-[13px] font-extrabold">Kavya is online</p><p className="text-[12px] opacity-60">Answers on web &amp; WhatsApp</p></div>
       </div>
     </div>
@@ -136,14 +137,16 @@ function ProductConsole() {
 function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-0 h-[480px] w-[480px] rounded-full bg-cyan-300/25 blur-[110px]" />
-      <div aria-hidden className="pointer-events-none absolute -right-32 top-32 h-[420px] w-[420px] rounded-full bg-[#8fce00]/25 blur-[110px]" />
+      <OrbitArc className="pointer-events-none absolute -left-56 -top-24 w-[640px] text-[#0a1633]/25 dark:text-white/20" />
+      <OrbitArc className="pointer-events-none absolute -right-64 top-40 w-[560px] -scale-x-100 text-[#74ad00]/35" />
       <div className="relative mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-5 pb-24 pt-12 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8 lg:pb-28 lg:pt-16">
         <div>
-          <Badge variant="outline" className="console-chip"><span className="h-2 w-2 animate-pulse rounded-full bg-[#74ad00]" /> Taking new projects in Indore</Badge>
+          <Badge variant="outline" className="console-chip"><YsFork size={14} className="text-[#5f9400]" /> Taking new projects in Indore</Badge>
           <h1 className="mt-7 text-[clamp(44px,7.5vw,76px)] font-extrabold leading-[0.98] tracking-[-0.045em]">
             Your business,<br />
-            <span className="bg-gradient-to-r from-[#5f9400] via-[#74ad00] to-cyan-600 bg-clip-text text-transparent">running on</span><br />
+            <span className="relative inline-block text-[#5f9400]">running on
+              <svg viewBox="0 0 300 22" aria-hidden className="absolute -bottom-2 left-0 w-full"><path d="M4 16C80 4 210 2 296 10" fill="none" stroke="#8fce00" strokeWidth="5" strokeLinecap="round" /><circle cx="292" cy="10" r="5" fill="#0a1633" /></svg>
+            </span><br />
             better software.
           </h1>
           <p className="mt-7 max-w-[540px] text-[17px] leading-relaxed opacity-65">
@@ -152,13 +155,13 @@ function Hero() {
             the person who built them.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button asChild variant="lime" size="lg"><a href="/work">Explore live products <ArrowUpRight /></a></Button>
+            <Button asChild variant="lime" size="lg"><a href="/work">Explore live products <YsArrowOut /></a></Button>
             <Button asChild variant="outline" size="lg"><a href="/contact">Tell us your problem</a></Button>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[13px] font-semibold opacity-70">
-            <span className="flex items-center gap-2"><BadgeCheck size={16} className="text-[#74ad00]" /> 3 products live today</span>
-            <span className="flex items-center gap-2"><Bot size={16} className="text-[#74ad00]" /> Kavya answers 24×7</span>
-            <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-[#74ad00]" /> Direct builder support</span>
+            <span className="flex items-center gap-2"><YsVerified size={17} className="text-[#5f9400]" /> 3 products live today</span>
+            <span className="flex items-center gap-2"><YsChat size={17} className="text-[#5f9400]" /> Kavya answers 24×7</span>
+            <span className="flex items-center gap-2"><YsShield size={17} className="text-[#5f9400]" /> Direct builder support</span>
           </div>
         </div>
         <ProductConsole />
@@ -172,38 +175,42 @@ export function Services({ preview = false }: { preview?: boolean }) {
   const list = preview ? ALL_SERVICES.slice(0, 4) : ALL_SERVICES;
   const [active, setActive] = useState(list[0]?.title);
   const current = list.find((s) => s.title === active) ?? list[0];
-  const Icon = current.icon;
+  const SERVICE_GLYPH: Record<string, typeof YsWeb> = {
+    "Website Development": YsWeb, "ERP Systems": YsErp, "CRM": YsCrm,
+    "Custom Web Applications": YsApp, "Software Development": YsCode,
+  };
+  const Icon = SERVICE_GLYPH[current.title];
   return (
     <section id="services" className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8 lg:py-20">
       <SectionHead label="What we build" title="Pick a system. We shape it around your work."
         desc="Start with the problem you already feel every day — registers, follow-ups, enquiries — and we turn it into a simple product your team will actually use."
-        right={<Button asChild variant="outline"><a href={preview ? "/services" : "/contact"}>{preview ? "All services" : "Start a Project"} <ArrowRight /></a></Button>} />
+        right={<Button asChild variant="outline"><a href={preview ? "/services" : "/contact"}>{preview ? "All services" : "Start a Project"} <YsArrow /></a></Button>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[380px_minmax(0,1fr)]">
         <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0" role="tablist" aria-label="Services">
           {list.map((sv) => {
-            const SIcon = sv.icon;
+            const SIcon = SERVICE_GLYPH[sv.title];
             const selected = sv.title === current.title;
             return (
               <button key={sv.title} role="tab" aria-selected={selected} onClick={() => setActive(sv.title)}
-                className={`flex min-w-[230px] items-center gap-3.5 rounded-3xl border px-5 py-4 text-left transition lg:min-w-0 ${selected ? "border-[#0a1633] bg-[#0a1633] text-white shadow-[0_20px_45px_-25px_rgba(10,22,51,0.8)]" : "console-menu border-transparent hover:border-[#0a1633]/15"}`}>
-                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${selected ? "bg-[#8fce00] text-[#0a1633]" : "bg-[#8fce00]/20 text-[#5f9400]"}`}><SIcon size={20} /></span>
+                className={`flex min-w-[230px] items-center gap-3.5 ys-cut-panel border px-5 py-4 text-left transition lg:min-w-0 ${selected ? "border-[#0a1633] bg-[#0a1633] text-white shadow-[0_20px_45px_-25px_rgba(10,22,51,0.8)]" : "console-menu border-transparent hover:border-[#0a1633]/15"}`}>
+                <span className={`ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center ${selected ? "bg-[#8fce00] text-[#0a1633] [--ys-icon-accent:#0a1633]" : "bg-[#8fce00]/20 text-[#5f9400]"}`}>{SIcon ? <SIcon size={21} /> : <KavyaAvatar size={36} plain />}</span>
                 <span className="text-[15px] font-extrabold leading-snug">{sv.title}</span>
-                <ArrowRight size={16} className={`ml-auto shrink-0 ${selected ? "opacity-100" : "opacity-30"}`} />
+                <YsArrow size={16} className={`ml-auto shrink-0 ${selected ? "opacity-100" : "opacity-30"}`} />
               </button>
             );
           })}
         </div>
-        <Card className="console-panel relative overflow-hidden !rounded-[32px] py-0">
-          <div aria-hidden className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#8fce00]/25 blur-[70px]" />
+        <Card className="console-panel ys-cut-panel relative overflow-hidden py-0">
+          <OrbitArc className="pointer-events-none absolute -right-32 -top-20 w-[380px] text-[#74ad00]/30" />
           <CardContent className="relative p-7 sm:p-10">
-            <span className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-[#0a1633] text-[#8fce00]"><Icon size={26} /></span>
+            <span className="ys-cut-tile flex h-14 w-14 items-center justify-center bg-[#0a1633] text-[#8fce00]">{Icon ? <Icon size={27} /> : <KavyaAvatar size={48} plain />}</span>
             <h3 className="mt-6 max-w-[560px] text-[clamp(26px,4vw,38px)] font-extrabold leading-tight tracking-[-0.03em]">{current.title}</h3>
             <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed opacity-65">{current.desc}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {current.tags.map((t) => <Badge key={t} variant="outline" className="console-chip">{t}</Badge>)}
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Button asChild variant="lime" size="lg"><a href={`/contact?service=${encodeURIComponent(current.title)}`}>Start with this <ArrowUpRight /></a></Button>
+              <Button asChild variant="lime" size="lg"><a href={`/contact?service=${encodeURIComponent(current.title)}`}>Start with this <YsArrowOut /></a></Button>
               <p className="text-[13px] font-semibold opacity-55">Free first consultation · Clear quote before work</p>
             </div>
           </CardContent>
@@ -219,10 +226,10 @@ export function Work({ preview = false }: { preview?: boolean }) {
   const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter);
   return (
     <section id="work" className="px-3 py-4 sm:px-5">
-      <div className="mx-auto max-w-[1320px] rounded-[40px] bg-[#0a1633] px-5 py-16 text-white lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a1633] px-5 py-16 text-white lg:px-10 lg:py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Badge className="!rounded-full !bg-white/10 !text-white"><Sparkles size={13} /> Live right now</Badge>
+            <Badge className="!bg-white/10 !text-white"><YsFork size={14} /> Live right now</Badge>
             <h2 className="mt-5 max-w-[640px] text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.04] tracking-[-0.035em]">Products people can open, not promises in a deck.</h2>
           </div>
           <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
@@ -235,21 +242,21 @@ export function Work({ preview = false }: { preview?: boolean }) {
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5 md:grid-cols-2 lg:grid-cols-3">
           {shown.map((w) => (
-            <a key={w.name} href={w.href} className="group overflow-hidden rounded-[28px] bg-white/[0.07] ring-1 ring-white/10 transition hover:-translate-y-1.5 hover:bg-white/[0.1]">
+            <a key={w.name} href={w.href} className="ys-cut-panel group overflow-hidden bg-white/[0.07] ring-1 ring-white/10 transition hover:-translate-y-1.5 hover:bg-white/[0.1]">
               <span className="relative block overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rounded-full bg-[#0a1633]" /> Live</span>
+                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</span>
               </span>
               <span className="block p-6">
                 <span className="flex items-start justify-between gap-3">
                   <span className="text-[19px] font-extrabold tracking-tight">{w.short}</span>
-                  <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/70">{w.metric}</span>
+                  <span className="ys-live-tag bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/70">{w.metric}</span>
                 </span>
                 <span className="mt-2 block text-[14px] leading-relaxed text-white/60">{w.note}</span>
                 <span className="mt-5 flex items-center justify-between text-[13px] font-bold">
                   <span className="text-white/50">{w.cat} · {w.metricLabel}</span>
-                  <span className="flex items-center gap-1 text-[#a6e813]">Open <ArrowUpRight size={15} /></span>
+                  <span className="flex items-center gap-1 text-[#a6e813]">Open <YsArrowOut size={15} /></span>
                 </span>
               </span>
             </a>
@@ -257,7 +264,7 @@ export function Work({ preview = false }: { preview?: boolean }) {
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-[15px] text-white/60">The same care goes into every client build.</p>
-          <Button asChild variant="lime"><a href={preview ? "/work" : "/contact"}>{preview ? "Full work page" : "Start a Project"} <ArrowUpRight /></a></Button>
+          <Button asChild variant="lime"><a href={preview ? "/work" : "/contact"}>{preview ? "Full work page" : "Start a Project"} <YsArrowOut /></a></Button>
         </div>
       </div>
     </section>
@@ -314,19 +321,19 @@ export function ContactForm() {
   const select = "console-select flex h-12 w-full px-4 text-[15px] outline-none";
   const optional = <span className="font-medium normal-case tracking-normal opacity-50">(optional)</span>;
   return (
-    <Card className="console-panel relative overflow-hidden !rounded-[32px] py-0">
-      <div aria-hidden className="absolute -right-24 -top-24 h-56 w-56 rounded-full bg-cyan-300/25 blur-[65px]" />
+    <Card className="console-panel ys-cut-panel relative overflow-hidden py-0">
+      <OrbitArc className="pointer-events-none absolute -right-36 -top-16 w-[340px] text-[#0a1633]/20 dark:text-white/15" />
       <CardContent className="relative p-6 sm:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Badge variant="outline" className="console-chip"><Workflow size={13} /> New enquiry</Badge>
-          <Badge className="!rounded-full">Free consultation</Badge>
+          <Badge variant="outline" className="console-chip"><YsFlow size={14} /> New enquiry</Badge>
+          <Badge>Free consultation</Badge>
         </div>
         <h2 className="mt-5 text-[clamp(27px,4vw,38px)] font-extrabold leading-tight tracking-[-0.03em]">
           Tell us the problem.<br />We&rsquo;ll reply with a plan.
         </h2>
         {status === "success" ? (
-          <div className="console-soft mt-8 rounded-[28px] px-6 py-10 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#8fce00] text-[#0a1633]"><Check size={26} strokeWidth={3} /></span>
+          <div className="console-soft ys-cut-panel mt-8 px-6 py-10 text-center">
+            <span className="ys-cut-tile mx-auto flex h-14 w-14 items-center justify-center bg-[#8fce00] text-[#0a1633] [--ys-icon-accent:#0a1633]"><YsCheck size={27} strokeWidth={2.6} /></span>
             <p className="mt-4 text-[19px] font-extrabold">Message sent</p>
             <p className="mt-1 text-[14px] opacity-65">Thank you{name ? `, ${name.split(" ")[0]}` : ""}. We will reply on your {preferred.toLowerCase()}.</p>
             <Button variant="outline" className="mt-6" onClick={() => { setStatus("idle"); setIdea(""); }}>Send another message</Button>
@@ -374,7 +381,7 @@ export function ContactForm() {
             <div className="space-y-2"><Label htmlFor="cf-msg">What do you want to build?</Label>
               <Textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system — a few lines is enough..." rows={4} /></div>
             <Button type="submit" variant="lime" size="lg" disabled={status === "sending"} className="w-full sm:w-auto sm:self-start sm:px-10">
-              {status === "sending" ? "Sending..." : "Send message"} <ArrowRight />
+              {status === "sending" ? "Sending..." : "Send message"} <YsArrow />
             </Button>
             {status === "error" && <p className="text-[14px] text-red-600">Could not send. Please email us at <a className="font-bold underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
             <p className="text-[12px] font-semibold opacity-45">Goes only to our email · No spam · No sharing</p>
@@ -393,21 +400,21 @@ export function Why() {
     ["Shaped to your workflow", "Attendance, fees, billing — in your format, not a template you have to bend around."],
   ];
   return (
-    <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#0a1633] via-[#10245c] to-[#173b7a] p-7 text-white sm:p-9">
-      <div aria-hidden className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[#8fce00]/30 blur-[70px]" />
+    <div className="ys-cut-panel relative overflow-hidden bg-[#0a1633] p-7 text-white sm:p-9">
+      <OrbitArc className="pointer-events-none absolute -right-36 -top-14 w-[360px] text-[#8fce00]/40" />
       <div className="relative">
-        <Badge className="!rounded-full !bg-white/10 !text-white"><ShieldCheck size={13} /> Why YS Labs</Badge>
+        <Badge className="!bg-white/10 !text-white"><YsShield size={14} /> Why YS Labs</Badge>
         <h2 className="mt-5 text-[clamp(28px,4vw,40px)] font-extrabold leading-tight tracking-[-0.03em]">A product team, not an agency desk.</h2>
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {why.map(([t, d]) => (
-            <div key={t} className="rounded-3xl bg-white/[0.07] p-5 ring-1 ring-white/10">
-              <Check size={18} className="text-[#a6e813]" />
+            <div key={t} className="ys-cut-panel bg-white/[0.07] p-5 ring-1 ring-white/10">
+              <YsCheck size={19} className="text-[#a6e813]" />
               <h3 className="mt-3 text-[16px] font-extrabold">{t}</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">{d}</p>
             </div>
           ))}
         </div>
-        <Button asChild variant="lime" className="mt-7"><a href={`mailto:${EMAIL}`}><Mail /> {EMAIL}</a></Button>
+        <Button asChild variant="lime" className="mt-7"><a href={`mailto:${EMAIL}`}><YsMail /> {EMAIL}</a></Button>
       </div>
     </div>
   );
@@ -417,10 +424,10 @@ export function Insights({ preview = false }: { preview?: boolean }) {
   return (
     <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8">
       <SectionHead label="Insights" title="Notes from inside the build."
-        right={preview ? <Button asChild variant="outline"><a href="/insights">View Insights <ArrowRight /></a></Button> : undefined} />
-      <div className="console-panel flex flex-wrap items-center justify-between gap-6 rounded-[32px] px-7 py-10 sm:px-10">
+        right={preview ? <Button asChild variant="outline"><a href="/insights">View Insights <YsArrow /></a></Button> : undefined} />
+      <div className="console-panel ys-cut-panel flex flex-wrap items-center justify-between gap-6 px-7 py-10 sm:px-10">
         <div className="flex items-center gap-5">
-          <span className="hidden h-16 w-16 shrink-0 items-center justify-center rounded-[24px] bg-[#0a1633] sm:flex"><KavyaAvatar size={54} plain /></span>
+          <span className="ys-cut-panel hidden h-16 w-16 shrink-0 items-center justify-center bg-[#0a1633] sm:flex"><KavyaAvatar size={54} plain /></span>
           <div>
             <p className="text-[23px] font-extrabold tracking-tight">Coming soon</p>
             <p className="mt-1.5 max-w-[460px] text-[15px] opacity-65">Articles and updates from YS Labs will be published here.</p>
@@ -435,12 +442,12 @@ export function Insights({ preview = false }: { preview?: boolean }) {
 function PageHero({ eyebrow, title, desc }: { eyebrow: string; title: React.ReactNode; desc: string }) {
   return (
     <section className="px-3 pt-4 sm:px-5">
-      <div className="relative mx-auto max-w-[1320px] overflow-hidden rounded-[40px] bg-[#0a1633] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-16">
-        <div aria-hidden className="absolute -right-24 -top-32 h-80 w-80 rounded-full bg-[#8fce00]/25 blur-[90px]" />
-        <div aria-hidden className="absolute -bottom-40 left-1/3 h-72 w-72 rounded-full bg-cyan-400/20 blur-[90px]" />
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a1633] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-16">
+        <OrbitArc className="pointer-events-none absolute -right-40 -top-24 w-[560px] text-[#8fce00]/35" />
+        <YsFork size={190} strokeWidth={0.7} className="pointer-events-none absolute -bottom-16 right-8 text-white/10 [--ys-icon-accent:rgba(143,206,0,0.35)]" />
         <div className="relative">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-semibold text-white/55">
-            <a href="/" className="hover:text-white">Home</a><span aria-hidden>/</span><span className="text-[#a6e813]">{eyebrow}</span>
+            <a href="/" className="hover:text-white">Home</a><span aria-hidden className="font-extrabold text-[#8fce00]">/</span><span className="text-[#a6e813]">{eyebrow}</span>
           </nav>
           <h1 className="mt-8 max-w-[900px] text-[clamp(38px,6.5vw,66px)] font-extrabold leading-[1.0] tracking-[-0.04em]">{title}</h1>
           <p className="mt-6 max-w-[620px] text-[16px] leading-relaxed text-white/65">{desc}</p>
@@ -461,9 +468,9 @@ const SERVICE_INCLUDES: Record<string, string[]> = {
 
 export function ServicesPage() {
   const audiences = [
-    { icon: GraduationCap, title: "Schools & institutes", desc: "Websites, fee and attendance systems, and enquiry handling for schools and coaching institutes." },
-    { icon: Store, title: "Local businesses", desc: "Websites, billing, staff and customer systems for shops, clinics, agencies and service businesses." },
-    { icon: Rocket, title: "Startups & creators", desc: "MVPs and tools built fast — the smallest useful version first, then improved with real users." },
+    { icon: YsSchool, title: "Schools & institutes", desc: "Websites, fee and attendance systems, and enquiry handling for schools and coaching institutes." },
+    { icon: YsStore, title: "Local businesses", desc: "Websites, billing, staff and customer systems for shops, clinics, agencies and service businesses." },
+    { icon: YsLaunch, title: "Startups & creators", desc: "MVPs and tools built fast — the smallest useful version first, then improved with real users." },
   ];
   const faqs = [
     ["How much does it cost?", "It depends on what you need. Tell us on the contact form or WhatsApp — the first consultation is free, and we quote before any work starts. No hidden charges."],
@@ -479,12 +486,12 @@ export function ServicesPage() {
       <section className="mx-auto max-w-[1320px] px-5 pb-16 lg:px-8">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
           {ALL_SERVICES.map((sv) => (
-            <Card key={sv.title} className="console-panel !rounded-[28px] py-0">
+            <Card key={sv.title} className="console-panel ys-cut-panel py-0">
               <CardContent className="p-6">
                 <p className="text-[15px] font-extrabold">{sv.title} includes</p>
                 <ul className="mt-4 space-y-2.5">
                   {(SERVICE_INCLUDES[sv.title] ?? []).map((x) => (
-                    <li key={x} className="flex items-start gap-2.5 text-[14px] leading-relaxed opacity-75"><Check size={16} className="mt-0.5 shrink-0 text-[#5f9400]" />{x}</li>
+                    <li key={x} className="flex items-start gap-2.5 text-[14px] leading-relaxed opacity-75"><YsCheck size={17} className="mt-0.5 shrink-0 text-[#5f9400]" />{x}</li>
                   ))}
                 </ul>
               </CardContent>
@@ -493,13 +500,13 @@ export function ServicesPage() {
         </div>
       </section>
       <section className="px-3 sm:px-5">
-        <div className="mx-auto max-w-[1320px] rounded-[40px] bg-[#0a1633] px-6 py-16 text-white lg:px-8">
-          <Badge className="!rounded-full !bg-white/10 !text-white"><Workflow size={13} /> Our process</Badge>
+        <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a1633] px-6 py-16 text-white lg:px-8">
+          <Badge className="!bg-white/10 !text-white"><YsFlow size={14} /> Our process</Badge>
           <h2 className="mt-5 max-w-[640px] text-[clamp(30px,4.5vw,46px)] font-extrabold leading-tight tracking-[-0.03em]">Four clear stages. No black box.</h2>
           <ol className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {PROCESS.map((st, i) => (
-              <li key={st.index} className="rounded-[28px] bg-white/[0.07] p-6 ring-1 ring-white/10">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#8fce00] text-[15px] font-extrabold text-[#0a1633]">{i + 1}</span>
+              <li key={st.index} className="ys-cut-panel bg-white/[0.07] p-6 ring-1 ring-white/10">
+                <span className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#8fce00] text-[15px] font-extrabold text-[#0a1633]">{i + 1}</span>
                 <h3 className="mt-5 text-[18px] font-extrabold">{st.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/60">{st.desc}</p>
               </li>
@@ -511,9 +518,9 @@ export function ServicesPage() {
         <SectionHead label="Who we build for" title="Shaped around your kind of work." />
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-3">
           {audiences.map((a) => (
-            <Card key={a.title} className="console-panel !rounded-[28px] py-0">
+            <Card key={a.title} className="console-panel ys-cut-panel py-0">
               <CardContent className="p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8fce00]/25 text-[#5f9400]"><a.icon size={22} /></span>
+                <span className="ys-cut-tile flex h-12 w-12 items-center justify-center bg-[#8fce00]/25 text-[#5f9400]"><a.icon size={22} /></span>
                 <h3 className="mt-5 text-[18px] font-extrabold">{a.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed opacity-65">{a.desc}</p>
               </CardContent>
@@ -525,11 +532,11 @@ export function ServicesPage() {
             <Badge variant="outline" className="console-chip">FAQ</Badge>
             <h2 className="mt-5 text-[34px] font-extrabold leading-tight tracking-[-0.03em]">Questions, answered.</h2>
             <div className="mt-5 flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0a1633]"><KavyaAvatar size={44} plain /></span>
+              <span className="ys-cut-tile flex h-12 w-12 shrink-0 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={44} plain /></span>
               <p className="text-[14px] leading-relaxed opacity-65">Something else? Ask Kavya in the chat, or send the contact form.</p>
             </div>
           </div>
-          <Card className="console-panel !rounded-[28px] px-6 py-2 sm:px-8">
+          <Card className="console-panel ys-cut-panel px-6 py-2 sm:px-8">
             <Accordion type="single" collapsible>
               {faqs.map(([q, a]) => (
                 <AccordionItem key={q} value={q} className="border-current/10 last:border-b-0">
@@ -553,11 +560,11 @@ export function WorkPage() {
       <section className="mx-auto max-w-[1320px] px-5 py-14 lg:px-8">
         <div className="space-y-5">
           {WORK_CARDS.map((w, i) => (
-            <article key={w.name} className={`console-panel grid items-center gap-8 overflow-hidden rounded-[36px] p-5 sm:p-7 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <figure className="relative overflow-hidden rounded-[28px] bg-[#0a1633]">
+            <article key={w.name} className={`console-panel ys-cut-panel grid items-center gap-8 overflow-hidden p-5 sm:p-7 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <figure className="ys-cut-panel relative overflow-hidden bg-[#0a1633]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
-                <span className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rounded-full bg-[#0a1633]" /> Live</span>
+                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</span>
               </figure>
               <div className="px-2 pb-3 lg:px-6">
                 <div className="flex flex-wrap gap-2">
@@ -566,7 +573,7 @@ export function WorkPage() {
                 </div>
                 <h2 className="mt-5 text-[clamp(27px,4vw,40px)] font-extrabold leading-tight tracking-[-0.03em]">{w.name}</h2>
                 <p className="mt-3 max-w-[480px] text-[16px] leading-relaxed opacity-65">{w.note} {w.metricLabel}.</p>
-                <Button asChild variant="lime" size="lg" className="mt-7"><a href={w.href}>Open live product <ArrowUpRight /></a></Button>
+                <Button asChild variant="lime" size="lg" className="mt-7"><a href={w.href}>Open live product <YsArrowOut /></a></Button>
               </div>
             </article>
           ))}
@@ -574,7 +581,7 @@ export function WorkPage() {
         <Separator className="my-14 opacity-40" />
         <div className="flex flex-wrap items-center justify-between gap-6">
           <h2 className="max-w-[560px] text-[clamp(26px,4vw,38px)] font-extrabold leading-tight tracking-[-0.03em]">Want something like this for your business?</h2>
-          <Button asChild variant="lime" size="lg"><a href="/contact">Start a Project <ArrowRight /></a></Button>
+          <Button asChild variant="lime" size="lg"><a href="/contact">Start a Project <YsArrow /></a></Button>
         </div>
       </section>
     </>
@@ -587,14 +594,14 @@ export function InsightsPage() {
       <PageHero eyebrow="Insights" title="Notes from inside the build."
         desc="Articles and updates from YS Labs will be published here." />
       <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8">
-        <div className="console-panel rounded-[36px] px-8 py-16 text-center">
-          <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-[28px] bg-[#0a1633]"><KavyaAvatar size={68} plain /></span>
+        <div className="console-panel ys-cut-panel px-8 py-16 text-center">
+          <span className="ys-cut-panel mx-auto flex h-20 w-20 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={68} plain /></span>
           <p className="mt-6 text-[26px] font-extrabold tracking-tight">Coming soon</p>
           <p className="mx-auto mt-2 max-w-[440px] text-[15px] leading-relaxed opacity-65">
             We are working on our first articles. Until then, see what we build on the Work page, or talk to Kavya.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild variant="lime"><a href="/work">See our work <ArrowRight /></a></Button>
+            <Button asChild variant="lime"><a href="/work">See our work <YsArrow /></a></Button>
             <Button asChild variant="outline"><a href="/contact">Contact us</a></Button>
           </div>
         </div>
@@ -605,10 +612,10 @@ export function InsightsPage() {
 
 export function ContactPage() {
   const rows = [
-    { icon: Mail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
-    { icon: Phone, title: "Call", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh" },
-    { icon: MessageCircle, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
-    { icon: MapPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
+    { icon: YsMail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
+    { icon: YsPhone, title: "Call", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh" },
+    { icon: YsChat, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
+    { icon: YsPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
   ];
   return (
     <>
@@ -621,7 +628,7 @@ export function ContactPage() {
             {rows.map((c) => {
               const inner = (
                 <>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ background: "robot" in c && c.robot ? NAVY : "rgba(143,206,0,0.28)", color: "#0a1633" }}>
+                  <span className="ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center" style={{ background: "robot" in c && c.robot ? NAVY : "rgba(143,206,0,0.28)", color: "#0a1633" }}>
                     {"robot" in c && c.robot ? <KavyaAvatar size={40} plain /> : <c.icon size={19} />}
                   </span>
                   <span className="min-w-0">
@@ -629,7 +636,7 @@ export function ContactPage() {
                     <span className="block break-words text-[16px] font-extrabold">{c.line}</span>
                     <span className="block text-[13px] opacity-55">{c.note}</span>
                   </span>
-                  {c.href && <ArrowUpRight className="ml-auto shrink-0 opacity-35" size={18} />}
+                  {c.href && <YsArrowOut className="ml-auto shrink-0 opacity-35" size={18} />}
                 </>
               );
               const cls = "console-panel flex items-center gap-4 rounded-[24px] px-5 py-4";
@@ -638,8 +645,8 @@ export function ContactPage() {
                 : <div key={c.title} className={cls}>{inner}</div>;
             })}
           </div>
-          <div className="console-soft mt-4 flex items-start gap-3 rounded-[24px] p-5">
-            <Clock3 size={19} className="mt-0.5 shrink-0 text-[#5f9400]" />
+          <div className="console-soft ys-cut-panel mt-4 flex items-start gap-3 p-5">
+            <YsClock size={20} className="mt-0.5 shrink-0 text-[#5f9400]" />
             <p className="text-[14px] leading-relaxed opacity-75">
               <b>What happens next?</b> We read your message, reply on your preferred
               contact, and suggest the smallest useful first step — with a clear
@@ -658,23 +665,23 @@ export function Footer() {
   const link = "text-[14px] font-medium text-white/65 transition hover:text-white";
   return (
     <footer className="px-3 pb-3 pt-4 text-white sm:px-5 sm:pb-5">
-      <div className="relative mx-auto max-w-[1320px] overflow-hidden rounded-[40px] bg-[#0a1633]">
-        <div aria-hidden className="pointer-events-none absolute -top-44 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[#8fce00]/20 blur-[110px]" />
-        <div className="relative mx-5 mt-6 flex flex-wrap items-center justify-between gap-6 rounded-[32px] bg-white/[0.07] px-7 py-9 ring-1 ring-white/10 lg:mx-10">
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a1633]">
+        <OrbitArc className="pointer-events-none absolute -top-28 left-1/2 w-[760px] max-w-none -translate-x-1/2 text-[#8fce00]/30" />
+        <div className="relative mx-5 mt-6 flex flex-wrap items-center justify-between gap-6 ys-cut-panel bg-white/[0.07] px-7 py-9 ring-1 ring-white/10 lg:mx-10">
           <div className="max-w-[560px]">
             <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[36px]">Tell us what you&rsquo;re building toward.</h2>
             <p className="mt-2 text-[15px] leading-relaxed text-white/60">We start by understanding how your work runs, then build the technology that moves it forward.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="lime" size="lg"><a href="/contact">Start a Project <ArrowUpRight /></a></Button>
-            <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[15px] font-semibold transition hover:bg-white/10">
-              <Mail size={16} /> {EMAIL}
+            <Button asChild variant="lime" size="lg"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
+            <a href={`mailto:${EMAIL}`} className="ys-cut-btn flex items-center gap-2 border border-white/25 px-6 py-3.5 text-[15px] font-semibold transition hover:bg-white/10">
+              <YsMail size={17} /> {EMAIL}
             </a>
           </div>
         </div>
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-10 px-7 pb-10 pt-12 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-8">
           <div>
-            <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block rounded-3xl bg-white px-4 py-3 text-black">
+            <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="ys-cut-panel inline-block bg-white px-4 py-3 text-black">
               <YsLogo tagline />
             </a>
             <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">Websites, apps &amp; AI tools for real businesses and schools.</p>
@@ -904,11 +911,11 @@ export function WhatsAppFloat() {
         <div className="relative border-b border-neutral-200/80 bg-white/80 px-3 pb-2.5 pt-3 backdrop-blur-xl">
           <button onClick={() => setOpen(false)} aria-label="Back"
             className="absolute left-2 top-3 flex items-center gap-0.5 rounded-full py-1 pl-1 pr-2 text-[15px] text-[#007aff] transition active:opacity-50 md:hidden">
-            <ArrowLeft size={22} strokeWidth={2.4} />
+            <YsBack size={22} strokeWidth={2.4} />
           </button>
           <button onClick={clearChat} aria-label="Clear chat history" title="Clear chat"
             className="absolute left-3 top-3.5 hidden h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-800 md:flex">
-            <Trash2 size={15} />
+            <YsTrash size={15} />
           </button>
           <div className="flex flex-col items-center">
             <span className="flex h-[60px] w-[60px] items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={56} /></span>
@@ -917,11 +924,11 @@ export function WhatsAppFloat() {
           </div>
           <button onClick={clearChat} aria-label="Clear chat history" title="Clear chat"
             className="absolute right-12 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition active:opacity-60 md:hidden">
-            <Trash2 size={15} />
+            <YsTrash size={15} />
           </button>
           <button onClick={() => setOpen(false)} aria-label="Close chat"
             className="absolute right-3 top-3.5 hidden h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-900 md:flex">
-            <X size={16} strokeWidth={2.6} />
+            <YsClose size={16} strokeWidth={2.6} />
           </button>
         </div>
 
@@ -976,7 +983,7 @@ export function WhatsAppFloat() {
           <div className="flex items-end gap-2">
             <button onClick={() => setShowQuick((v) => !v)} aria-label="Quick questions" title="Quick questions"
               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition hover:text-neutral-800 ${showQuick ? "rotate-45" : ""}`}>
-              <Plus size={19} strokeWidth={2.4} />
+              <YsPlus size={19} strokeWidth={2.4} />
             </button>
             <div className="relative min-w-0 flex-1">
               <input ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)}
@@ -985,7 +992,7 @@ export function WhatsAppFloat() {
                 className="w-full rounded-full border border-neutral-300 bg-white py-[9px] pl-4 pr-11 text-[15px] text-neutral-900 outline-none transition placeholder:text-neutral-400 focus:border-[#007aff]/60" />
               <button onClick={() => send()} disabled={busy || !input.trim()} aria-label="Send message"
                 className={`absolute right-1 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#007aff] text-white transition-all duration-200 ${input.trim() && !busy ? "scale-100 opacity-100" : "pointer-events-none scale-50 opacity-0"}`}>
-                <ArrowUp size={17} strokeWidth={3} />
+                <YsArrowUp size={17} strokeWidth={3} />
               </button>
             </div>
           </div>
@@ -998,7 +1005,7 @@ export function WhatsAppFloat() {
         <button onClick={() => setOpen(true)} aria-label="Chat with Kavya" title="Chat with Kavya"
           onMouseEnter={() => { if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) setFabHover(true); }} onMouseLeave={() => setFabHover(false)}
           className={`relative flex items-center transition-all duration-300 ${fabHover ? "gap-2" : "gap-0"} ${open ? "pointer-events-none scale-75 opacity-0" : "opacity-100"}`}>
-          <span className={`overflow-hidden whitespace-nowrap rounded-full bg-white text-[14px] font-semibold text-neutral-900 shadow-lg ring-1 ring-black/5 transition-all duration-300 ${fabHover ? "max-w-[170px] px-4 py-2 opacity-100" : "max-w-0 px-0 py-2 opacity-0"}`}>
+          <span className={`ys-cut-panel overflow-hidden whitespace-nowrap bg-white text-[14px] font-semibold text-neutral-900 shadow-lg ring-1 ring-black/5 transition-all duration-300 ${fabHover ? "max-w-[170px] px-4 py-2 opacity-100" : "max-w-0 px-0 py-2 opacity-0"}`}>
             Chat with Kavya
           </span>
           <KavyaAvatar size={60} excited={fabHover} />
