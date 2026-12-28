@@ -3,364 +3,259 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BarChart3, Bot, Check,
-  Database, Globe, Layers, Mail, Menu, Plus, SendHorizonal,
-  ChevronDown, Clock3, GraduationCap, MapPin, MessageCircle, Phone,
-  Play, Rocket, ShieldCheck, Smartphone, Sparkles, Store, Trash2, Users, X, Zap,
+  ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Check, Clock3,
+  GraduationCap, Mail, MapPin, Menu, MessageCircle, Phone, Plus,
+  Rocket, Store, Trash2, X,
 } from "lucide-react";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, PROCESS, SERVICES as ALL_SERVICES, WHATSAPP_URL } from "@/lib/data";
 import YsLogo from "@/components/YsLogo";
 import ThemeToggle from "@/components/ThemeToggle";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const LIME = "#8fce00";
 const INK = "#0b0c0a";
+const NAV = [["Home", "/"], ["Services", "/services"], ["Work", "/work"], ["Insights", "/insights"], ["Contact", "/contact"]] as const;
 
 function Logo() {
-  return (
-    <a href="/" aria-label="YS Labs — Learn, Build, Innovate">
-      <YsLogo tagline />
-    </a>
-  );
+  return <a href="/" aria-label="YS Labs — Learn, Build, Innovate"><YsLogo tagline /></a>;
 }
 
-const NAV = [
-  ["Home", "/"], ["Services", "/services"], ["Work", "/work"],
-  ["Insights", "/insights"], ["Contact", "/contact"],
-] as const;
+/* Section label like a lab-notebook margin note: index + rule + mono caps */
+function SectionHead({ index, label, title, right }: { index: string; label: string; title: React.ReactNode; right?: React.ReactNode }) {
+  return (
+    <div className="mb-10">
+      <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">
+        <span className="bg-[#8fce00] px-1.5 py-0.5 font-bold text-[#0b0c0a] opacity-100">{index}</span>
+        <span>{label}</span>
+        <span className="h-px flex-1 bg-current opacity-25" aria-hidden />
+        <span className="hidden sm:block">YS Labs / Indore</span>
+      </div>
+      <div className="mt-5 flex flex-wrap items-end justify-between gap-5">
+        <h2 className="max-w-[720px] text-[clamp(30px,5vw,48px)] font-extrabold leading-[1.02] tracking-[-0.03em]">{title}</h2>
+        {right}
+      </div>
+    </div>
+  );
+}
+const Serif = ({ children }: { children: React.ReactNode }) => (
+  <em className="font-serif font-medium italic tracking-normal" style={{ fontFamily: "var(--font-fraunces), Georgia, serif" }}>{children}</em>
+);
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   return (
-    <header className="studio-header sticky top-0 z-50 border-b border-black/10">
-      <div className="mx-auto flex h-[84px] max-w-[1440px] items-center justify-between gap-4 px-5 lg:px-10">
-        <Logo />
-        <nav className="hidden items-center gap-1 text-[14px] font-medium lg:flex" aria-label="Main">
-          {NAV.map(([label, href]) => (
-            <a key={label} href={href}
-              className="relative flex items-center gap-1 rounded-full px-3.5 py-2 transition hover:bg-black/5"
-              data-active={pathname === href || undefined}>
+    <header className="studio-header sticky top-0 z-50 border-b-2 border-current/80">
+      <div className="mx-auto flex h-[76px] max-w-[1400px] items-stretch justify-between gap-4 px-5 lg:px-10">
+        <div className="flex items-center"><Logo /></div>
+        <nav className="hidden items-stretch lg:flex" aria-label="Main">
+          {NAV.map(([label, href], i) => (
+            <a key={label} href={href} data-active={pathname === href || undefined}
+              className="group relative flex flex-col justify-center border-l border-current/15 px-5 text-[14px] font-semibold last:border-r">
+              <span className="font-mono text-[9px] tracking-[0.2em] opacity-50">0{i + 1}</span>
               {label}
+              <span className={`absolute inset-x-0 bottom-0 h-[3px] bg-[#8fce00] transition-transform ${pathname === href ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} aria-hidden />
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <ThemeToggle className="border-black/15 hover:bg-black/5" />
-          <a href="/contact" className="hidden items-center gap-3 rounded-full py-2 pl-5 pr-2 text-[14px] font-semibold text-white sm:flex" style={{ background: INK }}>
-            Start a Project
-            <span className="flex h-8 w-8 items-center justify-center rounded-full text-black" style={{ background: LIME }}><ArrowUpRight size={17} /></span>
-          </a>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/5 lg:hidden">
-            {open ? <X size={21} /> : <Menu size={21} />}
+        <div className="flex items-center gap-2.5">
+          <ThemeToggle className="border-current/25" />
+          <Button asChild className="hidden sm:inline-flex"><a href="/contact">Start a Project <ArrowUpRight /></a></Button>
+          <button onClick={() => setOpen(!open)} aria-label="Menu" className="flex h-10 w-10 items-center justify-center border border-current/25 lg:hidden">
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-black/10 px-5 py-3 lg:hidden" aria-label="Mobile">
-          {NAV.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-[16px] font-semibold hover:bg-black/5">{label}</a>
+        <nav className="border-t border-current/15 lg:hidden" aria-label="Mobile">
+          {NAV.map(([label, href], i) => (
+            <a key={label} href={href} onClick={() => setOpen(false)}
+              className="flex items-baseline gap-3 border-b border-current/10 px-5 py-3.5 text-[17px] font-bold">
+              <span className="font-mono text-[10px] tracking-[0.2em] opacity-50">0{i + 1}</span>{label}
+              {pathname === href && <span className="ml-auto h-2 w-2 bg-[#8fce00]" aria-hidden />}
+            </a>
           ))}
-          <a href="/contact" onClick={() => setOpen(false)} className="mt-2 flex items-center justify-center gap-2 rounded-full py-3.5 font-semibold text-white" style={{ background: INK }}>
-            Start a Project <ArrowUpRight size={17} />
-          </a>
+          <div className="p-5"><Button asChild size="lg" className="w-full"><a href="/contact" onClick={() => setOpen(false)}>Start a Project <ArrowUpRight /></a></Button></div>
         </nav>
       )}
     </header>
   );
 }
 
-/* CSS dashboard mock inside hero image panel (real product: Staff Manager) */
-function DashboardMock() {
-  return (
-    <div className="absolute inset-0 flex" style={{ background: "linear-gradient(135deg,#20241c,#11140e 60%)" }}>
-      <div className="hidden w-[22%] flex-col gap-2 border-r border-white/10 p-4 sm:flex">
-        <div className="mb-2 text-[13px] font-extrabold text-white">Y<span style={{ color: LIME }}>L</span> <span className="font-semibold text-white/70">Staff Manager</span></div>
-        {["Dashboard", "Attendance", "Salary", "Payments", "Reports"].map((x, i) => (
-          <div key={x} className="rounded-lg px-2.5 py-2 text-[11px] font-medium" style={i === 0 ? { background: LIME, color: INK } : { color: "rgba(255,255,255,.65)" }}>{x}</div>
-        ))}
-      </div>
-      <div className="flex-1 p-4 sm:p-5">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="text-[15px] font-bold text-white">Attendance Overview</div>
-            <div className="text-[11px] text-white/50">Daily &amp; monthly pay, in one place</div>
-          </div>
-          <span className="rounded-full px-2.5 py-1 text-[10px] font-bold" style={{ background: LIME, color: INK, boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>● LIVE</span>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
-          {[["Present today", "—"], ["Payroll", "Excel export"], ["PIN lock", "On"]].map(([a, b]) => (
-            <div key={a} className="rounded-xl border border-white/10 bg-white/5 p-3">
-              <div className="text-[10px] text-white/50">{a}</div>
-              <div className="mt-1 text-[13px] font-bold text-white">{b}</div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 rounded-xl border border-white/10 bg-white/5 p-3">
-          <div className="mb-2 flex justify-between text-[10px] text-white/50"><span>Weekly attendance</span><span style={{ color: LIME }}>Staff Manager v3.1.1</span></div>
-          <div className="flex h-16 items-end gap-1.5">
-            {[38, 55, 44, 70, 62, 85, 76, 95, 82, 100, 90, 98].map((h, i) => (
-              <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: i % 3 === 2 ? "rgba(255,255,255,.35)" : LIME }} />
-            ))}
-          </div>
-        </div>
-        <div className="mt-3 space-y-1.5">
-          {[["Worker attendance marked", "Today"], ["Salary sheet exported", "Excel"], ["Payment recorded", "Done"]].map(([a, b]) => (
-            <div key={a} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2 text-[11px] text-white/80">
-              <span className="flex items-center gap-2"><Check size={13} style={{ color: LIME }} />{a}</span><span className="text-white/45">{b}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden">
-      <div className="studio-glow pointer-events-none absolute -right-40 top-24 hidden h-[min(560px,70vw)] w-[min(560px,70vw)] rounded-full sm:block" />
-      <div className="relative mx-auto grid max-w-[1440px] gap-12 [&>*]:min-w-0 px-5 pb-14 pt-10 xl:grid-cols-[1.05fr_1fr] lg:px-10 lg:pb-16 lg:pt-14">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/60 px-3.5 py-1.5 text-[11px] font-bold tracking-[0.14em]">
-            <span className="h-2 w-2 rounded-full" style={{ background: LIME }} />
-            DIGITAL PRODUCT STUDIO — INDORE, INDIA
-          </span>
-          <h1 className="mt-6 text-[clamp(30px,8.6vw,54px)] font-extrabold leading-[0.98] tracking-[-0.035em] lg:text-[52px] xl:text-[68px] 2xl:text-[76px]">
-            We Build<br />
-            Digital{" "}
-            <span className="relative inline-block">Products
-              <svg className="absolute -bottom-1 left-0 w-full" height="10" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden>
-                <path d="M3 8 C 90 2, 210 2, 297 6" stroke={LIME} strokeWidth="5" fill="none" strokeLinecap="round" />
-              </svg>
-            </span><br />
-            That Scale<span style={{ color: LIME }}>.</span>
-          </h1>
-          <p className="mt-6 max-w-[520px] text-[16px] leading-relaxed text-black/65">
-            YSLABS is a small software team from Indore crafting high-performance
-            websites, ERP &amp; CRM systems, apps and AI WhatsApp tools for real
-            businesses and schools.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href="/work" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold" style={{ background: LIME }}>
-              Explore Our Work <ArrowUpRight size={18} />
-            </a>
-            <a href="/staffmanager/" className="flex items-center gap-2.5 rounded-full border border-black/20 bg-white/70 px-5 py-3.5 text-[15px] font-semibold">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-black/30"><Play size={11} fill="currentColor" /></span>
-              See It Live <span className="text-black/45">Staff Manager</span>
-            </a>
-          </div>
-          <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex -space-x-1.5">
-                {["SM", "MM", "LG"].map((x, i) => (
-                  <span key={x} className="flex h-10 w-10 items-center justify-center rounded-full border-2 text-[11px] font-extrabold"
-                    style={{ borderColor: "var(--studio-bg)", background: i % 2 ? INK : LIME, color: i % 2 ? LIME : INK }}>{x}</span>
-                ))}
-              </div>
-              <div className="text-[13px] leading-tight">
-                <span className="font-bold">Live products</span><br />
-                <span className="text-black/55">you can open today</span>
-              </div>
-            </div>
-            <div className="hidden h-9 w-px bg-black/15 sm:block" />
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-bold tracking-wide text-black/70">
-              <span>STAFF MANAGER</span><span>MathMitra</span><span>Life Game</span>
-            </div>
-          </div>
+    <section className="lab-ruled relative overflow-hidden border-b-2 border-current/80">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-[minmax(0,1fr)] [&>*]:min-w-0 lg:grid-cols-[64px_minmax(0,1fr)]">
+        {/* vertical rail */}
+        <div className="hidden border-r border-current/15 lg:flex lg:flex-col lg:items-center lg:justify-between lg:py-10" aria-hidden>
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-50 [writing-mode:vertical-rl]">Est. Indore — Madhya Pradesh</span>
+          <span className="h-16 w-px bg-current opacity-25" />
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] opacity-50 [writing-mode:vertical-rl]">Learn · Build · Innovate</span>
         </div>
-
-        <div className="relative mx-auto min-h-[400px] w-full max-w-[640px] min-w-0 sm:min-h-[480px] xl:max-w-none lg:min-h-[540px]">
-          <div className="absolute inset-x-0 top-16 bottom-10 overflow-hidden rounded-[28px] shadow-2xl sm:left-28">
-            <DashboardMock />
-          </div>
-          <div className="absolute left-0 top-0 w-[min(210px,52vw)] rounded-2xl bg-white p-4 shadow-xl">
-            <span className="studio-soft flex h-9 w-9 items-center justify-center rounded-full"><Sparkles size={17} /></span>
-            <div className="mt-2.5 text-[14px] font-bold">Product Launched</div>
-            <div className="text-[12px] text-black/55">Staff Manager — attendance &amp; salary</div>
-            <div className="mt-3 flex h-9 items-end gap-1">
-              {[30, 45, 38, 60, 52, 78, 95].map((h, i) => (
-                <div key={i} className="flex-1 rounded-t" style={{ height: `${h}%`, background: LIME }} />
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12 px-5 pb-14 pt-10 [&>*]:min-w-0 lg:px-12 lg:pb-20 lg:pt-16 xl:grid-cols-[1.08fr_0.92fr]">
+          <div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#0b0c0a]" /> Taking new projects</Badge>
+              <span className="font-mono text-[11px] uppercase tracking-[0.18em] opacity-60">Software studio — not an agency desk</span>
+            </div>
+            <h1 className="mt-7 text-[clamp(42px,9vw,84px)] font-extrabold leading-[0.96] tracking-[-0.04em]">
+              Software for<br />
+              the way your<br />
+              work <Serif>actually</Serif> runs<span className="text-[#74ad00]">.</span>
+            </h1>
+            <p className="mt-7 max-w-[520px] text-[17px] leading-relaxed opacity-70">
+              Websites, ERP &amp; CRM systems and AI WhatsApp tools for schools and
+              businesses in Indore — built small, shipped live, supported by the
+              person who built them.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <Button asChild variant="lime" size="lg"><a href="/work">See live work <ArrowUpRight /></a></Button>
+              <Button asChild variant="outline" size="lg"><a href="/contact">Tell us your problem</a></Button>
+            </div>
+            <dl className="mt-12 grid max-w-[560px] grid-cols-3 divide-x divide-current/15 border-y border-current/15">
+              {[["03", "products live today"], ["24×7", "Kavya answers"], ["01", "team, direct support"]].map(([n, l]) => (
+                <div key={l} className="px-4 py-4 first:pl-0">
+                  <dt className="sr-only">{l}</dt>
+                  <dd className="text-[26px] font-extrabold tracking-tight">{n}</dd>
+                  <dd className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] opacity-55">{l}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
-          <div className="keep-dark-text absolute right-2 top-52 flex items-center gap-2 rounded-full px-4 py-2.5 sm:top-14 text-[12px] font-extrabold tracking-wide shadow-lg" style={{ background: LIME }}>
-            <Sparkles size={15} /> UI/UX • WEB • MOBILE • AI
-          </div>
-          <div className="absolute bottom-0 left-0 w-[min(240px,58vw)] rounded-2xl p-4 shadow-xl sm:left-2" style={{ background: INK }}>
-            <svg viewBox="0 0 200 56" className="w-full" aria-hidden>
-              <polyline points="0,48 30,40 55,44 85,28 115,34 145,16 175,20 200,4" fill="none" stroke={LIME} strokeWidth="2.5" />
-            </svg>
-            <div className="mt-2 flex items-center justify-between text-white">
-              <span className="text-[13px] font-semibold">3 Live Products</span>
-              <ArrowUpRight size={16} style={{ color: LIME }} />
+
+          {/* pinned spec-sheet stack, deliberately off-grid */}
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] pt-4 xl:pt-10">
+            <figure className="relative rotate-[1.2deg] border-2 border-[#0b0c0a] bg-white shadow-[10px_10px_0_#0b0c0a]">
+              <span className="absolute -top-3 left-6 z-10 -rotate-2 bg-[#8fce00] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0c0a]">Fig. 01 — Staff Manager, live</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/work/staffmanager.jpg" alt="Staff Manager attendance and salary dashboard" className="aspect-[4/3] w-full object-cover object-top" />
+              <figcaption className="flex items-center justify-between border-t-2 border-[#0b0c0a] bg-white px-4 py-3 text-[#0b0c0a]">
+                <span className="text-[13px] font-bold">Attendance &amp; salary, one place</span>
+                <a href="/staffmanager/" className="flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] underline underline-offset-4">Open <ArrowUpRight size={13} /></a>
+              </figcaption>
+            </figure>
+            <div className="relative z-10 -mt-8 ml-auto w-[78%] -rotate-1 border border-current/25 bg-[var(--studio-bg)] p-4 shadow-[6px_6px_0_rgba(143,206,0,0.9)] sm:-mr-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] opacity-55">Also on the bench</p>
+              <ul className="mt-2.5 space-y-1.5 text-[14px] font-semibold">
+                <li className="flex justify-between gap-3"><a href="/MathMitra" className="underline-offset-4 hover:underline">MathMitra — formula library</a><span className="font-mono text-[11px] opacity-50">v1.2.4</span></li>
+                <li className="flex justify-between gap-3"><a href="/lifegame" className="underline-offset-4 hover:underline">Life Game — habit game</a><span className="font-mono text-[11px] opacity-50">v2.11.7</span></li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
-
-      <div style={{ background: INK }}>
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-10 gap-y-3 px-5 py-5 text-white lg:px-10">
-          <span className="text-[15px]"><b className="text-[20px]" style={{ color: LIME }}>3</b> Live Products Shipped</span>
-          <span className="hidden h-6 w-px bg-white/25 md:block" />
-          <span className="text-[15px]"><b className="text-[20px]">ERP • CRM • AI</b> WhatsApp Tools</span>
-          <span className="text-[15px]"><b className="text-[20px]">Web + Mobile</b> Apps</span>
-          <span className="flex items-center gap-2 text-[15px]"><Globe size={18} style={{ color: LIME }} /><b className="text-[20px]">Indore</b> India</span>
-          <a href="/contact" className="ml-auto flex items-center gap-3 text-[14px] font-medium">
-            Built for schools &amp; businesses
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/40"><ArrowRight size={15} /></span>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const SERVICE_CARDS = [
-  { icon: Layers, title: "Web Development", desc: "High-speed, scalable websites & web apps built with modern stacks.", tags: ["React", "Next.js", "Node"] },
-  { icon: Database, title: "ERP & CRM Systems", desc: "Records, billing, leads and follow-ups — one system instead of scattered sheets.", tags: ["Records", "Billing", "Reports"] },
-  { icon: Smartphone, title: "Custom Apps", desc: "Tools built for your exact workflow — attendance, fees, stock and more.", tags: ["Flutter", "Web Apps", "PWA"] },
-  { icon: Bot, robot: true, title: "AI & WhatsApp Solutions", desc: "AI chatbots on your WhatsApp number that answer customers and capture leads 24×7.", tags: ["AI Chatbots", "WhatsApp", "Automation"] },
-];
-
-export function Services({ preview = false }: { preview?: boolean }) {
-  return (
-    <section id="services" className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-      <div className="grid gap-10 xl:grid-cols-[300px_1fr]">
-        <div>
-          <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-            <span className="h-px w-5" style={{ background: LIME }} /> WHAT WE DO
-          </p>
-          <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">
-            Services built<br />for what&rsquo;s{" "}
-            <span className="relative inline-block">next.
-              <svg className="absolute -bottom-0.5 left-0 w-full" height="7" viewBox="0 0 120 7" preserveAspectRatio="none" aria-hidden>
-                <path d="M2 5 C 40 1, 85 1, 118 4" stroke={LIME} strokeWidth="4" fill="none" strokeLinecap="round" />
-              </svg>
+      {/* ticker */}
+      <div className="overflow-hidden border-t-2 border-[#0b0c0a] bg-[#0b0c0a] py-2.5 text-[#f6f6f0]" aria-hidden>
+        <div className="animate-marquee flex w-max gap-0 whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.22em]">
+          {[0, 1].map((k) => (
+            <span key={k} className="flex">
+              {["Websites", "ERP systems", "CRM", "Custom apps", "AI chatbots", "WhatsApp automation", "Indore, India"].map((x) => (
+                <span key={x} className="flex items-center">{x}<span className="mx-5 inline-block h-1.5 w-1.5 bg-[#8fce00]" /></span>
+              ))}
             </span>
-          </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-black/60">
-            From idea to launch and beyond — we combine strategy, design and
-            technology under one roof.
-          </p>
-          <a href={preview ? "/services" : "/contact"} className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
-            {preview ? "Read more" : "Start a Project"} <ArrowRight size={16} />
-          </a>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {SERVICE_CARDS.map((s) => (
-            <a key={s.title} href="/contact"
-              className="svc-card group relative flex min-h-[270px] flex-col overflow-hidden rounded-[22px] border border-black/10 p-6">
-              <span className="svc-icon flex h-12 w-12 items-center justify-center rounded-full" style={"robot" in s && s.robot ? { background: INK } : undefined}>
-                {"robot" in s && s.robot ? <KavyaAvatar size={44} plain /> : <s.icon size={22} />}
-              </span>
-              <h3 className="mt-5 text-[19px] font-extrabold tracking-tight">{s.title}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-black/65">{s.desc}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {s.tags.map((t) => (
-                  <span key={t} className="rounded-full border border-black/15 px-2.5 py-1 text-[11px] font-medium">{t}</span>
-                ))}
-              </div>
-              <span className="absolute bottom-5 right-5 flex h-9 w-9 items-center justify-center rounded-full text-white transition group-hover:rotate-45" style={{ background: INK }}>
-                <ArrowUpRight size={16} />
-              </span>
-            </a>
           ))}
         </div>
       </div>
-      {!preview && (
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
-          {ALL_SERVICES.map((sv) => (
-            <div key={sv.title} className="studio-card rounded-[22px] border border-black/10 p-6">
-              <p className="text-[12px] font-bold tracking-[0.18em] text-black/50">{sv.index}</p>
-              <h3 className="mt-2 text-[20px] font-extrabold tracking-tight">{sv.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-black/65">{sv.desc}</p>
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {sv.tags.map((t) => <span key={t} className="rounded-full border border-black/15 px-2.5 py-1 text-[11px] font-medium">{t}</span>)}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
     </section>
   );
 }
 
-type WorkCard = { name: string; cat: string; metric: string; metricLabel: string; href: string; kind: "web" | "mobile" | "ai"; img: string; bg: string };
-const WORK_CARDS: WorkCard[] = [
-  { name: "Staff Manager — Attendance & Salary", cat: "Web App / Business Tool", metric: "Live", metricLabel: "v3.1.1 · PIN lock", href: "/staffmanager/", kind: "web", img: "/work/staffmanager.jpg", bg: "#e7f2ef" },
-  { name: "MathMitra — Formula Library", cat: "Education / Learning App", metric: "v1.2.4", metricLabel: "Free for students", href: "/MathMitra", kind: "mobile", img: "/work/mathmitra.jpg", bg: "#ece9ff" },
-  { name: "Life Game — Habit Game", cat: "Mobile / Simulation", metric: "v2.11.7", metricLabel: "XP · Streaks · Levels", href: "/lifegame", kind: "mobile", img: "/work/lifegame.jpg", bg: "#14121f" },
-];
-
-function WorkVisual({ card }: { card: WorkCard }) {
+/* Services as a numbered index — rows, not a card grid */
+export function Services({ preview = false }: { preview?: boolean }) {
+  const list = preview ? ALL_SERVICES.slice(0, 4) : ALL_SERVICES;
   return (
-    <div className="relative flex h-full items-start justify-center overflow-hidden" style={{ background: card.bg }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={card.img} alt={`${card.name} screenshot`} loading="lazy"
-        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]" />
-      <span className="absolute right-3 top-3 rounded-full px-2.5 py-1 text-[10px] font-extrabold tracking-wide" style={{ background: LIME, color: INK, boxShadow: "0 4px 14px rgba(0,0,0,.25)" }}>● LIVE</span>
-    </div>
+    <section id="services" className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10 lg:py-20">
+      <SectionHead index="01" label="What we do" title={<>Six ways we can <Serif>help.</Serif></>}
+        right={<Button asChild variant="outline"><a href={preview ? "/services" : "/contact"}>{preview ? "All services" : "Start a Project"} <ArrowRight /></a></Button>} />
+      <Accordion type="single" collapsible defaultValue={list[0]?.index} className="border-t-2 border-current/80">
+        {list.map((sv) => (
+          <AccordionItem key={sv.title} value={sv.index} className="border-current/20">
+            <AccordionTrigger className="items-center py-5 hover:no-underline sm:py-6">
+              <span className="flex min-w-0 items-baseline gap-4 sm:gap-7">
+                <span className="font-mono text-[12px] tracking-[0.18em] opacity-45">{sv.index}</span>
+                <span className="text-[clamp(19px,3.4vw,30px)] font-extrabold tracking-[-0.02em]">{sv.title}</span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent>
+              <div className="grid gap-5 pb-2 pl-10 pr-2 sm:pl-[68px] md:grid-cols-[1fr_auto] md:items-end">
+                <div>
+                  <p className="max-w-[620px] text-[15px] leading-relaxed opacity-70">{sv.desc}</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {sv.tags.map((t) => <Badge key={t} variant="outline">{t}</Badge>)}
+                  </div>
+                </div>
+                <Button asChild variant="lime"><a href={`/contact?service=${encodeURIComponent(sv.title)}`}>Start with this <ArrowUpRight /></a></Button>
+              </div>
+            </AccordionContent>
+          </AccordionItem>
+        ))}
+      </Accordion>
+      {preview && <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] opacity-55">+ AI chatbots &amp; software development — see all six</p>}
+    </section>
   );
 }
+
+type WorkCard = { name: string; short: string; cat: string; metric: string; metricLabel: string; href: string; kind: "web" | "mobile" | "ai"; img: string; note: string };
+const WORK_CARDS: WorkCard[] = [
+  { name: "Staff Manager — Attendance & Salary", short: "Staff Manager", cat: "Business tool", metric: "v3.1.1", metricLabel: "PIN lock · Excel export", href: "/staffmanager/", kind: "web", img: "/work/staffmanager.jpg", note: "Daily and monthly pay for staff, without the register." },
+  { name: "MathMitra — Formula Library", short: "MathMitra", cat: "Education", metric: "v1.2.4", metricLabel: "Free for students", href: "/MathMitra", kind: "mobile", img: "/work/mathmitra.jpg", note: "Every first-year engineering maths formula, one app." },
+  { name: "Life Game — Habit Game", short: "Life Game", cat: "Simulation", metric: "v2.11.7", metricLabel: "XP · Streaks · Levels", href: "/lifegame", kind: "mobile", img: "/work/lifegame.jpg", note: "Everyday habits turned into a game you keep playing." },
+];
 
 export function Work({ preview = false }: { preview?: boolean }) {
   const [filter, setFilter] = useState<"all" | WorkCard["kind"]>("all");
   const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter);
-  const filters: [typeof filter, string][] = [["all", "All"], ["web", "Web"], ["mobile", "Mobile"], ["ai", "AI"]];
   return (
-    <section id="work" className="studio-alt border-y border-black/10">
-      <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-              <span className="h-px w-5" style={{ background: LIME }} /> SELECTED WORK
-            </p>
-            <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Recent work,<br />real impact.</h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <a href={preview ? "/work" : "/contact"} className="flex items-center gap-2 rounded-full px-5 py-2.5 text-[14px] font-bold text-white" style={{ background: INK }}>
-              {preview ? "See more" : "Start a Project"} <ArrowUpRight size={16} />
-            </a>
-            {filters.map(([key, label]) => (
-              <button key={key} onClick={() => setFilter(key)}
-                className="rounded-full border border-black/15 px-4 py-2.5 text-[14px] font-semibold transition"
-                style={filter === key ? { background: INK, color: "#fff" } : undefined}>
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((w) => (
-            <a key={w.name} href={w.href} {...(w.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
-              className="group overflow-hidden rounded-[22px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="h-[210px] overflow-hidden"><WorkVisual card={w} /></div>
-              <div className="flex items-start justify-between gap-3 p-5">
+    <section id="work" className="border-y-2 border-current/80">
+      <div className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10 lg:py-20">
+        <SectionHead index="02" label="Selected work" title={<>Built, shipped, <Serif>still running.</Serif></>}
+          right={
+            <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
+              <TabsList aria-label="Filter work">
+                <TabsTrigger value="all">All</TabsTrigger>
+                <TabsTrigger value="web">Web</TabsTrigger>
+                <TabsTrigger value="mobile">Mobile</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          } />
+        <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {shown.map((w, i) => (
+            <a key={w.name} href={w.href} className={`group block ${i === 1 ? "lg:translate-y-10" : ""} ${i === 2 ? "lg:translate-y-4" : ""}`}>
+              <figure className="relative border-2 border-current/80 shadow-[8px_8px_0_rgba(11,12,10,0.14)] transition-transform duration-300 group-hover:-translate-y-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[4/3] w-full object-cover object-top" />
+                <span className="absolute left-3 top-3 bg-[#8fce00] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0c0a]">● Live</span>
+                <span className="absolute bottom-3 right-3 bg-[#0b0c0a] px-2 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#f6f6f0]">Fig. 0{i + 1}</span>
+              </figure>
+              <div className="mt-5 flex items-start justify-between gap-4 border-t border-current/20 pt-4">
                 <div>
-                  <h3 className="text-[16px] font-extrabold tracking-tight">{w.name}</h3>
-                  <p className="mt-1 text-[13px] text-black/55">{w.cat}</p>
+                  <h3 className="text-[19px] font-extrabold tracking-tight underline-offset-4 group-hover:underline">{w.short}</h3>
+                  <p className="mt-1 text-[14px] leading-relaxed opacity-65">{w.note}</p>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] opacity-50">{w.cat} · {w.metricLabel}</p>
                 </div>
-                <div className="flex items-center gap-3 text-right">
-                  <div>
-                    <div className="text-[16px] font-extrabold">{w.metric}</div>
-                    <div className="text-[11px] text-black/50">{w.metricLabel}</div>
-                  </div>
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition group-hover:rotate-45" style={{ background: LIME }}>
-                    <ArrowUpRight size={16} />
-                  </span>
-                </div>
+                <span className="shrink-0 border border-current/25 px-2 py-1 font-mono text-[11px] font-bold">{w.metric}</span>
               </div>
             </a>
           ))}
+        </div>
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-current/20 pt-6 lg:mt-24">
+          <p className="max-w-[480px] text-[15px] opacity-70">Open any of them — they are live right now, not mockups in a deck.</p>
+          <Button asChild><a href={preview ? "/work" : "/contact"}>{preview ? "Full work page" : "Start a Project"} <ArrowUpRight /></a></Button>
         </div>
       </div>
     </section>
   );
 }
 
-
-/* Web3Forms: form message seedhe team.yslabs@gmail.com par aata hai.
-   Access key public hai (form code me rehne ke liye hi hoti hai). */
+/* Web3Forms: form message seedhe team.yslabs@gmail.com par aata hai. */
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "c92d43c6-b677-4d67-b8e4-6f83c9444d3d";
 
 export function ContactForm() {
@@ -376,7 +271,6 @@ export function ContactForm() {
   const [idea, setIdea] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-  /* Services page se aaye to service pehle se chuna hua mile */
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("service");
     if (q && ALL_SERVICES.some((sv) => sv.title === q)) setService(q);
@@ -395,9 +289,7 @@ export function ContactForm() {
           access_key: WEB3FORMS_KEY,
           subject: `New enquiry — YS Labs website${service ? ` (${service})` : ""}`,
           from_name: "YS Labs Website",
-          name,
-          email,
-          phone: phone.trim(),
+          name, email, phone: phone.trim(),
           ...(org.trim() ? { organisation: org.trim() } : {}),
           ...(service ? { service } : {}),
           ...(budget ? { budget } : {}),
@@ -410,190 +302,130 @@ export function ContactForm() {
       setStatus(res.ok && data.success ? "success" : "error");
     } catch { setStatus("error"); }
   };
-  const input = "w-full rounded-xl border border-black/15 bg-transparent px-4 py-3 text-[15px] outline-none transition placeholder:text-black/40 focus:border-[#8fce00] focus:ring-2 focus:ring-[#8fce00]/25";
-  const label = "mb-1.5 flex items-center gap-2 text-[13px] font-semibold";
-  const optional = <span className="rounded-full bg-black/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-black/45">Optional</span>;
+  const select = "flex h-11 w-full border border-black/20 bg-transparent px-3.5 text-[15px] outline-none focus-visible:border-[#74ad00] focus-visible:ring-[3px] focus-visible:ring-[#8fce00]/30";
+  const optional = <span className="normal-case tracking-normal opacity-50">(optional)</span>;
   return (
-    <div className="studio-card rounded-[26px] border border-black/10 p-8 shadow-sm sm:p-10">
-      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-        <span className="h-px w-5" style={{ background: LIME }} /> CONTACT
-      </p>
-      <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">
-        Let&rsquo;s turn your idea into a product.
-      </h2>
-      <p className="mt-3 text-[15px] leading-relaxed text-black/60">
-        Tell us what you want to build. Your message comes straight to our email —
-        the optional fields just help us reply with a better plan.
-      </p>
-      {status === "success" ? (
-        <div className="mt-7 rounded-2xl border border-black/10 px-6 py-8 text-center">
-          <span className="keep-dark-text mx-auto flex h-14 w-14 items-center justify-center rounded-full" style={{ background: LIME }}>
-            <Check size={26} strokeWidth={3} />
-          </span>
-          <p className="mt-4 text-[18px] font-extrabold">Message sent</p>
-          <p className="mt-1 text-[14px] text-black/60">Thank you{name ? `, ${name.split(" ")[0]}` : ""}. We will reply on your {preferred.toLowerCase()}.</p>
-          <button onClick={() => { setStatus("idle"); setIdea(""); }}
-            className="mt-5 rounded-full border border-black/20 px-5 py-2.5 text-[14px] font-bold transition hover:bg-black/5">
-            Send another message
-          </button>
+    <Card className="border-2 border-current/80 py-0 shadow-[10px_10px_0_rgba(143,206,0,0.85)]">
+      <CardContent className="p-6 sm:p-9">
+        <div className="flex items-center justify-between gap-4">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">Form 01 — New enquiry</p>
+          <Badge variant="outline">Free consultation</Badge>
         </div>
-      ) : (
-        <form onSubmit={submit} className="mt-7 flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label htmlFor="cf-name" className={label}>Your name</label>
-              <input id="cf-name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" className={input} />
-            </div>
-            <div>
-              <label htmlFor="cf-email" className={label}>Your email</label>
-              <input id="cf-email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className={input} />
-            </div>
-            <div>
-              <label htmlFor="cf-phone" className={label}>Phone / WhatsApp <span aria-hidden className="text-[#74ad00]">*</span></label>
-              <input id="cf-phone" required pattern="[0-9+()\-\s]{10,16}" title="Enter a valid phone / WhatsApp number" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." className={input} />
-            </div>
-            <div>
-              <label htmlFor="cf-org" className={label}>Business / school name {optional}</label>
-              <input id="cf-org" autoComplete="organization" value={org} onChange={(e) => setOrg(e.target.value)} placeholder="e.g. ABC School, Indore" className={input} />
-            </div>
-            <div>
-              <label htmlFor="cf-service" className={label}>What do you need? {optional}</label>
-              <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={input}>
-                <option value="">Not sure yet</option>
-                {ALL_SERVICES.map((sv) => <option key={sv.title} value={sv.title}>{sv.title}</option>)}
-                <option value="Something else">Something else</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="cf-budget" className={label}>Budget range {optional}</label>
-              <select id="cf-budget" value={budget} onChange={(e) => setBudget(e.target.value)} className={input}>
-                <option value="">Prefer not to say</option>
-                <option>Under ₹10,000</option>
-                <option>₹10,000 – ₹25,000</option>
-                <option>₹25,000 – ₹50,000</option>
-                <option>₹50,000+</option>
-              </select>
-            </div>
-            <div>
-              <label htmlFor="cf-timeline" className={label}>When do you need it? {optional}</label>
-              <select id="cf-timeline" value={timeline} onChange={(e) => setTimeline(e.target.value)} className={input}>
-                <option value="">No fixed date</option>
-                <option>As soon as possible</option>
-                <option>Within a month</option>
-                <option>1–3 months</option>
-                <option>Just exploring</option>
-              </select>
-            </div>
-            <div>
-              <span className={label}>Reply on <span aria-hidden className="text-[#74ad00]">*</span></span>
-              <div id="cf-reply" tabIndex={-1} className={`flex rounded-xl border p-1 outline-none ${replyError ? "border-red-500 ring-2 ring-red-500/25" : "border-black/15"}`} role="radiogroup" aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}>
-                {["Email", "WhatsApp", "Call"].map((x) => (
-                  <button key={x} type="button" role="radio" aria-checked={preferred === x} onClick={() => { setPreferred(x); setReplyError(false); }}
-                    className="flex-1 rounded-lg py-2 text-[13px] font-bold transition"
-                    style={preferred === x ? { background: INK, color: "#fff" } : undefined}>
-                    {x}
-                  </button>
-                ))}
+        <h2 className="mt-4 text-[clamp(26px,4vw,36px)] font-extrabold leading-tight tracking-[-0.02em]">
+          Tell us the problem.<br /><Serif>We&rsquo;ll reply with a plan.</Serif>
+        </h2>
+        {status === "success" ? (
+          <div className="mt-8 border-2 border-dashed border-current/30 px-6 py-10 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center bg-[#8fce00] text-[#0b0c0a]"><Check size={26} strokeWidth={3} /></span>
+            <p className="mt-4 text-[19px] font-extrabold">Message sent</p>
+            <p className="mt-1 text-[14px] opacity-65">Thank you{name ? `, ${name.split(" ")[0]}` : ""}. We will reply on your {preferred.toLowerCase()}.</p>
+            <Button variant="outline" className="mt-6" onClick={() => { setStatus("idle"); setIdea(""); }}>Send another message</Button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="mt-8 flex flex-col gap-5">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <div className="space-y-2"><Label htmlFor="cf-name">Your name</Label>
+                <Input id="cf-name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" /></div>
+              <div className="space-y-2"><Label htmlFor="cf-email">Your email</Label>
+                <Input id="cf-email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></div>
+              <div className="space-y-2"><Label htmlFor="cf-phone">Phone / WhatsApp <span aria-hidden className="text-[#74ad00]">*</span></Label>
+                <Input id="cf-phone" required pattern="[0-9+()\-\s]{10,16}" title="Enter a valid phone / WhatsApp number" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." /></div>
+              <div className="space-y-2"><Label htmlFor="cf-org">Business / school {optional}</Label>
+                <Input id="cf-org" autoComplete="organization" value={org} onChange={(e) => setOrg(e.target.value)} placeholder="e.g. ABC School, Indore" /></div>
+              <div className="space-y-2"><Label htmlFor="cf-service">What do you need? {optional}</Label>
+                <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={select}>
+                  <option value="">Not sure yet</option>
+                  {ALL_SERVICES.map((sv) => <option key={sv.title} value={sv.title}>{sv.title}</option>)}
+                  <option value="Something else">Something else</option>
+                </select></div>
+              <div className="space-y-2"><Label htmlFor="cf-budget">Budget range {optional}</Label>
+                <select id="cf-budget" value={budget} onChange={(e) => setBudget(e.target.value)} className={select}>
+                  <option value="">Prefer not to say</option><option>Under ₹10,000</option>
+                  <option>₹10,000 – ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000+</option>
+                </select></div>
+              <div className="space-y-2"><Label htmlFor="cf-timeline">When do you need it? {optional}</Label>
+                <select id="cf-timeline" value={timeline} onChange={(e) => setTimeline(e.target.value)} className={select}>
+                  <option value="">No fixed date</option><option>As soon as possible</option>
+                  <option>Within a month</option><option>1–3 months</option><option>Just exploring</option>
+                </select></div>
+              <div className="space-y-2">
+                <Label>Reply on <span aria-hidden className="text-[#74ad00]">*</span></Label>
+                <div id="cf-reply" tabIndex={-1} role="radiogroup" aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}
+                  className={`flex border p-1 outline-none ${replyError ? "border-red-500 ring-[3px] ring-red-500/25" : "border-black/20"}`}>
+                  {["Email", "WhatsApp", "Call"].map((x) => (
+                    <button key={x} type="button" role="radio" aria-checked={preferred === x}
+                      onClick={() => { setPreferred(x); setReplyError(false); }}
+                      className={`flex-1 py-2 font-mono text-[12px] font-bold uppercase tracking-[0.1em] transition ${preferred === x ? "bg-[#0b0c0a] text-[#f6f6f0]" : "opacity-60 hover:opacity-100"}`}>{x}</button>
+                  ))}
+                </div>
+                {replyError && <p className="text-[13px] font-semibold text-red-600">Please choose where we should reply.</p>}
               </div>
-              {replyError && <p className="mt-1.5 text-[13px] font-semibold text-red-600">Please choose where we should reply.</p>}
             </div>
-          </div>
-          <div>
-            <label htmlFor="cf-msg" className={label}>What do you want to build?</label>
-            <textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system — tell us in a few lines..." rows={4} className={input} />
-          </div>
-          <button type="submit" disabled={status === "sending"}
-            className="keep-dark-text flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-105 disabled:opacity-60" style={{ background: LIME }}>
-            {status === "sending" ? "Sending..." : "Send Message"} <ArrowRight size={17} />
-          </button>
-          {status === "error" && (
-            <p className="text-[14px] text-red-600">
-              Could not send. Please email us at <a className="font-bold underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            </p>
-          )}
-          <p className="text-center text-[12px] text-black/45">Your details go only to our email. No spam, no sharing.</p>
-        </form>
-      )}
-      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-black/60">
-        {["Free consultation", "Reply on email", "No commitment"].map((x) => (
-          <span key={x} className="flex items-center gap-1.5"><Check size={15} style={{ color: LIME }} />{x}</span>
-        ))}
-      </div>
-    </div>
+            <div className="space-y-2"><Label htmlFor="cf-msg">What do you want to build?</Label>
+              <Textarea id="cf-msg" required value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="A website, an app, an ERP system — a few lines is enough..." rows={4} /></div>
+            <Button type="submit" variant="lime" size="lg" disabled={status === "sending"} className="w-full sm:w-auto sm:self-start sm:px-10">
+              {status === "sending" ? "Sending..." : "Send message"} <ArrowRight />
+            </Button>
+            {status === "error" && <p className="text-[14px] text-red-600">Could not send. Please email us at <a className="font-bold underline" href={`mailto:${EMAIL}`}>{EMAIL}</a></p>}
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] opacity-45">Goes only to our email · No spam · No sharing</p>
+          </form>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
 export function Why() {
   const why = [
-    { icon: Zap, title: "Fast & Practical", desc: "Smallest useful version first, then we improve it with you." },
-    { icon: ShieldCheck, title: "Quality First", desc: "Tested on real phones and real workflows before launch." },
-    { icon: Users, title: "Direct Support", desc: "You talk to the person who built it, not a sales desk." },
-    { icon: BarChart3, title: "Built for Your Workflow", desc: "Not a template — shaped around how your work actually runs." },
+    ["Smallest useful version first", "You start using it early, then we improve it with you — not a six-month wait for a grand launch."],
+    ["Tested where it will be used", "Real phones, real workflows, real staff — checked before launch, not after complaints."],
+    ["You talk to the builder", "No sales desk, no ticket queue. The person who built it answers on WhatsApp."],
+    ["Shaped to your workflow", "Attendance, fees, billing — in your format, not a template you have to bend around."],
   ];
   return (
     <div>
-      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-        <span className="h-px w-5" style={{ background: LIME }} /> WHY CHOOSE US
-      </p>
-      <h2 className="mt-4 text-[34px] font-extrabold tracking-[-0.02em]">A lab, not just an agency.</h2>
-      <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
-        {why.map((w) => (
-          <div key={w.title} className="flex gap-4">
-            <span className="keep-dark-text flex h-12 w-12 shrink-0 items-center justify-center rounded-xl" style={{ background: LIME }}><w.icon size={22} /></span>
+      <SectionHead index="03" label="Why YS Labs" title={<>A lab, <Serif>not</Serif> an agency.</>} />
+      <ol className="border-t-2 border-current/80">
+        {why.map(([t, d], i) => (
+          <li key={t} className="grid gap-2 border-b border-current/15 py-6 sm:grid-cols-[64px_1fr] sm:gap-6">
+            <span className="font-mono text-[13px] font-bold text-[#74ad00]">/{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <h3 className="text-[16px] font-extrabold">{w.title}</h3>
-              <p className="mt-1 text-[14px] leading-relaxed text-black/60">{w.desc}</p>
+              <h3 className="text-[18px] font-extrabold tracking-tight">{t}</h3>
+              <p className="mt-1.5 max-w-[520px] text-[15px] leading-relaxed opacity-65">{d}</p>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-black/20 bg-white px-5 py-3 text-[14px] font-bold">
-          <Mail size={17} /> {EMAIL}
-        </a>
-      </div>
+      </ol>
+      <Button asChild variant="outline" className="mt-7"><a href={`mailto:${EMAIL}`}><Mail /> {EMAIL}</a></Button>
     </div>
   );
 }
 
 export function Insights({ preview = false }: { preview?: boolean }) {
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-      <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-        <span className="h-px w-5" style={{ background: LIME }} /> INSIGHTS
-      </p>
-      <h2 className="mt-4 text-[40px] font-extrabold leading-[1.05] tracking-[-0.03em]">Insights</h2>
-      <div className="studio-card mt-10 rounded-[22px] border border-dashed border-black/20 p-10 text-center">
-        <p className="text-[20px] font-extrabold tracking-tight">Coming soon</p>
-        <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed text-black/60">
-          Articles and updates from YS Labs will be published here.
-        </p>
-        {preview && (
-          <a href="/insights" className="mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
-            View Insights <ArrowRight size={16} />
-          </a>
-        )}
+    <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10">
+      <SectionHead index="04" label="Insights" title={<>Notes from <Serif>the bench.</Serif></>}
+        right={preview ? <Button asChild variant="outline"><a href="/insights">View Insights <ArrowRight /></a></Button> : undefined} />
+      <div className="lab-ruled flex flex-wrap items-center justify-between gap-6 border-2 border-dashed border-current/30 px-7 py-10">
+        <div>
+          <p className="text-[22px] font-extrabold tracking-tight">Coming soon</p>
+          <p className="mt-1.5 max-w-[440px] text-[15px] opacity-65">Articles and updates from YS Labs will be published here.</p>
+        </div>
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-50">First entry — in progress</span>
       </div>
     </section>
   );
 }
 
-/* ---------- Har tab ka proper page (yslabsglobal jaisa structure, apni theme) ---------- */
 function PageHero({ eyebrow, title, desc }: { eyebrow: string; title: React.ReactNode; desc: string }) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="studio-glow pointer-events-none absolute -right-40 -top-24 hidden h-[480px] w-[480px] rounded-full sm:block" />
-      <div className="relative mx-auto max-w-[1440px] px-5 pb-12 pt-12 lg:px-10 lg:pt-16">
-        <nav aria-label="Breadcrumb" className="breadcrumb flex items-center gap-2 text-[13px] font-medium text-black/60">
-          <a href="/" className="transition hover:text-black">Home</a>
-          <span aria-hidden>/</span>
-          <span className="font-bold text-black/80">{eyebrow}</span>
+    <section className="lab-ruled border-b-2 border-current/80">
+      <div className="mx-auto max-w-[1400px] px-5 pb-14 pt-10 lg:px-10 lg:pt-14">
+        <nav aria-label="Breadcrumb" className="breadcrumb flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] opacity-70">
+          <a href="/" className="underline-offset-4 hover:underline">Home</a><span aria-hidden>/</span><span className="font-bold">{eyebrow}</span>
         </nav>
-        <p className="mt-8 flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-          <span className="h-px w-5" style={{ background: LIME }} /> {eyebrow.toUpperCase()}
-        </p>
-        <h1 className="mt-4 max-w-[820px] text-[clamp(34px,6vw,58px)] font-extrabold leading-[1.04] tracking-[-0.03em]">{title}</h1>
-        <p className="mt-5 max-w-[640px] text-[16px] leading-relaxed text-black/65">{desc}</p>
+        <h1 className="mt-8 max-w-[900px] text-[clamp(36px,6.5vw,64px)] font-extrabold leading-[1.0] tracking-[-0.035em]">{title}</h1>
+        <p className="mt-6 max-w-[620px] text-[16px] leading-relaxed opacity-70">{desc}</p>
       </div>
     </section>
   );
@@ -622,156 +454,114 @@ export function ServicesPage() {
   ];
   return (
     <>
-      <PageHero eyebrow="Services"
-        title={<>End-to-end technology, built around how you work.</>}
+      <PageHero eyebrow="Services" title={<>End-to-end technology, built around <Serif>how you work.</Serif></>}
         desc="From websites and ERP/CRM systems to AI WhatsApp automation — one team across the technology your business or school depends on." />
-      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
-        <div className="flex flex-wrap gap-2">
+      <section className="mx-auto max-w-[1400px] px-5 py-14 lg:px-10">
+        <Accordion type="single" collapsible defaultValue="01" className="border-t-2 border-current/80">
           {ALL_SERVICES.map((sv) => (
-            <a key={sv.title} href={`#service-${sv.index}`}
-              className="rounded-full border border-black/15 px-4 py-2 text-[13px] font-semibold transition hover:border-black/40">
-              {sv.title}
-            </a>
-          ))}
-        </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {ALL_SERVICES.map((sv) => (
-            <article key={sv.title} id={`service-${sv.index}`}
-              className="studio-card group scroll-mt-28 rounded-[24px] border border-black/10 p-7 transition hover:-translate-y-1 hover:shadow-xl sm:p-8">
-              <div className="flex items-start justify-between">
-                <span className={`flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${sv.title.startsWith("AI Chatbots") ? "" : "studio-soft"}`} style={sv.title.startsWith("AI Chatbots") ? { background: INK } : undefined}>{sv.title.startsWith("AI Chatbots") ? <KavyaAvatar size={48} plain /> : <sv.icon size={24} />}</span>
-                <span className="text-[13px] font-extrabold tracking-[0.18em] text-black/35">{sv.index}</span>
-              </div>
-              <h2 className="mt-5 text-[22px] font-extrabold tracking-tight">{sv.title}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-black/65">{sv.desc}</p>
-              <ul className="mt-5 space-y-2">
-                {(SERVICE_INCLUDES[sv.title] ?? []).map((x) => (
-                  <li key={x} className="flex items-start gap-2 text-[14px] text-black/75">
-                    <Check size={16} className="mt-0.5 shrink-0" style={{ color: LIME }} />{x}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {sv.tags.map((t) => <span key={t} className="rounded-full border border-black/15 px-2.5 py-1 text-[11px] font-medium">{t}</span>)}
+            <AccordionItem key={sv.title} value={sv.index} className="border-current/20">
+              <AccordionTrigger className="items-center py-6 hover:no-underline">
+                <span className="flex min-w-0 items-baseline gap-4 sm:gap-7">
+                  <span className="font-mono text-[12px] tracking-[0.18em] opacity-45">{sv.index}</span>
+                  <span className="text-[clamp(20px,3.6vw,32px)] font-extrabold tracking-[-0.02em]">{sv.title}</span>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="grid gap-6 pb-3 pl-10 pr-2 sm:pl-[68px] lg:grid-cols-2">
+                  <div>
+                    <p className="max-w-[560px] text-[15px] leading-relaxed opacity-70">{sv.desc}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">{sv.tags.map((t) => <Badge key={t} variant="outline">{t}</Badge>)}</div>
+                    <Button asChild variant="lime" className="mt-6"><a href={`/contact?service=${encodeURIComponent(sv.title)}`}>Start with this <ArrowUpRight /></a></Button>
+                  </div>
+                  <ul className="space-y-0 border-t border-current/15">
+                    {(SERVICE_INCLUDES[sv.title] ?? []).map((x) => (
+                      <li key={x} className="flex items-start gap-2.5 border-b border-current/15 py-3 text-[14px]"><Check size={16} className="mt-0.5 shrink-0 text-[#74ad00]" />{x}</li>
+                    ))}
+                  </ul>
                 </div>
-                <a href={`/contact?service=${encodeURIComponent(sv.title)}`}
-                  className="flex items-center gap-1.5 text-[14px] font-bold transition hover:gap-2.5">
-                  Start with this <ArrowRight size={16} />
-                </a>
-              </div>
-            </article>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </section>
 
-      <section className="text-white" style={{ background: INK }}>
-        <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-          <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-white/50">
-            <span className="h-px w-5" style={{ background: LIME }} /> HOW IT WORKS
-          </p>
-          <h2 className="mt-4 max-w-[640px] text-[36px] font-extrabold leading-tight tracking-[-0.02em]">
-            One process, in four simple stages.
-          </h2>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="bg-[#0b0c0a] text-[#f6f6f0]">
+        <div className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50">Process — four stages</p>
+          <h2 className="mt-4 max-w-[640px] text-[clamp(28px,4.5vw,42px)] font-extrabold leading-tight tracking-[-0.02em]">One process, no <Serif>black box.</Serif></h2>
+          <ol className="mt-12 grid border-t border-white/20 sm:grid-cols-2 xl:grid-cols-4">
             {PROCESS.map((st) => (
-              <div key={st.index} className="rounded-[22px] border border-white/10 bg-white/5 p-6">
-                <p className="text-[28px] font-extrabold" style={{ color: LIME }}>{st.index}</p>
-                <h3 className="mt-3 text-[17px] font-extrabold">{st.title}</h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-white/65">{st.desc}</p>
-              </div>
+              <li key={st.index} className="border-b border-r border-white/15 p-6 last:border-r-0 sm:p-7">
+                <p className="font-mono text-[13px] font-bold text-[#8fce00]">Stage {st.index}</p>
+                <h3 className="mt-4 text-[18px] font-extrabold">{st.title}</h3>
+                <p className="mt-2 text-[14px] leading-relaxed text-white/60">{st.desc}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-16 lg:px-10">
-        <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-          <span className="h-px w-5" style={{ background: LIME }} /> WHO WE BUILD FOR
-        </p>
-        <h2 className="mt-4 text-[36px] font-extrabold tracking-[-0.02em]">Shaped around your kind of work.</h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {audiences.map((a) => (
-            <div key={a.title} className="studio-card rounded-[22px] border border-black/10 p-7">
-              <span className="keep-dark-text flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: LIME }}><a.icon size={22} /></span>
-              <h3 className="mt-4 text-[18px] font-extrabold">{a.title}</h3>
-              <p className="mt-2 text-[14px] leading-relaxed text-black/65">{a.desc}</p>
+      <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10">
+        <SectionHead index="05" label="Who we build for" title={<>Shaped around <Serif>your</Serif> kind of work.</>} />
+        <div className="grid border-2 border-current/80 md:grid-cols-3">
+          {audiences.map((a, i) => (
+            <div key={a.title} className={`p-7 ${i > 0 ? "border-t border-current/20 md:border-l md:border-t-0" : ""}`}>
+              <span className="flex h-11 w-11 items-center justify-center bg-[#8fce00] text-[#0b0c0a]"><a.icon size={21} /></span>
+              <h3 className="mt-5 text-[18px] font-extrabold">{a.title}</h3>
+              <p className="mt-2 text-[14px] leading-relaxed opacity-65">{a.desc}</p>
             </div>
           ))}
         </div>
-
         <div className="mt-16 grid gap-10 lg:grid-cols-[320px_1fr]">
           <div>
-            <p className="flex items-center gap-2 text-[12px] font-bold tracking-[0.18em] text-black/60">
-              <span className="h-px w-5" style={{ background: LIME }} /> FAQ
-            </p>
-            <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">Questions, answered.</h2>
-            <div className="mt-3 flex items-center gap-3">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={44} plain /></span>
-              <p className="text-[15px] leading-relaxed text-black/60">
-                Something else on your mind? Ask Kavya on WhatsApp or send the contact form.
-              </p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">FAQ</p>
+            <h2 className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-0.02em]">Questions,<br /><Serif>answered.</Serif></h2>
+            <div className="mt-5 flex items-center gap-3">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0b0c0a]"><KavyaAvatar size={44} plain /></span>
+              <p className="text-[14px] leading-relaxed opacity-65">Something else? Ask Kavya in the chat, or send the contact form.</p>
             </div>
           </div>
-          <div className="divide-y divide-black/10 border-y border-black/10">
+          <Accordion type="single" collapsible className="border-t-2 border-current/80">
             {faqs.map(([q, a]) => (
-              <details key={q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-extrabold [&::-webkit-details-marker]:hidden">
-                  {q}
-                  <ChevronDown size={19} className="shrink-0 transition group-open:rotate-180" />
-                </summary>
-                <p className="mt-3 max-w-[680px] text-[15px] leading-relaxed text-black/65">{a}</p>
-              </details>
+              <AccordionItem key={q} value={q} className="border-current/20">
+                <AccordionTrigger className="text-[16px]">{q}</AccordionTrigger>
+                <AccordionContent><p className="max-w-[680px] text-[15px] leading-relaxed opacity-70">{a}</p></AccordionContent>
+              </AccordionItem>
             ))}
-          </div>
+          </Accordion>
         </div>
       </section>
     </>
   );
 }
 
-const WORK_DETAIL: Record<string, string> = {
-  "Staff Manager — Attendance & Salary": "Daily and monthly pay for staff, with PIN lock and Excel export — built for a real business workflow and live today.",
-  "MathMitra — Formula Library": "Every first-year engineering maths formula in one free app, with an AI Tutor for students.",
-  "Life Game — Habit Game": "Turn everyday habits into a game — XP, streaks and levels that keep you going.",
-};
-
 export function WorkPage() {
   return (
     <>
-      <PageHero eyebrow="Work"
-        title={<>Live products, real impact.</>}
+      <PageHero eyebrow="Work" title={<>Live products, <Serif>real</Serif> impact.</>}
         desc="Everything below is built by YS Labs and live right now — open any of them and try it yourself. This is the same care we bring to client work." />
-      <section className="mx-auto max-w-[1440px] px-5 pb-16 lg:px-10">
-        <div className="grid gap-6 lg:grid-cols-2">
-          {WORK_CARDS.map((w) => (
-            <article key={w.name} className="group overflow-hidden rounded-[24px] border border-black/10 bg-white transition hover:-translate-y-1 hover:shadow-xl">
-              <div className="h-[260px] overflow-hidden"><WorkVisual card={w} /></div>
-              <div className="p-7">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide" style={{ background: LIME }}>{w.metric}</span>
-                  <span className="text-[12px] font-semibold text-black/50">{w.metricLabel}</span>
-                  <span className="ml-auto text-[12px] font-semibold text-black/50">{w.cat}</span>
-                </div>
-                <h2 className="mt-4 text-[22px] font-extrabold tracking-tight">{w.name}</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-black/65">{WORK_DETAIL[w.name]}</p>
-                <a href={w.href} className="mt-5 inline-flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white transition hover:gap-3" style={{ background: INK }}>
-                  Open live product <ArrowUpRight size={16} />
-                </a>
+      <section className="mx-auto max-w-[1400px] px-5 py-14 lg:px-10">
+        <div className="space-y-16">
+          {WORK_CARDS.map((w, i) => (
+            <article key={w.name} className={`grid items-center gap-8 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+              <figure className={`relative border-2 border-current/80 shadow-[10px_10px_0_rgba(11,12,10,0.14)] ${i % 2 ? "rotate-[0.8deg]" : "-rotate-[0.8deg]"}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+                <span className="absolute left-3 top-3 bg-[#8fce00] px-2 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#0b0c0a]">● Live</span>
+              </figure>
+              <div className={i % 2 ? "lg:pr-8" : "lg:pl-8"}>
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-55">Fig. 0{i + 1} — {w.cat} · {w.metric}</p>
+                <h2 className="mt-3 text-[clamp(26px,4vw,38px)] font-extrabold leading-tight tracking-[-0.02em]">{w.name}</h2>
+                <p className="mt-3 max-w-[480px] text-[16px] leading-relaxed opacity-70">{w.note} {w.metricLabel}.</p>
+                <Button asChild className="mt-7"><a href={w.href}>Open live product <ArrowUpRight /></a></Button>
               </div>
             </article>
           ))}
         </div>
-        <div className="studio-card mt-12 flex flex-wrap items-center justify-between gap-6 rounded-[24px] border border-black/10 p-8 sm:p-10">
-          <div className="max-w-[560px]">
-            <h2 className="text-[26px] font-extrabold tracking-tight">Want something like this for your business?</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-black/65">
-              A website, an app, or an AI assistant on your WhatsApp number — tell us what you are building toward.
-            </p>
-          </div>
-          <a href="/contact" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-105" style={{ background: LIME }}>
-            Start a Project <ArrowRight size={17} />
-          </a>
+        <Separator className="my-16" />
+        <div className="flex flex-wrap items-center justify-between gap-6">
+          <h2 className="max-w-[560px] text-[clamp(24px,4vw,36px)] font-extrabold leading-tight tracking-[-0.02em]">Want something like this for <Serif>your</Serif> business?</h2>
+          <Button asChild variant="lime" size="lg"><a href="/contact">Start a Project <ArrowRight /></a></Button>
         </div>
       </section>
     </>
@@ -781,24 +571,18 @@ export function WorkPage() {
 export function InsightsPage() {
   return (
     <>
-      <PageHero eyebrow="Insights"
-        title={<>Insights</>}
+      <PageHero eyebrow="Insights" title={<>Notes from <Serif>the bench.</Serif></>}
         desc="Articles and updates from YS Labs will be published here." />
-      <section className="mx-auto max-w-[1440px] px-5 pb-20 lg:px-10">
-        <div className="studio-card rounded-[24px] border border-dashed border-black/20 px-8 py-16 text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={58} plain /></span>
-          <p className="mt-5 text-[22px] font-extrabold tracking-tight">Coming soon</p>
-          <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed text-black/60">
-            We are working on our first articles. Until then, see what we build
-            on the Work page, or talk to Kavya.
+      <section className="mx-auto max-w-[1400px] px-5 py-16 lg:px-10">
+        <div className="lab-ruled border-2 border-dashed border-current/30 px-8 py-16 text-center">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#0b0c0a]"><KavyaAvatar size={58} plain /></span>
+          <p className="mt-5 text-[24px] font-extrabold tracking-tight">Coming soon</p>
+          <p className="mx-auto mt-2 max-w-[420px] text-[15px] leading-relaxed opacity-65">
+            We are working on our first articles. Until then, see what we build on the Work page, or talk to Kavya.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <a href="/work" className="flex items-center gap-2 rounded-full px-5 py-3 text-[14px] font-bold text-white" style={{ background: INK }}>
-              See our work <ArrowRight size={16} />
-            </a>
-            <a href="/contact" className="flex items-center gap-2 rounded-full border border-black/20 px-5 py-3 text-[14px] font-bold">
-              Contact us
-            </a>
+          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+            <Button asChild><a href="/work">See our work <ArrowRight /></a></Button>
+            <Button asChild variant="outline"><a href="/contact">Contact us</a></Button>
           </div>
         </div>
       </section>
@@ -807,53 +591,55 @@ export function InsightsPage() {
 }
 
 export function ContactPage() {
-  const cards = [
-    { icon: Mail, title: "Email us", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
-    { icon: Phone, title: "Call us", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh, India" },
+  const rows = [
+    { icon: Mail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
+    { icon: Phone, title: "Call", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh" },
     { icon: MessageCircle, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
     { icon: MapPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
   ];
   return (
     <>
-      <PageHero eyebrow="Contact"
-        title={<>Tell us what you&rsquo;re building toward.</>}
+      <PageHero eyebrow="Contact" title={<>Tell us what you&rsquo;re <Serif>building toward.</Serif></>}
         desc="Book a free consultation. We start by understanding how your work runs, then design the technology that moves it forward." />
-      <section className="mx-auto grid max-w-[1440px] gap-10 px-5 pb-16 [&>*]:min-w-0 lg:grid-cols-[1.25fr_1fr] lg:px-10">
+      <section className="mx-auto grid max-w-[1400px] gap-12 px-5 py-14 [&>*]:min-w-0 lg:grid-cols-[1.2fr_0.8fr] lg:px-10">
         <ContactForm />
         <div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {cards.map((c) => {
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] opacity-60">Direct lines</p>
+          <ul className="mt-4 border-t-2 border-current/80">
+            {rows.map((c) => {
               const inner = (
                 <>
-                  <span className="keep-dark-text flex h-12 w-12 items-center justify-center rounded-xl" style={{ background: "robot" in c && c.robot ? INK : LIME }}>{"robot" in c && c.robot ? <KavyaAvatar size={44} plain /> : <c.icon size={20} />}</span>
-                  <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.12em] text-black/50">{c.title}</p>
-                  <p className="mt-1 break-words text-[16px] font-extrabold">{c.line}</p>
-                  <p className="mt-1 text-[13px] text-black/55">{c.note}</p>
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center" style={{ background: "robot" in c && c.robot ? INK : LIME, color: INK }}>
+                    {"robot" in c && c.robot ? <KavyaAvatar size={40} plain /> : <c.icon size={19} />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.18em] opacity-55">{c.title}</span>
+                    <span className="block break-words text-[17px] font-extrabold">{c.line}</span>
+                    <span className="block text-[13px] opacity-60">{c.note}</span>
+                  </span>
+                  {c.href && <ArrowUpRight className="ml-auto shrink-0 opacity-40" size={18} />}
                 </>
               );
-              const cls = "studio-card block rounded-[20px] border border-black/10 p-6 transition hover:-translate-y-0.5 hover:shadow-lg";
-              return c.href
-                ? <a key={c.title} href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={cls}>{inner}</a>
-                : <div key={c.title} className={cls}>{inner}</div>;
+              const cls = "flex items-center gap-4 border-b border-current/15 py-5";
+              return <li key={c.title}>{c.href
+                ? <a href={c.href} {...(c.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})} className={`${cls} transition hover:pl-1.5`}>{inner}</a>
+                : <div className={cls}>{inner}</div>}</li>;
             })}
-          </div>
-          <div className="mt-4 flex items-start gap-3 rounded-[20px] border border-black/10 p-6">
-            <Clock3 size={20} className="mt-0.5 shrink-0" style={{ color: LIME }} />
-            <p className="text-[14px] leading-relaxed text-black/65">
-              <b className="text-black/85">What happens next?</b> We read your message,
-              reply on your preferred contact, and suggest the smallest useful
-              first step — with a clear quote before any work starts.
+          </ul>
+          <div className="mt-7 flex items-start gap-3 border border-current/20 p-5">
+            <Clock3 size={19} className="mt-0.5 shrink-0 text-[#74ad00]" />
+            <p className="text-[14px] leading-relaxed opacity-70">
+              <b>What happens next?</b> We read your message, reply on your preferred
+              contact, and suggest the smallest useful first step — with a clear
+              quote before any work starts.
             </p>
           </div>
-          <div className="mt-10">
-            <Why />
-          </div>
+          <div className="mt-12"><Why /></div>
         </div>
       </section>
     </>
   );
 }
-
 
 export function Footer() {
   const col = "text-[13px] font-bold uppercase tracking-[0.14em] text-white/45";
@@ -875,7 +661,7 @@ export function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="/contact" className="keep-dark-text flex items-center gap-2 rounded-full px-6 py-3.5 text-[15px] font-bold transition hover:brightness-110" style={{ background: LIME }}>
+            <a href="/contact" className="keep-dark-text flex items-center gap-2 px-6 py-3.5 shadow-[4px_4px_0_rgba(246,246,240,0.35)] text-[15px] font-bold transition hover:brightness-110" style={{ background: LIME }}>
               Start a Project <ArrowUpRight size={17} />
             </a>
             <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[15px] font-semibold transition hover:bg-white/10">
@@ -887,7 +673,7 @@ export function Footer() {
       {/* Link columns */}
       <div className="relative mx-auto grid max-w-[1440px] gap-10 px-5 pb-4 pt-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-10">
         <div>
-          <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block rounded-2xl bg-white px-3 py-2 text-black">
+          <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="inline-block bg-white px-3 py-2 text-black">
             <YsLogo tagline />
           </a>
           <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">

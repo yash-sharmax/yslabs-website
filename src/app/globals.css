@@ -682,3 +682,32 @@ html { -webkit-tap-highlight-color: transparent; }
 a, button, [role="button"], input, select, textarea, label {
   touch-action: manipulation;
 }
+
+/* ---- shadcn redesign 28 Dec: lab-notebook main UI ---- */
+@theme inline {
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.22,1,0.36,1);
+  --animate-accordion-up: accordion-up 0.24s cubic-bezier(0.22,1,0.36,1);
+  @keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+  @keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+}
+.lab-ruled {
+  background-image:
+    linear-gradient(to right, rgba(11,12,10,0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11,12,10,0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+html[data-theme="dark"] .lab-ruled {
+  background-image:
+    linear-gradient(to right, rgba(242,245,233,0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242,245,233,0.05) 1px, transparent 1px);
+}
+/* Sharp-cornered form controls read in dark mode too */
+html[data-theme="dark"] .theme-studio [data-slot="input"],
+html[data-theme="dark"] .theme-studio [data-slot="textarea"],
+html[data-theme="dark"] .theme-studio select { border-color: rgba(242,245,233,0.28); }
+html[data-theme="dark"] .theme-studio [data-slot="card"] { border-color: rgba(242,245,233,0.35); }
+/* Header active cell */
+.studio-header [data-active] { background: rgba(143,206,0,0.18); }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
+}
