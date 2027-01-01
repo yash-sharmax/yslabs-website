@@ -127,7 +127,7 @@ const jsonLd = {
       slogan: IS_BACKUP ? undefined : "Strength • Honor • Excellence",
       founder: IS_BACKUP ? undefined : { "@type": "Person", name: "Yash Sharma" },
       description: SITE_DESCRIPTION,
-      email: "team.yslabs@gmail.com",
+      email: IS_BACKUP ? "team.yslabs@gmail.com" : "knightstarktechnologies@gmail.com",
       telephone: "+91-9201980161",
       address: {
         "@type": "PostalAddress",
@@ -138,7 +138,7 @@ const jsonLd = {
       contactPoint: {
         "@type": "ContactPoint",
         telephone: "+91-9201980161",
-        email: "team.yslabs@gmail.com",
+        email: IS_BACKUP ? "team.yslabs@gmail.com" : "knightstarktechnologies@gmail.com",
         contactType: "customer support",
         availableLanguage: ["en", "hi"],
       },

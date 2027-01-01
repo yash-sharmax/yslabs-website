@@ -287,7 +287,9 @@ export function Work({ preview = false }: { preview?: boolean }) {
   );
 }
 
-/* Web3Forms: form message seedhe team.yslabs@gmail.com par aata hai. */
+/* Web3Forms access key purani team.yslabs@gmail.com inbox se tied hai —
+   knightstarktechnologies@gmail.com ke liye nayi key banakar
+   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY me dalni hogi, tabhi form wahan jayega. */
 const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "c92d43c6-b677-4d67-b8e4-6f83c9444d3d";
 
 export function ContactForm() {
@@ -643,7 +645,7 @@ export function InsightsPage() {
 
 export function ContactPage() {
   const rows = [
-    { icon: YsMail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
+    { icon: YsMail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "We reply within a day" },
     { icon: YsPhone, title: "Call", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh" },
     { icon: YsChat, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about Knightstark Technologies services.")}`, note: "AI assistant, answers 24×7" },
     { icon: YsPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },

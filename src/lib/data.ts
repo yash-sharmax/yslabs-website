@@ -11,7 +11,11 @@ import {
 export const WHATSAPP_URL = "https://wa.me/919826875811?text=Hi%20Kavya%2C%20I%20want%20to%20know%20about%20Knightstark%20Technologies%20services.";
 export const PHONE_DISPLAY = "+91 92019 80161";
 export const PHONE_TEL = "tel:+919201980161";
-export const EMAIL = "team.yslabs@gmail.com";
+/* Backup variant keeps its original email; main site uses Knightstark. */
+export const EMAIL =
+  process.env.NEXT_PUBLIC_UI_VARIANT === "backup"
+    ? "team.yslabs@gmail.com"
+    : "knightstarktechnologies@gmail.com";
 
 export type Service = {
   index: string;
