@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Fraunces, Inter, JetBrains_Mono, Sora } from "next/font/google";
+import { Bricolage_Grotesque, Cinzel, Fraunces, Inter, JetBrains_Mono, Sora } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -17,6 +17,7 @@ const sora = Sora({
   display: "swap",
 });
 
+const cinzel = Cinzel({ variable: "--font-cinzel", subsets: ["latin"], weight: ["500","600","700","800"], display: "swap" });
 const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"], weight: ["400","500","600","700","800"], display: "swap" });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: ["400","500","600","700"], style: ["normal","italic"], display: "swap" });
 const jetbrains = JetBrains_Mono({ variable: "--font-jetbrains", subsets: ["latin"], weight: ["400","500"], display: "swap" });
@@ -35,7 +36,7 @@ const SITE_DESCRIPTION = IS_BACKUP
 const OG_IMAGE = IS_BACKUP ? "/og-v2.png" : "/og-knightstark.png";
 
 export const viewport: Viewport = {
-  themeColor: "#8fce00",
+  themeColor: IS_BACKUP ? "#8fce00" : "#060606",
 };
 
 export const metadata: Metadata = {
@@ -159,13 +160,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const defaultTheme = "light";
-  const themeScript = `(function(){try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("yslabs-theme");if(t!=="dark"&&t!=="light")t="${defaultTheme}";document.documentElement.dataset.theme=t;document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.dataset.theme="${defaultTheme}";}})();`;
+  const defaultTheme = IS_BACKUP ? "light" : "dark";
+  const themeScript = `(function(){try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("knightstark-theme")||localStorage.getItem("yslabs-theme");if(t!=="dark"&&t!=="light")t="${defaultTheme}";document.documentElement.dataset.theme=t;document.documentElement.classList.toggle("dark",t==="dark");}catch(e){document.documentElement.dataset.theme="${defaultTheme}";}})();`;
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${sora.variable} ${bricolage.variable} ${fraunces.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${cinzel.variable} ${sora.variable} ${bricolage.variable} ${fraunces.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

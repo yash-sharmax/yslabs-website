@@ -897,3 +897,158 @@ html[data-theme="dark"] .theme-studio .console-panel {
 }
 .theme-studio [data-slot="button"] { border-radius: 18px 4px 18px 18px; }
 .ys-cut-tile { border-radius: 15px 4px 15px 15px; }
+
+/* ---- Knightstark Technologies identity 1 Jan 2027 ----
+   Black / gold / silver, Spartan shield geometry, Cinzel display.
+   Scoped to .theme-studio (main site); backup .theme-original untouched. */
+.theme-studio {
+  --ys-icon-accent: #c9a227;
+  --ks-gold: #c9a227;
+  --ks-gold-bright: #e5c766;
+  background:
+    radial-gradient(1000px 560px at 85% -10%, rgba(201,162,39,.14), transparent 60%),
+    #f4f1ea;
+  color: #141310;
+}
+html[data-theme="dark"] .theme-studio {
+  background:
+    radial-gradient(1000px 560px at 85% -10%, rgba(201,162,39,.12), transparent 60%),
+    radial-gradient(800px 500px at 0% 30%, rgba(255,255,255,.04), transparent 55%),
+    #060606;
+  color: #ece9e2;
+}
+.theme-studio h1, .theme-studio h2, .theme-studio h3 {
+  font-family: var(--font-cinzel), Georgia, serif;
+  letter-spacing: .01em;
+}
+.ks-wordmark {
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-weight: 700; letter-spacing: .06em; color: #f2efe8;
+}
+.ks-wordmark-gold { color: var(--ks-gold-bright); }
+.ks-logo-frame {
+  border: 1px solid rgba(201,162,39,.55);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 50% 100%, 0 72%);
+  padding-bottom: 6px;
+}
+.ks-header {
+  background: rgba(6,6,6,.94) !important;
+  color: #f2efe8 !important;
+  border-color: rgba(201,162,39,.35) !important;
+  backdrop-filter: blur(14px);
+}
+.ks-nav-item { position: relative; }
+.ks-nav-item::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px;
+  width: 6px; height: 6px; background: var(--ks-gold);
+  transform: translateX(-50%) rotate(45deg) scale(0);
+  transition: transform .25s ease;
+}
+.ks-nav-item[data-active]::after, .ks-nav-item:hover::after {
+  transform: translateX(-50%) rotate(45deg) scale(1);
+}
+.ks-icon-btn { border-radius: 4px; }
+.ks-hero {
+  background:
+    linear-gradient(180deg, rgba(201,162,39,.07), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(201,162,39,.05) 0 1px, transparent 1px 120px);
+  border-bottom: 1px solid rgba(201,162,39,.25);
+}
+html[data-theme="dark"] .ks-hero { background:
+    linear-gradient(180deg, rgba(201,162,39,.09), transparent 55%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 120px); }
+.ks-gold-text {
+  background: linear-gradient(100deg, #8a6d14, #e5c766 45%, #c9a227 70%, #f0dc9a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ks-rule { display: flex; align-items: center; gap: 10px; max-width: 340px; }
+.ks-rule::before, .ks-rule::after {
+  content: ""; height: 1px; flex: 1;
+  background: linear-gradient(90deg, transparent, rgba(201,162,39,.8));
+}
+.ks-rule::after { background: linear-gradient(90deg, rgba(201,162,39,.8), transparent); }
+.ks-rule span {
+  width: 9px; height: 9px; background: var(--ks-gold);
+  transform: rotate(45deg); flex-shrink: 0;
+}
+.ks-logo-stage {
+  background: #000;
+  border: 1px solid rgba(201,162,39,.45);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 42px), 50% 100%, 0 calc(100% - 42px));
+  padding: 28px 28px 64px;
+  box-shadow: 0 40px 90px -40px rgba(0,0,0,.8);
+}
+/* shadcn surfaces in knight skin: sharp shield corners, gold hairline */
+.theme-studio .ys-cut-panel { border-radius: 6px 6px 26px 26px; }
+.theme-studio .ys-cut-mega { border-radius: 8px 8px 40px 40px; }
+.theme-studio .ys-cut-tile { border-radius: 5px 5px 14px 14px; }
+.theme-studio .console-panel, .theme-studio [data-slot="card"].console-panel {
+  background: #fffdf7; border: 1px solid rgba(138,109,20,.35);
+  box-shadow: 8px 8px 0 rgba(201,162,39,.18); color: #141310;
+}
+html[data-theme="dark"] .theme-studio .console-panel,
+html[data-theme="dark"] .theme-studio [data-slot="card"].console-panel {
+  background: #101010; border-color: rgba(201,162,39,.32);
+  box-shadow: 8px 8px 0 rgba(201,162,39,.12); color: #ece9e2;
+}
+.theme-studio .console-chip {
+  background: transparent; border: 1px solid rgba(138,109,20,.5);
+  color: inherit; text-transform: uppercase; letter-spacing: .18em; font-size: 11px;
+}
+html[data-theme="dark"] .theme-studio .console-chip { border-color: rgba(201,162,39,.5); background: rgba(201,162,39,.06); }
+.theme-studio .console-menu { background: rgba(20,19,16,.04); }
+html[data-theme="dark"] .theme-studio .console-menu { background: rgba(255,255,255,.04); }
+.theme-studio .console-float { background: #fffdf7; color: #141310; border: 1px solid rgba(138,109,20,.4); }
+html[data-theme="dark"] .theme-studio .console-float { background: #141414; color: #ece9e2; border-color: rgba(201,162,39,.4); }
+.theme-studio .console-soft { background: rgba(201,162,39,.14); }
+.theme-studio .console-tabs { background: rgba(20,19,16,.06); border-radius: 6px; }
+html[data-theme="dark"] .theme-studio .console-tabs { background: rgba(255,255,255,.06); }
+.theme-studio .console-tab { border-radius: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.theme-studio .console-tab[data-state="active"] { background: #0a0a0a; color: var(--ks-gold-bright); }
+html[data-theme="dark"] .theme-studio .console-tab[data-state="active"] { background: var(--ks-gold); color: #0a0a0a; }
+.theme-studio .console-tabs-dark { border-radius: 6px; }
+.theme-studio .console-tab-dark { border-radius: 4px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; }
+.theme-studio .console-tab-dark[data-state="active"] { background: var(--ks-gold); color: #0a0a0a; }
+.theme-studio [data-slot="button"] {
+  border-radius: 5px 5px 16px 16px;
+  background: linear-gradient(180deg, #e5c766, #c9a227);
+  color: #0a0a0a; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .1em; font-size: 13px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.85);
+}
+.theme-studio [data-slot="button"]:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 rgba(0,0,0,.85); }
+html[data-theme="dark"] .theme-studio [data-slot="button"] { box-shadow: 5px 5px 0 rgba(201,162,39,.35); }
+.theme-studio [data-slot="button"][class*="bg-transparent"] {
+  background: transparent; color: inherit;
+  border: 1px solid rgba(138,109,20,.65); box-shadow: 5px 5px 0 rgba(201,162,39,.3);
+}
+.theme-studio [data-slot="badge"] { border-radius: 4px 4px 10px 10px; }
+.theme-studio [data-slot="badge"]:not(.console-chip) { background: var(--ks-gold); color: #0a0a0a; }
+.theme-studio [data-slot="input"], .theme-studio [data-slot="textarea"],
+.theme-studio .console-select {
+  border-radius: 5px 5px 14px 14px;
+  border: 1px solid rgba(138,109,20,.4); background: rgba(255,255,255,.6);
+}
+html[data-theme="dark"] .theme-studio [data-slot="input"],
+html[data-theme="dark"] .theme-studio [data-slot="textarea"],
+html[data-theme="dark"] .theme-studio .console-select {
+  border-color: rgba(201,162,39,.35); background: rgba(255,255,255,.04); color: #ece9e2;
+}
+.theme-studio .console-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; padding-right: 42px;
+}
+.theme-studio .console-segment { background: rgba(20,19,16,.06); border-radius: 5px 5px 14px 14px; }
+html[data-theme="dark"] .theme-studio .console-segment { background: rgba(255,255,255,.06); }
+.theme-studio .console-segment button { border-radius: 4px 4px 10px 10px; }
+.theme-studio a:focus-visible, .theme-studio button:focus-visible {
+  outline: 2px solid var(--ks-gold); outline-offset: 3px;
+}
+.theme-studio ::selection { background: var(--ks-gold); color: #0a0a0a; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-studio [data-slot="button"]:hover { transform: none; }
+}
+.ks-header [data-active] { background: transparent !important; }
+.theme-studio [data-slot="badge"] { white-space: normal; text-align: center; }
+.ks-logo-stage { padding: 18px 18px 54px; }
+.ks-header [data-active] { color: #e5c766 !important; }

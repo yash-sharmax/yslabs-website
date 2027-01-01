@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { YsMoon, YsSun } from "@/components/icons";
 
-export const THEME_KEY = "yslabs-theme";
+export const THEME_KEY = "knightstark-theme";
 const EVENT = "yslabs-theme-change";
 
 /* Shared light/dark state for all three UI variants.

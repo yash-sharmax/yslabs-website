@@ -3,8 +3,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
-  OrbitArc, YsArrow, YsArrowOut, YsArrowUp, YsBack, YsCheck, YsChat, YsClock,
-  YsClose, YsConsole, YsFlow, YsFork, YsLaunch, YsMail, YsMenu, YsPhone, YsPin,
+  YsArrow, YsArrowOut, YsArrowUp, YsBack, YsCheck, YsChat, YsClock,
+  YsClose, YsConsole, YsFlow, YsLaunch, YsMail, YsMenu, YsPhone, YsPin,
   YsPlus, YsSchool, YsShield, YsStore, YsTrash, YsVerified, YsWeb, YsErp, YsCrm,
   YsApp, YsCode,
 } from "@/components/icons";
@@ -21,13 +21,13 @@ import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const LIME = "#8fce00";
-const NAVY = "#0a1633";
+const GOLD = "#c9a227";
+const NAVY = "#0a0a0a";
 const INK = NAVY;
 const NAV = [["Home", "/"], ["Services", "/services"], ["Work", "/work"], ["Insights", "/insights"], ["Contact", "/contact"]] as const;
 
 function Logo() {
-  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="origin-left scale-[0.88] sm:scale-100"><YsLogo tagline /></a>;
+  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="shrink-0"><YsLogo tagline /></a>;
 }
 
 /* Product-console identity: navy, rounded panels, soft depth.
@@ -36,8 +36,8 @@ function SectionHead({ label, title, desc, right }: { label: string; title: Reac
   return (
     <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
       <div className="max-w-[720px]">
-        <Badge variant="outline" className="console-chip"><YsFork size={14} /> {label}</Badge>
-        <h2 className="mt-5 text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.04] tracking-[-0.035em]">{title}</h2>
+        <Badge variant="outline" className="console-chip"><YsShield size={14} className="text-[#c9a227]" /> {label}</Badge>
+        <h2 className="mt-5 text-[clamp(30px,4.6vw,48px)] font-bold uppercase leading-[1.08] tracking-[0.01em]">{title}</h2><div className="ks-rule mt-6" aria-hidden><span /></div>
         {desc && <p className="mt-4 max-w-[600px] text-[16px] leading-relaxed opacity-65">{desc}</p>}
       </div>
       {right}
@@ -49,31 +49,31 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   return (
-    <header className="sticky top-3 z-50 px-3 sm:px-5">
-      <div className="studio-header mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 ys-header-shape border border-white/60 px-4 shadow-[0_18px_50px_-24px_rgba(10,22,51,0.45)] sm:px-5">
+    <header className="sticky top-0 z-50">
+      <div className="studio-header ks-header mx-auto flex h-[78px] max-w-[1400px] items-center justify-between gap-3 border-b px-4 sm:px-8">
         <Logo />
-        <nav className="ys-nav-track hidden items-center gap-1 bg-[#0a1633]/[0.055] p-1.5 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
           {NAV.map(([label, href]) => (
             <a key={label} href={href} data-active={pathname === href || undefined}
-              className={`ys-nav-item px-4 py-2 text-[14px] font-semibold transition ${pathname === href ? "bg-[#0a1633] text-white shadow-md" : "opacity-65 hover:bg-white hover:opacity-100"}`}>
+              className={`ks-nav-item px-4 py-2.5 text-[13px] font-bold uppercase tracking-[0.14em] transition ${pathname === href ? "text-[#e5c766]" : "text-white/60 hover:text-white"}`}>
               {label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle variant="orbit" className="ys-cut-tile border-current/15" />
+          <ThemeToggle variant="orbit" className="ks-icon-btn border-white/20 text-white" />
           <Button asChild variant="lime" className="max-sm:!hidden sm:inline-flex"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#0a1633]/[0.06] lg:hidden">
+          <button onClick={() => setOpen(!open)} aria-label="Menu" className="ks-icon-btn flex h-11 w-11 items-center justify-center border border-white/20 text-white lg:hidden">
             {open ? <YsClose size={20} /> : <YsMenu size={20} />}
           </button>
         </div>
       </div>
       {open && (
-        <nav className="studio-header ys-cut-panel mx-auto mt-2 max-w-[1320px] border border-white/60 p-3 shadow-xl lg:hidden" aria-label="Mobile">
+        <nav className="studio-header ks-header mx-auto max-w-[1400px] border-b border-white/10 p-3 lg:hidden" aria-label="Mobile">
           {NAV.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setOpen(false)}
-              className={`ys-cut-tile flex items-center justify-between px-4 py-3.5 text-[16px] font-bold ${pathname === href ? "bg-[#0a1633] text-white" : ""}`}>
-              {label}{pathname === href && <span className="h-2 w-2 rotate-45 bg-[#8fce00]" aria-hidden />}
+              className={`flex items-center justify-between px-4 py-3.5 text-[15px] font-bold uppercase tracking-[0.12em] text-white ${pathname === href ? "bg-white/[0.07] text-[#e5c766]" : ""}`}>
+              {label}{pathname === href && <span className="h-2 w-2 rotate-45 bg-[#c9a227]" aria-hidden />}
             </a>
           ))}
           <Button asChild variant="lime" size="lg" className="mt-2 w-full"><a href="/contact" onClick={() => setOpen(false)}>Start a Project <YsArrowOut /></a></Button>
@@ -93,17 +93,16 @@ const WORK_CARDS: WorkCard[] = [
 function ProductConsole() {
   return (
     <div className="relative">
-      <OrbitArc className="pointer-events-none absolute -inset-x-10 -top-16 w-[115%] max-w-none text-[#74ad00]/45" />
-      <Card className="console-panel ys-cut-panel relative overflow-hidden py-0 shadow-[0_35px_90px_-35px_rgba(10,22,51,0.55)] backdrop-blur">
+      <Card className="console-panel ys-cut-panel relative overflow-hidden py-0 shadow-[0_35px_90px_-35px_rgba(0,0,0,0.55)] backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-5 pt-5 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <span className="ys-cut-tile flex h-9 w-9 items-center justify-center bg-[#0a1633] text-[#8fce00]"><YsConsole size={19} /></span>
+            <span className="ys-cut-tile flex h-9 w-9 items-center justify-center bg-[#0a0a0a] text-[#c9a227]"><YsConsole size={19} /></span>
             <div className="leading-tight">
-              <p className="text-[14px] font-extrabold">Knightstark Console</p>
-              <p className="text-[12px] opacity-55">Live products, one workspace</p>
+              <p className="text-[14px] font-extrabold uppercase tracking-[0.12em]">The Armoury</p>
+              <p className="text-[12px] opacity-55">Live products, ready to open</p>
             </div>
           </div>
-          <Badge><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</Badge>
+          <Badge><span className="h-1.5 w-1.5 rotate-45 bg-[#0a0a0a]" aria-hidden /> Live</Badge>
         </div>
         <Tabs defaultValue="Staff Manager" className="gap-0 px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
           <TabsList aria-label="Live products" className="console-tabs w-full justify-start overflow-x-auto">
@@ -111,13 +110,13 @@ function ProductConsole() {
           </TabsList>
           {WORK_CARDS.map((w) => (
             <TabsContent key={w.short} value={w.short} className="pt-4">
-              <a href={w.href} className="ys-cut-panel group block overflow-hidden bg-[#0a1633]">
+              <a href={w.href} className="ys-cut-panel group block overflow-hidden bg-[#0a0a0a]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]" />
               </a>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
                 <div>
-                  <p className="text-[16px] font-extrabold">{w.short} <span className="ml-1 text-[12px] font-bold text-[#5f9400]">{w.metric}</span></p>
+                  <p className="text-[16px] font-extrabold">{w.short} <span className="ml-1 text-[12px] font-bold text-[#a8841a]">{w.metric}</span></p>
                   <p className="mt-0.5 text-[13px] opacity-60">{w.note}</p>
                 </div>
                 <Button asChild size="sm"><a href={w.href}>Open <YsArrowOut /></a></Button>
@@ -127,7 +126,7 @@ function ProductConsole() {
         </Tabs>
       </Card>
       <div className="console-float ys-cut-panel absolute -bottom-9 left-5 flex items-center gap-3 px-4 py-3 shadow-xl sm:-left-5">
-        <span className="ys-cut-tile flex h-11 w-11 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={38} plain /></span>
+        <span className="ys-cut-tile flex h-11 w-11 items-center justify-center bg-[#0a0a0a]"><KavyaAvatar size={38} plain /></span>
         <div className="leading-tight"><p className="text-[13px] font-extrabold">Kavya is online</p><p className="text-[12px] opacity-60">Answers on web &amp; WhatsApp</p></div>
       </div>
     </div>
@@ -136,35 +135,41 @@ function ProductConsole() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <OrbitArc className="pointer-events-none absolute -left-56 -top-24 w-[640px] text-[#0a1633]/25 dark:text-white/20" />
-      <OrbitArc className="pointer-events-none absolute -right-64 top-40 w-[560px] -scale-x-100 text-[#74ad00]/35" />
-      <div className="relative mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-5 pb-24 pt-12 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8 lg:pb-28 lg:pt-16">
+    <section className="ks-hero relative overflow-hidden">
+      <div className="relative mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] items-center gap-12 px-5 pb-20 pt-14 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:px-8 lg:pb-24 lg:pt-20">
         <div>
-          <Badge variant="outline" className="console-chip"><YsFork size={14} className="text-[#5f9400]" /> Taking new projects in Indore</Badge>
-          <h1 className="mt-7 text-[clamp(44px,7.5vw,76px)] font-extrabold leading-[0.98] tracking-[-0.045em]">
+          <Badge variant="outline" className="console-chip"><YsShield size={14} className="text-[#c9a227]" /> Taking new projects in Indore</Badge>
+          <h1 className="mt-7 text-[clamp(33px,9vw,72px)] font-bold uppercase leading-[1.02] tracking-[0.01em]">
             Your business,<br />
-            <span className="relative inline-block text-[#5f9400]">running on
-              <svg viewBox="0 0 300 22" aria-hidden className="absolute -bottom-2 left-0 w-full"><path d="M4 16C80 4 210 2 296 10" fill="none" stroke="#8fce00" strokeWidth="5" strokeLinecap="round" /><circle cx="292" cy="10" r="5" fill="#0a1633" /></svg>
-            </span><br />
+            <span className="ks-gold-text">forged into</span><br />
             better software.
           </h1>
-          <p className="mt-7 max-w-[540px] text-[17px] leading-relaxed opacity-65">
+          <div className="ks-rule mt-8" aria-hidden><span /></div>
+          <p className="mt-7 max-w-[540px] text-[17px] leading-relaxed opacity-70">
             Websites, ERP &amp; CRM systems and AI WhatsApp tools for schools and
-            businesses — designed like products, shipped live, and supported by
+            businesses — built with discipline, shipped live, and supported by
             the person who built them.
+          </p>
+          <p className="mt-5 text-[12px] font-bold uppercase tracking-[0.34em] text-[#c9a227]">
+            Strength <span className="opacity-50">•</span> Honor <span className="opacity-50">•</span> Excellence
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild variant="lime" size="lg"><a href="/work">Explore live products <YsArrowOut /></a></Button>
             <Button asChild variant="outline" size="lg"><a href="/contact">Tell us your problem</a></Button>
           </div>
-          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[13px] font-semibold opacity-70">
-            <span className="flex items-center gap-2"><YsVerified size={17} className="text-[#5f9400]" /> 3 products live today</span>
-            <span className="flex items-center gap-2"><YsChat size={17} className="text-[#5f9400]" /> Kavya answers 24×7</span>
-            <span className="flex items-center gap-2"><YsShield size={17} className="text-[#5f9400]" /> Direct builder support</span>
+          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[13px] font-semibold opacity-75">
+            <span className="flex items-center gap-2"><YsVerified size={17} className="text-[#c9a227]" /> 3 products live today</span>
+            <span className="flex items-center gap-2"><YsChat size={17} className="text-[#c9a227]" /> Kavya answers 24×7</span>
+            <span className="flex items-center gap-2"><YsShield size={17} className="text-[#c9a227]" /> Direct builder support</span>
           </div>
         </div>
-        <ProductConsole />
+        <div className="flex flex-col gap-10">
+          <figure className="ks-logo-stage">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/knightstark-logo.jpg" alt="Knightstark Technologies — Strength, Honor, Excellence" width={1600} height={1600} className="mx-auto aspect-square w-full max-w-[380px] object-contain" draggable={false} />
+          </figure>
+          <ProductConsole />
+        </div>
       </div>
     </section>
   );
@@ -192,8 +197,8 @@ export function Services({ preview = false }: { preview?: boolean }) {
             const selected = sv.title === current.title;
             return (
               <button key={sv.title} role="tab" aria-selected={selected} onClick={() => setActive(sv.title)}
-                className={`flex min-w-[230px] items-center gap-3.5 ys-cut-panel border px-5 py-4 text-left transition lg:min-w-0 ${selected ? "border-[#0a1633] bg-[#0a1633] text-white shadow-[0_20px_45px_-25px_rgba(10,22,51,0.8)]" : "console-menu border-transparent hover:border-[#0a1633]/15"}`}>
-                <span className={`ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center ${selected ? "bg-[#8fce00] text-[#0a1633] [--ys-icon-accent:#0a1633]" : "bg-[#8fce00]/20 text-[#5f9400]"}`}>{SIcon ? <SIcon size={21} /> : <KavyaAvatar size={36} plain />}</span>
+                className={`flex min-w-[230px] items-center gap-3.5 ys-cut-panel border px-5 py-4 text-left transition lg:min-w-0 ${selected ? "border-[#0a0a0a] bg-[#0a0a0a] text-white shadow-[0_20px_45px_-25px_rgba(0,0,0,0.8)]" : "console-menu border-transparent hover:border-[#0a0a0a]/15"}`}>
+                <span className={`ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center ${selected ? "bg-[#c9a227] text-[#0a0a0a] [--ys-icon-accent:#0a0a0a]" : "bg-[#c9a227]/20 text-[#a8841a]"}`}>{SIcon ? <SIcon size={21} /> : <KavyaAvatar size={36} plain />}</span>
                 <span className="text-[15px] font-extrabold leading-snug">{sv.title}</span>
                 <YsArrow size={16} className={`ml-auto shrink-0 ${selected ? "opacity-100" : "opacity-30"}`} />
               </button>
@@ -201,9 +206,8 @@ export function Services({ preview = false }: { preview?: boolean }) {
           })}
         </div>
         <Card className="console-panel ys-cut-panel relative overflow-hidden py-0">
-          <OrbitArc className="pointer-events-none absolute -right-32 -top-20 w-[380px] text-[#74ad00]/30" />
           <CardContent className="relative p-7 sm:p-10">
-            <span className="ys-cut-tile flex h-14 w-14 items-center justify-center bg-[#0a1633] text-[#8fce00]">{Icon ? <Icon size={27} /> : <KavyaAvatar size={48} plain />}</span>
+            <span className="ys-cut-tile flex h-14 w-14 items-center justify-center bg-[#0a0a0a] text-[#c9a227]">{Icon ? <Icon size={27} /> : <KavyaAvatar size={48} plain />}</span>
             <h3 className="mt-6 max-w-[560px] text-[clamp(26px,4vw,38px)] font-extrabold leading-tight tracking-[-0.03em]">{current.title}</h3>
             <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed opacity-65">{current.desc}</p>
             <div className="mt-6 flex flex-wrap gap-2">
@@ -226,10 +230,10 @@ export function Work({ preview = false }: { preview?: boolean }) {
   const shown = WORK_CARDS.filter((w) => filter === "all" || w.kind === filter);
   return (
     <section id="work" className="px-3 py-4 sm:px-5">
-      <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a1633] px-5 py-16 text-white lg:px-10 lg:py-20">
+      <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a0a0a] px-5 py-16 text-white lg:px-10 lg:py-20">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Badge className="!bg-white/10 !text-white"><YsFork size={14} /> Live right now</Badge>
+            <Badge className="!bg-white/10 !text-white"><YsShield size={14} className="text-[#c9a227]" /> Live right now</Badge>
             <h2 className="mt-5 max-w-[640px] text-[clamp(32px,5vw,52px)] font-extrabold leading-[1.04] tracking-[-0.035em]">Products people can open, not promises in a deck.</h2>
           </div>
           <Tabs value={filter} onValueChange={(v) => setFilter(v as typeof filter)}>
@@ -246,7 +250,7 @@ export function Work({ preview = false }: { preview?: boolean }) {
               <span className="relative block overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
-                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</span>
+                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#c9a227] px-3 py-1 text-[11px] font-extrabold text-[#0a0a0a]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a0a0a]" aria-hidden /> Live</span>
               </span>
               <span className="block p-6">
                 <span className="flex items-start justify-between gap-3">
@@ -256,7 +260,7 @@ export function Work({ preview = false }: { preview?: boolean }) {
                 <span className="mt-2 block text-[14px] leading-relaxed text-white/60">{w.note}</span>
                 <span className="mt-5 flex items-center justify-between text-[13px] font-bold">
                   <span className="text-white/50">{w.cat} · {w.metricLabel}</span>
-                  <span className="flex items-center gap-1 text-[#a6e813]">Open <YsArrowOut size={15} /></span>
+                  <span className="flex items-center gap-1 text-[#e5c766]">Open <YsArrowOut size={15} /></span>
                 </span>
               </span>
             </a>
@@ -322,7 +326,6 @@ export function ContactForm() {
   const optional = <span className="font-medium normal-case tracking-normal opacity-50">(optional)</span>;
   return (
     <Card className="console-panel ys-cut-panel relative overflow-hidden py-0">
-      <OrbitArc className="pointer-events-none absolute -right-36 -top-16 w-[340px] text-[#0a1633]/20 dark:text-white/15" />
       <CardContent className="relative p-6 sm:p-9">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Badge variant="outline" className="console-chip"><YsFlow size={14} /> New enquiry</Badge>
@@ -333,7 +336,7 @@ export function ContactForm() {
         </h2>
         {status === "success" ? (
           <div className="console-soft ys-cut-panel mt-8 px-6 py-10 text-center">
-            <span className="ys-cut-tile mx-auto flex h-14 w-14 items-center justify-center bg-[#8fce00] text-[#0a1633] [--ys-icon-accent:#0a1633]"><YsCheck size={27} strokeWidth={2.6} /></span>
+            <span className="ys-cut-tile mx-auto flex h-14 w-14 items-center justify-center bg-[#c9a227] text-[#0a0a0a] [--ys-icon-accent:#0a0a0a]"><YsCheck size={27} strokeWidth={2.6} /></span>
             <p className="mt-4 text-[19px] font-extrabold">Message sent</p>
             <p className="mt-1 text-[14px] opacity-65">Thank you{name ? `, ${name.split(" ")[0]}` : ""}. We will reply on your {preferred.toLowerCase()}.</p>
             <Button variant="outline" className="mt-6" onClick={() => { setStatus("idle"); setIdea(""); }}>Send another message</Button>
@@ -345,7 +348,7 @@ export function ContactForm() {
                 <Input id="cf-name" required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rahul Sharma" /></div>
               <div className="space-y-2"><Label htmlFor="cf-email">Your email</Label>
                 <Input id="cf-email" required type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></div>
-              <div className="space-y-2"><Label htmlFor="cf-phone">Phone / WhatsApp <span aria-hidden className="text-[#5f9400]">*</span></Label>
+              <div className="space-y-2"><Label htmlFor="cf-phone">Phone / WhatsApp <span aria-hidden className="text-[#a8841a]">*</span></Label>
                 <Input id="cf-phone" required pattern="[0-9+()\-\s]{10,16}" title="Enter a valid phone / WhatsApp number" type="tel" autoComplete="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 ..." /></div>
               <div className="space-y-2"><Label htmlFor="cf-org">Business / school {optional}</Label>
                 <Input id="cf-org" autoComplete="organization" value={org} onChange={(e) => setOrg(e.target.value)} placeholder="e.g. ABC School, Indore" /></div>
@@ -366,13 +369,13 @@ export function ContactForm() {
                   <option>Within a month</option><option>1–3 months</option><option>Just exploring</option>
                 </select></div>
               <div className="space-y-2">
-                <Label>Reply on <span aria-hidden className="text-[#5f9400]">*</span></Label>
+                <Label>Reply on <span aria-hidden className="text-[#a8841a]">*</span></Label>
                 <div id="cf-reply" tabIndex={-1} role="radiogroup" aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}
                   className={`console-segment flex rounded-2xl p-1 outline-none ${replyError ? "ring-[3px] ring-red-500/30" : ""}`}>
                   {["Email", "WhatsApp", "Call"].map((x) => (
                     <button key={x} type="button" role="radio" aria-checked={preferred === x}
                       onClick={() => { setPreferred(x); setReplyError(false); }}
-                      className={`flex-1 rounded-xl py-2.5 text-[13px] font-extrabold transition ${preferred === x ? "bg-[#0a1633] text-white shadow" : "opacity-55 hover:opacity-100"}`}>{x}</button>
+                      className={`flex-1 rounded-xl py-2.5 text-[13px] font-extrabold transition ${preferred === x ? "bg-[#0a0a0a] text-white shadow" : "opacity-55 hover:opacity-100"}`}>{x}</button>
                   ))}
                 </div>
                 {replyError && <p className="text-[13px] font-semibold text-red-600">Please choose where we should reply.</p>}
@@ -400,15 +403,14 @@ export function Why() {
     ["Shaped to your workflow", "Attendance, fees, billing — in your format, not a template you have to bend around."],
   ];
   return (
-    <div className="ys-cut-panel relative overflow-hidden bg-[#0a1633] p-7 text-white sm:p-9">
-      <OrbitArc className="pointer-events-none absolute -right-36 -top-14 w-[360px] text-[#8fce00]/40" />
+    <div className="ys-cut-panel relative overflow-hidden bg-[#0a0a0a] p-7 text-white sm:p-9">
       <div className="relative">
         <Badge className="!bg-white/10 !text-white"><YsShield size={14} /> Why Knightstark Technologies</Badge>
         <h2 className="mt-5 text-[clamp(28px,4vw,40px)] font-extrabold leading-tight tracking-[-0.03em]">A product team, not an agency desk.</h2>
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {why.map(([t, d]) => (
             <div key={t} className="ys-cut-panel bg-white/[0.07] p-5 ring-1 ring-white/10">
-              <YsCheck size={19} className="text-[#a6e813]" />
+              <YsCheck size={19} className="text-[#e5c766]" />
               <h3 className="mt-3 text-[16px] font-extrabold">{t}</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-white/60">{d}</p>
             </div>
@@ -427,7 +429,7 @@ export function Insights({ preview = false }: { preview?: boolean }) {
         right={preview ? <Button asChild variant="outline"><a href="/insights">View Insights <YsArrow /></a></Button> : undefined} />
       <div className="console-panel ys-cut-panel flex flex-wrap items-center justify-between gap-6 px-7 py-10 sm:px-10">
         <div className="flex items-center gap-5">
-          <span className="ys-cut-panel hidden h-16 w-16 shrink-0 items-center justify-center bg-[#0a1633] sm:flex"><KavyaAvatar size={54} plain /></span>
+          <span className="ys-cut-panel hidden h-16 w-16 shrink-0 items-center justify-center bg-[#0a0a0a] sm:flex"><KavyaAvatar size={54} plain /></span>
           <div>
             <p className="text-[23px] font-extrabold tracking-tight">Coming soon</p>
             <p className="mt-1.5 max-w-[460px] text-[15px] opacity-65">Articles and updates from Knightstark Technologies will be published here.</p>
@@ -442,15 +444,15 @@ export function Insights({ preview = false }: { preview?: boolean }) {
 function PageHero({ eyebrow, title, desc }: { eyebrow: string; title: React.ReactNode; desc: string }) {
   return (
     <section className="px-3 pt-4 sm:px-5">
-      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a1633] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-16">
-        <OrbitArc className="pointer-events-none absolute -right-40 -top-24 w-[560px] text-[#8fce00]/35" />
-        <YsFork size={190} strokeWidth={0.7} className="pointer-events-none absolute -bottom-16 right-8 text-white/10 [--ys-icon-accent:rgba(143,206,0,0.35)]" />
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a0a0a] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-16">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/knightstark-mark.png" alt="" aria-hidden width={960} height={960} className="pointer-events-none absolute -right-16 top-1/2 hidden w-[380px] -translate-y-1/2 object-contain opacity-90 sm:block lg:right-10" draggable={false} />
         <div className="relative">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] font-semibold text-white/55">
-            <a href="/" className="hover:text-white">Home</a><span aria-hidden className="font-extrabold text-[#8fce00]">/</span><span className="text-[#a6e813]">{eyebrow}</span>
+            <a href="/" className="hover:text-white">Home</a><span aria-hidden className="font-extrabold text-[#c9a227]">/</span><span className="text-[#e5c766]">{eyebrow}</span>
           </nav>
-          <h1 className="mt-8 max-w-[900px] text-[clamp(38px,6.5vw,66px)] font-extrabold leading-[1.0] tracking-[-0.04em]">{title}</h1>
-          <p className="mt-6 max-w-[620px] text-[16px] leading-relaxed text-white/65">{desc}</p>
+          <h1 className="mt-8 max-w-[760px] text-[clamp(34px,5.6vw,58px)] font-bold uppercase leading-[1.06] tracking-[0.01em]">{title}</h1><div className="ks-rule mt-7" aria-hidden><span /></div>
+          <p className="mt-6 max-w-[560px] text-[16px] leading-relaxed text-white/65">{desc}</p>
         </div>
       </div>
     </section>
@@ -491,7 +493,7 @@ export function ServicesPage() {
                 <p className="text-[15px] font-extrabold">{sv.title} includes</p>
                 <ul className="mt-4 space-y-2.5">
                   {(SERVICE_INCLUDES[sv.title] ?? []).map((x) => (
-                    <li key={x} className="flex items-start gap-2.5 text-[14px] leading-relaxed opacity-75"><YsCheck size={17} className="mt-0.5 shrink-0 text-[#5f9400]" />{x}</li>
+                    <li key={x} className="flex items-start gap-2.5 text-[14px] leading-relaxed opacity-75"><YsCheck size={17} className="mt-0.5 shrink-0 text-[#a8841a]" />{x}</li>
                   ))}
                 </ul>
               </CardContent>
@@ -500,13 +502,13 @@ export function ServicesPage() {
         </div>
       </section>
       <section className="px-3 sm:px-5">
-        <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a1633] px-6 py-16 text-white lg:px-8">
+        <div className="mx-auto max-w-[1320px] ys-cut-mega bg-[#0a0a0a] px-6 py-16 text-white lg:px-8">
           <Badge className="!bg-white/10 !text-white"><YsFlow size={14} /> Our process</Badge>
           <h2 className="mt-5 max-w-[640px] text-[clamp(30px,4.5vw,46px)] font-extrabold leading-tight tracking-[-0.03em]">Four clear stages. No black box.</h2>
           <ol className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {PROCESS.map((st, i) => (
               <li key={st.index} className="ys-cut-panel bg-white/[0.07] p-6 ring-1 ring-white/10">
-                <span className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#8fce00] text-[15px] font-extrabold text-[#0a1633]">{i + 1}</span>
+                <span className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#c9a227] text-[15px] font-extrabold text-[#0a0a0a]">{i + 1}</span>
                 <h3 className="mt-5 text-[18px] font-extrabold">{st.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-white/60">{st.desc}</p>
               </li>
@@ -520,7 +522,7 @@ export function ServicesPage() {
           {audiences.map((a) => (
             <Card key={a.title} className="console-panel ys-cut-panel py-0">
               <CardContent className="p-7">
-                <span className="ys-cut-tile flex h-12 w-12 items-center justify-center bg-[#8fce00]/25 text-[#5f9400]"><a.icon size={22} /></span>
+                <span className="ys-cut-tile flex h-12 w-12 items-center justify-center bg-[#c9a227]/25 text-[#a8841a]"><a.icon size={22} /></span>
                 <h3 className="mt-5 text-[18px] font-extrabold">{a.title}</h3>
                 <p className="mt-2 text-[14px] leading-relaxed opacity-65">{a.desc}</p>
               </CardContent>
@@ -532,7 +534,7 @@ export function ServicesPage() {
             <Badge variant="outline" className="console-chip">FAQ</Badge>
             <h2 className="mt-5 text-[34px] font-extrabold leading-tight tracking-[-0.03em]">Questions, answered.</h2>
             <div className="mt-5 flex items-center gap-3">
-              <span className="ys-cut-tile flex h-12 w-12 shrink-0 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={44} plain /></span>
+              <span className="ys-cut-tile flex h-12 w-12 shrink-0 items-center justify-center bg-[#0a0a0a]"><KavyaAvatar size={44} plain /></span>
               <p className="text-[14px] leading-relaxed opacity-65">Something else? Ask Kavya in the chat, or send the contact form.</p>
             </div>
           </div>
@@ -561,10 +563,10 @@ export function WorkPage() {
         <div className="space-y-5">
           {WORK_CARDS.map((w, i) => (
             <article key={w.name} className={`console-panel ys-cut-panel grid items-center gap-8 overflow-hidden p-5 sm:p-7 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <figure className="ys-cut-panel relative overflow-hidden bg-[#0a1633]">
+              <figure className="ys-cut-panel relative overflow-hidden bg-[#0a0a0a]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.img} alt={`${w.name} screenshot`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
-                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#8fce00] px-3 py-1 text-[11px] font-extrabold text-[#0a1633]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a1633]" aria-hidden /> Live</span>
+                <span className="ys-live-tag absolute left-4 top-4 flex items-center gap-1.5 bg-[#c9a227] px-3 py-1 text-[11px] font-extrabold text-[#0a0a0a]"><span className="h-1.5 w-1.5 rotate-45 bg-[#0a0a0a]" aria-hidden /> Live</span>
               </figure>
               <div className="px-2 pb-3 lg:px-6">
                 <div className="flex flex-wrap gap-2">
@@ -595,7 +597,7 @@ export function InsightsPage() {
         desc="Articles and updates from Knightstark Technologies will be published here." />
       <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8">
         <div className="console-panel ys-cut-panel px-8 py-16 text-center">
-          <span className="ys-cut-panel mx-auto flex h-20 w-20 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={68} plain /></span>
+          <span className="ys-cut-panel mx-auto flex h-20 w-20 items-center justify-center bg-[#0a0a0a]"><KavyaAvatar size={68} plain /></span>
           <p className="mt-6 text-[26px] font-extrabold tracking-tight">Coming soon</p>
           <p className="mx-auto mt-2 max-w-[440px] text-[15px] leading-relaxed opacity-65">
             We are working on our first articles. Until then, see what we build on the Work page, or talk to Kavya.
@@ -628,7 +630,7 @@ export function ContactPage() {
             {rows.map((c) => {
               const inner = (
                 <>
-                  <span className="ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center" style={{ background: "robot" in c && c.robot ? NAVY : "rgba(143,206,0,0.28)", color: "#0a1633" }}>
+                  <span className="ys-cut-tile flex h-11 w-11 shrink-0 items-center justify-center" style={{ background: "robot" in c && c.robot ? NAVY : "rgba(201,162,39,0.28)", color: "#0a0a0a" }}>
                     {"robot" in c && c.robot ? <KavyaAvatar size={40} plain /> : <c.icon size={19} />}
                   </span>
                   <span className="min-w-0">
@@ -646,7 +648,7 @@ export function ContactPage() {
             })}
           </div>
           <div className="console-soft ys-cut-panel mt-4 flex items-start gap-3 p-5">
-            <YsClock size={20} className="mt-0.5 shrink-0 text-[#5f9400]" />
+            <YsClock size={20} className="mt-0.5 shrink-0 text-[#a8841a]" />
             <p className="text-[14px] leading-relaxed opacity-75">
               <b>What happens next?</b> We read your message, reply on your preferred
               contact, and suggest the smallest useful first step — with a clear
@@ -661,12 +663,11 @@ export function ContactPage() {
 }
 
 export function Footer() {
-  const col = "text-[13px] font-extrabold text-white/45";
+  const col = "text-[12px] font-extrabold uppercase tracking-[0.28em] text-[#c9a227]";
   const link = "text-[14px] font-medium text-white/65 transition hover:text-white";
   return (
     <footer className="px-3 pb-3 pt-4 text-white sm:px-5 sm:pb-5">
-      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a1633]">
-        <OrbitArc className="pointer-events-none absolute -top-28 left-1/2 w-[760px] max-w-none -translate-x-1/2 text-[#8fce00]/30" />
+      <div className="relative mx-auto max-w-[1320px] overflow-hidden ys-cut-mega bg-[#0a0a0a]">
         <div className="relative mx-5 mt-6 flex flex-wrap items-center justify-between gap-6 ys-cut-panel bg-white/[0.07] px-7 py-9 ring-1 ring-white/10 lg:mx-10">
           <div className="max-w-[560px]">
             <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.03em] sm:text-[36px]">Tell us what you&rsquo;re building toward.</h2>
@@ -681,11 +682,12 @@ export function Footer() {
         </div>
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-10 px-7 pb-10 pt-12 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-8">
           <div>
-            <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="ys-cut-panel inline-block bg-white px-4 py-3 text-black">
-              <YsLogo tagline />
+            <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="block w-fit">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/knightstark-logo.jpg" alt="Knightstark Technologies — Strength, Honor, Excellence" width={1600} height={1600} className="aspect-square w-[220px] object-contain" draggable={false} />
             </a>
             <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">Websites, apps &amp; AI tools for real businesses and schools.</p>
-            <p className="mt-3 flex items-center gap-2 text-[13px] font-bold" style={{ color: LIME }}>
+            <p className="mt-3 flex items-center gap-2 text-[13px] font-bold" style={{ color: GOLD }}>
               Strength <span className="text-white/40">•</span> Honor <span className="text-white/40">•</span> Excellence
             </p>
             <p className="mt-6 text-[13px] text-white/45">© 2027 Knightstark Technologies. All rights reserved.<span className="mx-2 text-white/25">|</span>Indore, India</p>
