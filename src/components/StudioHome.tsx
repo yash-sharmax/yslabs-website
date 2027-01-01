@@ -30,7 +30,7 @@ const INK = NAVY;
 const NAV = [["Home", "/"], ["Services", "/services"], ["Work", "/work"], ["Insights", "/insights"], ["Contact", "/contact"]] as const;
 
 function Logo() {
-  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="min-w-0"><YsLogo tagline /></a>;
+  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="min-w-0 flex-1"><YsLogo tagline /></a>;
 }
 
 /* Product-console identity: navy, rounded panels, soft depth.
@@ -53,7 +53,7 @@ export function Header() {
   const pathname = usePathname();
   return (
     <header className="sticky top-3 z-50 px-3 sm:px-5">
-      <div className="studio-header mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-3 ys-header-shape border border-white/60 px-4 shadow-[0_18px_50px_-24px_rgba(10,22,51,0.45)] sm:px-5">
+      <div className="studio-header mx-auto flex h-[68px] max-w-[1320px] items-center justify-between gap-2 ys-header-shape border border-white/60 px-3 min-[560px]:gap-3 min-[560px]:px-5 shadow-[0_18px_50px_-24px_rgba(10,22,51,0.45)] sm:px-5">
         <Logo />
         <nav className="ys-nav-track hidden items-center gap-1 bg-[#0a1633]/[0.055] p-1.5 lg:flex" aria-label="Main">
           {NAV.map(([label, href]) => (
@@ -63,7 +63,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 min-[560px]:gap-2">
           <ThemeToggle variant="orbit" className="ys-cut-tile border-current/15" />
           <Button asChild variant="lime" className="max-sm:!hidden sm:inline-flex"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
           <Sheet open={open} onOpenChange={setOpen}>
