@@ -2,15 +2,30 @@ import type { Metadata } from "next";
 import { PageShell, InsightsPage } from "@/components/StudioHome";
 import { OriginalShell, OriginalInsightsPage } from "@/components/OriginalHome";
 
+const IS_BACKUP = process.env.NEXT_PUBLIC_UI_VARIANT === "backup";
+const BRAND = IS_BACKUP ? "YS Labs" : "Knightstark Technologies";
+const PAGE_TITLE = `Insights — ${BRAND}`;
+const PAGE_DESCRIPTION = `Articles and updates from ${BRAND}. Coming soon.`;
+
 export const metadata: Metadata = {
-  title: "Insights — YS Labs",
-  description: "Articles and updates from YS Labs. Coming soon.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  keywords: ['Knightstark Technologies insights'],
   alternates: { canonical: "https://www.yslabs.xyz/insights" },
   openGraph: {
     type: "website",
     url: "https://www.yslabs.xyz/insights",
-    siteName: "YS Labs",
-    images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: "YS Labs — Websites, Apps & AI Tools" }],
+    siteName: BRAND,
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    locale: "en_IN",
+    images: [{ url: IS_BACKUP ? "/og-v2.png" : "/og-knightstark.png", width: 1200, height: 630, alt: `${BRAND} — Websites, Apps & AI Tools` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    images: [IS_BACKUP ? "/og-v2.png" : "/og-knightstark.png"],
   },
 };
 

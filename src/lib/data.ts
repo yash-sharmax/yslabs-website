@@ -8,7 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export const WHATSAPP_URL = "https://wa.me/919826875811?text=Hi%20Kavya%2C%20I%20want%20to%20know%20about%20YS%20Labs%20services.";
+export const WHATSAPP_URL = "https://wa.me/919826875811?text=Hi%20Kavya%2C%20I%20want%20to%20know%20about%20Knightstark%20Technologies%20services.";
 export const PHONE_DISPLAY = "+91 92019 80161";
 export const PHONE_TEL = "tel:+919201980161";
 export const EMAIL = "team.yslabs@gmail.com";

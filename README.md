@@ -1,7 +1,7 @@
-# YS Labs — Business Website
+# Knightstark Technologies — Business Website
 
-Premium Next.js website for **https://www.yslabs.xyz** — the YS Labs business
-site (websites, ERP, CRM, custom web apps, AI chatbots & WhatsApp automation,
+Premium Next.js website for **https://www.yslabs.xyz** — the Knightstark Technologies business
+site (rebranded from YS Labs on 1 Jan 2027; domain still yslabs.xyz) (websites, ERP, CRM, custom web apps, AI chatbots & WhatsApp automation,
 software development). Built for Yash Sharma, Indore.
 
 > This site serves the **root** of yslabs.xyz only. The YS Store lives at
@@ -28,7 +28,7 @@ Researched from 2026 Awwwards-winning agency sites before building:
   whole page is type + CSS, so it stays fast on phones.
 
 Sections: sticky nav · animated hero · marquee strips · services (6) ·
-our work (YS Store, Life Game, MathMitra, Staff Manager — real links) ·
+our work (Life Game, MathMitra, Staff Manager — real links) ·
 process (4 honest steps) · about · contact · footer.
 
 **No fake data anywhere** — no fake testimonials, clients, stats, or prices.

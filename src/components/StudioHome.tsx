@@ -27,7 +27,7 @@ const INK = NAVY;
 const NAV = [["Home", "/"], ["Services", "/services"], ["Work", "/work"], ["Insights", "/insights"], ["Contact", "/contact"]] as const;
 
 function Logo() {
-  return <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="origin-left scale-[0.88] sm:scale-100"><YsLogo tagline /></a>;
+  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="origin-left scale-[0.88] sm:scale-100"><YsLogo tagline /></a>;
 }
 
 /* Product-console identity: navy, rounded panels, soft depth.
@@ -99,7 +99,7 @@ function ProductConsole() {
           <div className="flex items-center gap-2.5">
             <span className="ys-cut-tile flex h-9 w-9 items-center justify-center bg-[#0a1633] text-[#8fce00]"><YsConsole size={19} /></span>
             <div className="leading-tight">
-              <p className="text-[14px] font-extrabold">YS Labs Console</p>
+              <p className="text-[14px] font-extrabold">Knightstark Console</p>
               <p className="text-[12px] opacity-55">Live products, one workspace</p>
             </div>
           </div>
@@ -303,8 +303,8 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New enquiry — YS Labs website${service ? ` (${service})` : ""}`,
-          from_name: "YS Labs Website",
+          subject: `New enquiry — Knightstark Technologies website${service ? ` (${service})` : ""}`,
+          from_name: "Knightstark Technologies Website",
           name, email, phone: phone.trim(),
           ...(org.trim() ? { organisation: org.trim() } : {}),
           ...(service ? { service } : {}),
@@ -403,7 +403,7 @@ export function Why() {
     <div className="ys-cut-panel relative overflow-hidden bg-[#0a1633] p-7 text-white sm:p-9">
       <OrbitArc className="pointer-events-none absolute -right-36 -top-14 w-[360px] text-[#8fce00]/40" />
       <div className="relative">
-        <Badge className="!bg-white/10 !text-white"><YsShield size={14} /> Why YS Labs</Badge>
+        <Badge className="!bg-white/10 !text-white"><YsShield size={14} /> Why Knightstark Technologies</Badge>
         <h2 className="mt-5 text-[clamp(28px,4vw,40px)] font-extrabold leading-tight tracking-[-0.03em]">A product team, not an agency desk.</h2>
         <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2">
           {why.map(([t, d]) => (
@@ -430,7 +430,7 @@ export function Insights({ preview = false }: { preview?: boolean }) {
           <span className="ys-cut-panel hidden h-16 w-16 shrink-0 items-center justify-center bg-[#0a1633] sm:flex"><KavyaAvatar size={54} plain /></span>
           <div>
             <p className="text-[23px] font-extrabold tracking-tight">Coming soon</p>
-            <p className="mt-1.5 max-w-[460px] text-[15px] opacity-65">Articles and updates from YS Labs will be published here.</p>
+            <p className="mt-1.5 max-w-[460px] text-[15px] opacity-65">Articles and updates from Knightstark Technologies will be published here.</p>
           </div>
         </div>
         <Badge variant="outline" className="console-chip">First article in progress</Badge>
@@ -556,7 +556,7 @@ export function WorkPage() {
   return (
     <>
       <PageHero eyebrow="Work" title="Live products, real impact."
-        desc="Everything below is built by YS Labs and live right now — open any of them and try it yourself. This is the same care we bring to client work." />
+        desc="Everything below is built by Knightstark Technologies and live right now — open any of them and try it yourself. This is the same care we bring to client work." />
       <section className="mx-auto max-w-[1320px] px-5 py-14 lg:px-8">
         <div className="space-y-5">
           {WORK_CARDS.map((w, i) => (
@@ -592,7 +592,7 @@ export function InsightsPage() {
   return (
     <>
       <PageHero eyebrow="Insights" title="Notes from inside the build."
-        desc="Articles and updates from YS Labs will be published here." />
+        desc="Articles and updates from Knightstark Technologies will be published here." />
       <section className="mx-auto max-w-[1320px] px-5 py-16 lg:px-8">
         <div className="console-panel ys-cut-panel px-8 py-16 text-center">
           <span className="ys-cut-panel mx-auto flex h-20 w-20 items-center justify-center bg-[#0a1633]"><KavyaAvatar size={68} plain /></span>
@@ -614,7 +614,7 @@ export function ContactPage() {
   const rows = [
     { icon: YsMail, title: "Email", line: EMAIL, href: `mailto:${EMAIL}`, note: "Form messages land here too" },
     { icon: YsPhone, title: "Call", line: PHONE_DISPLAY, href: PHONE_TEL, note: "Indore, Madhya Pradesh" },
-    { icon: YsChat, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`, note: "AI assistant, answers 24×7" },
+    { icon: YsChat, robot: true, title: "WhatsApp — Kavya", line: "+91 98268 75811", href: `${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about Knightstark Technologies services.")}`, note: "AI assistant, answers 24×7" },
     { icon: YsPin, title: "Based in", line: "Indore, India", href: undefined, note: "Working with businesses & schools" },
   ];
   return (
@@ -681,14 +681,14 @@ export function Footer() {
         </div>
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-10 px-7 pb-10 pt-12 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-8">
           <div>
-            <a href="/" aria-label="YS Labs — Learn, Build, Innovate" className="ys-cut-panel inline-block bg-white px-4 py-3 text-black">
+            <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="ys-cut-panel inline-block bg-white px-4 py-3 text-black">
               <YsLogo tagline />
             </a>
             <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">Websites, apps &amp; AI tools for real businesses and schools.</p>
             <p className="mt-3 flex items-center gap-2 text-[13px] font-bold" style={{ color: LIME }}>
-              Learn <span className="text-white/40">•</span> Build <span className="text-white/40">•</span> Innovate
+              Strength <span className="text-white/40">•</span> Honor <span className="text-white/40">•</span> Excellence
             </p>
-            <p className="mt-6 text-[13px] text-white/45">© 2026 YS Labs. All rights reserved.<span className="mx-2 text-white/25">|</span>Indore, India</p>
+            <p className="mt-6 text-[13px] text-white/45">© 2027 Knightstark Technologies. All rights reserved.<span className="mx-2 text-white/25">|</span>Indore, India</p>
           </div>
           <nav aria-label="Services">
             <h3 className={col}>Services</h3>
@@ -726,7 +726,7 @@ const KAVYA_STORAGE_KEY = "yslabs-kavya-chat-v1";
 type ChatMsg = { role: "user" | "assistant"; text: string };
 const KAVYA_GREETING: ChatMsg = {
   role: "assistant",
-  text: "Hello! I'm Kavya, the AI assistant at YS Labs. How can I help you today?",
+  text: "Hello! I'm Kavya, the AI assistant at Knightstark Technologies. How can I help you today?",
 };
 
 /* Kavya avatar — animated white robot, cyan glowing face (reference image jaisa).
@@ -920,7 +920,7 @@ export function WhatsAppFloat() {
           <div className="flex flex-col items-center">
             <span className="flex h-[60px] w-[60px] items-center justify-center rounded-full" style={{ background: INK }}><KavyaAvatar size={56} /></span>
             <p className="mt-1 text-[13px] font-semibold leading-tight text-neutral-900">Kavya</p>
-            <p className="text-[11px] leading-tight text-neutral-400">YS Labs AI Assistant · <span className="text-[#30d158]">Online</span></p>
+            <p className="text-[11px] leading-tight text-neutral-400">Knightstark Technologies AI Assistant · <span className="text-[#30d158]">Online</span></p>
           </div>
           <button onClick={clearChat} aria-label="Clear chat history" title="Clear chat"
             className="absolute right-12 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#e9e9eb] text-neutral-500 transition active:opacity-60 md:hidden">
@@ -1011,7 +1011,7 @@ export function WhatsAppFloat() {
           <KavyaAvatar size={60} excited={fabHover} />
         </button>
         {/* WhatsApp — alag button, seedha WhatsApp bot par redirect */}
-        <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about YS Labs services.")}`}
+        <a href={`${WHATSAPP_URL}?text=${encodeURIComponent("Hi Kavya, I want to know about Knightstark Technologies services.")}`}
           target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"
           className="group flex items-center gap-0 rounded-full p-3.5 text-white shadow-xl transition-all duration-300 hover:gap-2.5 hover:pr-5"
           style={{ background: "#25d366" }}>
