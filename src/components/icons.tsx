@@ -350,7 +350,7 @@ export function OrbitArc({ className = "" }: { className?: string }) {
         stroke="currentColor" strokeWidth="1.4" strokeDasharray="3 7" opacity="0.55" />
       <ellipse cx="210" cy="150" rx="160" ry="88" transform="rotate(-14 210 150)"
         stroke="currentColor" strokeWidth="1.4" opacity="0.8" />
-      <circle cx="352" cy="66" r="6" fill="#c9a227" />
+      <circle cx="352" cy="66" r="6" fill="#8fce00" />
       <circle cx="86" cy="196" r="4" fill="currentColor" opacity="0.7" />
     </svg>
   );
