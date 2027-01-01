@@ -897,3 +897,6 @@ html[data-theme="dark"] .theme-studio .console-panel {
 }
 .theme-studio [data-slot="button"] { border-radius: 18px 4px 18px 18px; }
 .ys-cut-tile { border-radius: 15px 4px 15px 15px; }
+
+/* shadcn Select trigger has its own chevron icon */
+.theme-studio [data-slot="select-trigger"] { background-image: none; padding-right: 16px; }

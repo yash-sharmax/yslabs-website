@@ -20,6 +20,9 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const LIME = "#8fce00";
 const NAVY = "#0a1633";
@@ -27,7 +30,7 @@ const INK = NAVY;
 const NAV = [["Home", "/"], ["Services", "/services"], ["Work", "/work"], ["Insights", "/insights"], ["Contact", "/contact"]] as const;
 
 function Logo() {
-  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="origin-left scale-[0.88] sm:scale-100"><YsLogo tagline /></a>;
+  return <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="min-w-0"><YsLogo tagline /></a>;
 }
 
 /* Product-console identity: navy, rounded panels, soft depth.
@@ -63,22 +66,32 @@ export function Header() {
         <div className="flex items-center gap-2">
           <ThemeToggle variant="orbit" className="ys-cut-tile border-current/15" />
           <Button asChild variant="lime" className="max-sm:!hidden sm:inline-flex"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="ys-cut-tile flex h-10 w-10 items-center justify-center bg-[#0a1633]/[0.06] lg:hidden">
-            {open ? <YsClose size={20} /> : <YsMenu size={20} />}
-          </button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon" aria-label="Menu" className="ys-cut-tile !shadow-none bg-[#0a1633]/[0.06] dark:bg-white/10 lg:hidden"><YsMenu size={20} /></Button>
+            </SheetTrigger>
+            <SheetContent aria-label="Menu">
+              <SheetHeader className="pr-16">
+                <YsLogo tagline markClass="h-12 w-12" />
+                <SheetTitle className="sr-only">Knightstark Technologies menu</SheetTitle>
+                <SheetDescription>Strength • Honor • Excellence</SheetDescription>
+              </SheetHeader>
+              <nav className="flex flex-col gap-1.5 px-4" aria-label="Mobile">
+                {NAV.map(([label, href]) => (
+                  <SheetClose asChild key={label}>
+                    <a href={href} className={`ys-cut-tile flex items-center justify-between px-4 py-3.5 text-[16px] font-bold ${pathname === href ? "bg-[#0a1633] text-white dark:bg-[#8fce00] dark:text-[#0a1633]" : "hover:bg-[#0a1633]/[0.05] dark:hover:bg-white/10"}`}>
+                      {label}{pathname === href && <span className="h-2 w-2 rotate-45 bg-[#8fce00] dark:bg-[#0a1633]" aria-hidden />}
+                    </a>
+                  </SheetClose>
+                ))}
+                <SheetClose asChild>
+                  <Button asChild variant="lime" size="lg" className="mt-3 w-full"><a href="/contact">Start a Project <YsArrowOut /></a></Button>
+                </SheetClose>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-      {open && (
-        <nav className="studio-header ys-cut-panel mx-auto mt-2 max-w-[1320px] border border-white/60 p-3 shadow-xl lg:hidden" aria-label="Mobile">
-          {NAV.map(([label, href]) => (
-            <a key={label} href={href} onClick={() => setOpen(false)}
-              className={`ys-cut-tile flex items-center justify-between px-4 py-3.5 text-[16px] font-bold ${pathname === href ? "bg-[#0a1633] text-white" : ""}`}>
-              {label}{pathname === href && <span className="h-2 w-2 rotate-45 bg-[#8fce00]" aria-hidden />}
-            </a>
-          ))}
-          <Button asChild variant="lime" size="lg" className="mt-2 w-full"><a href="/contact" onClick={() => setOpen(false)}>Start a Project <YsArrowOut /></a></Button>
-        </nav>
-      )}
     </header>
   );
 }
@@ -141,7 +154,10 @@ function Hero() {
       <OrbitArc className="pointer-events-none absolute -right-64 top-40 w-[560px] -scale-x-100 text-[#74ad00]/35" />
       <div className="relative mx-auto grid max-w-[1320px] grid-cols-[minmax(0,1fr)] items-center gap-14 px-5 pb-24 pt-12 [&>*]:min-w-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-8 lg:pb-28 lg:pt-16">
         <div>
-          <Badge variant="outline" className="console-chip"><YsFork size={14} className="text-[#5f9400]" /> Taking new projects in Indore</Badge>
+          <div className="flex items-center gap-3">
+            <span className="ys-cut-tile block overflow-hidden bg-black ring-1 ring-black/20 dark:ring-white/25">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/knightstark-mark.png" alt="Knightstark Technologies logo" width={960} height={960} className="block h-12 w-12 object-cover" /></span>
+            <Badge variant="outline" className="console-chip"><YsFork size={14} className="text-[#5f9400]" /> Taking new projects in Indore</Badge>
+          </div>
           <h1 className="mt-7 text-[clamp(44px,7.5vw,76px)] font-extrabold leading-[0.98] tracking-[-0.045em]">
             Your business,<br />
             <span className="relative inline-block text-[#5f9400]">running on
@@ -318,7 +334,6 @@ export function ContactForm() {
       setStatus(res.ok && data.success ? "success" : "error");
     } catch { setStatus("error"); }
   };
-  const select = "console-select flex h-12 w-full px-4 text-[15px] outline-none";
   const optional = <span className="font-medium normal-case tracking-normal opacity-50">(optional)</span>;
   return (
     <Card className="console-panel ys-cut-panel relative overflow-hidden py-0">
@@ -350,31 +365,47 @@ export function ContactForm() {
               <div className="space-y-2"><Label htmlFor="cf-org">Business / school {optional}</Label>
                 <Input id="cf-org" autoComplete="organization" value={org} onChange={(e) => setOrg(e.target.value)} placeholder="e.g. ABC School, Indore" /></div>
               <div className="space-y-2"><Label htmlFor="cf-service">What do you need? {optional}</Label>
-                <select id="cf-service" value={service} onChange={(e) => setService(e.target.value)} className={select}>
-                  <option value="">Not sure yet</option>
-                  {ALL_SERVICES.map((sv) => <option key={sv.title} value={sv.title}>{sv.title}</option>)}
-                  <option value="Something else">Something else</option>
-                </select></div>
+                <Select value={service || "not-sure"} onValueChange={(v) => setService(v === "not-sure" ? "" : v)}>
+                  <SelectTrigger id="cf-service" aria-label="What do you need?"><SelectValue placeholder="Not sure yet" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="not-sure">Not sure yet</SelectItem>
+                    {ALL_SERVICES.map((sv) => <SelectItem key={sv.title} value={sv.title}>{sv.title}</SelectItem>)}
+                    <SelectItem value="Something else">Something else</SelectItem>
+                  </SelectContent>
+                </Select></div>
               <div className="space-y-2"><Label htmlFor="cf-budget">Budget range {optional}</Label>
-                <select id="cf-budget" value={budget} onChange={(e) => setBudget(e.target.value)} className={select}>
-                  <option value="">Prefer not to say</option><option>Under ₹10,000</option>
-                  <option>₹10,000 – ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000+</option>
-                </select></div>
+                <Select value={budget || "not-say"} onValueChange={(v) => setBudget(v === "not-say" ? "" : v)}>
+                  <SelectTrigger id="cf-budget" aria-label="Budget range"><SelectValue placeholder="Prefer not to say" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="not-say">Prefer not to say</SelectItem>
+                    <SelectItem value="Under ₹10,000">Under ₹10,000</SelectItem>
+                    <SelectItem value="₹10,000 – ₹25,000">₹10,000 – ₹25,000</SelectItem>
+                    <SelectItem value="₹25,000 – ₹50,000">₹25,000 – ₹50,000</SelectItem>
+                    <SelectItem value="₹50,000+">₹50,000+</SelectItem>
+                  </SelectContent>
+                </Select></div>
               <div className="space-y-2"><Label htmlFor="cf-timeline">When do you need it? {optional}</Label>
-                <select id="cf-timeline" value={timeline} onChange={(e) => setTimeline(e.target.value)} className={select}>
-                  <option value="">No fixed date</option><option>As soon as possible</option>
-                  <option>Within a month</option><option>1–3 months</option><option>Just exploring</option>
-                </select></div>
+                <Select value={timeline || "no-date"} onValueChange={(v) => setTimeline(v === "no-date" ? "" : v)}>
+                  <SelectTrigger id="cf-timeline" aria-label="When do you need it?"><SelectValue placeholder="No fixed date" /></SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="no-date">No fixed date</SelectItem>
+                    <SelectItem value="As soon as possible">As soon as possible</SelectItem>
+                    <SelectItem value="Within a month">Within a month</SelectItem>
+                    <SelectItem value="1–3 months">1–3 months</SelectItem>
+                    <SelectItem value="Just exploring">Just exploring</SelectItem>
+                  </SelectContent>
+                </Select></div>
               <div className="space-y-2">
                 <Label>Reply on <span aria-hidden className="text-[#5f9400]">*</span></Label>
-                <div id="cf-reply" tabIndex={-1} role="radiogroup" aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}
-                  className={`console-segment flex rounded-2xl p-1 outline-none ${replyError ? "ring-[3px] ring-red-500/30" : ""}`}>
+                <RadioGroup id="cf-reply" value={preferred} onValueChange={(x) => { setPreferred(x); setReplyError(false); }}
+                  aria-label="Preferred contact" aria-required="true" aria-invalid={replyError}
+                  className={`console-segment !flex gap-1 p-1 outline-none ${replyError ? "ring-[3px] ring-red-500/30" : ""}`}>
                   {["Email", "WhatsApp", "Call"].map((x) => (
-                    <button key={x} type="button" role="radio" aria-checked={preferred === x}
-                      onClick={() => { setPreferred(x); setReplyError(false); }}
-                      className={`flex-1 rounded-xl py-2.5 text-[13px] font-extrabold transition ${preferred === x ? "bg-[#0a1633] text-white shadow" : "opacity-55 hover:opacity-100"}`}>{x}</button>
+                    <Label key={x} htmlFor={`cf-reply-${x}`} className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 py-2.5 !text-[13px] font-extrabold transition ${preferred === x ? "bg-[#0a1633] text-white shadow dark:bg-[#8fce00] dark:text-[#0a1633]" : "opacity-55 hover:opacity-100"}`} style={{ borderRadius: "11px 4px 11px 11px" }}>
+                      <RadioGroupItem id={`cf-reply-${x}`} value={x} className="sr-only" />{x}
+                    </Label>
                   ))}
-                </div>
+                </RadioGroup>
                 {replyError && <p className="text-[13px] font-semibold text-red-600">Please choose where we should reply.</p>}
               </div>
             </div>
@@ -681,8 +712,8 @@ export function Footer() {
         </div>
         <div className="relative grid grid-cols-[minmax(0,1fr)] gap-10 px-7 pb-10 pt-12 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.6fr_1fr_1fr_1fr_1.2fr] lg:px-8">
           <div>
-            <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="ys-cut-panel inline-block bg-white px-4 py-3 text-black">
-              <YsLogo tagline />
+            <a href="/" aria-label="Knightstark Technologies — Strength, Honor, Excellence" className="inline-block">
+              <YsLogo dark tagline markClass="h-14 w-14" />
             </a>
             <p className="mt-5 max-w-[280px] text-[14px] leading-relaxed text-white/60">Websites, apps &amp; AI tools for real businesses and schools.</p>
             <p className="mt-3 flex items-center gap-2 text-[13px] font-bold" style={{ color: LIME }}>
