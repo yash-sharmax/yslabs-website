@@ -287,10 +287,14 @@ export function Work({ preview = false }: { preview?: boolean }) {
   );
 }
 
-/* Web3Forms access key purani team.yslabs@gmail.com inbox se tied hai —
-   knightstarktechnologies@gmail.com ke liye nayi key banakar
-   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY me dalni hogi, tabhi form wahan jayega. */
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "c92d43c6-b677-4d67-b8e4-6f83c9444d3d";
+/* Main site form knightstarktechnologies@gmail.com par jata hai (nayi
+   Web3Forms key, 1 Jan 2027). Backup variant purani key par hi hai.
+   NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY env set ho to woh override karega. */
+const WEB3FORMS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  (process.env.NEXT_PUBLIC_UI_VARIANT === "backup"
+    ? "c92d43c6-b677-4d67-b8e4-6f83c9444d3d"
+    : "1dcb121a-86de-4559-b469-8199cba6594b");
 
 export function ContactForm() {
   const [name, setName] = useState("");
